@@ -1,7 +1,9 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { projects } from './projects.mjs';
 
 const root = new URL('../docs/', import.meta.url);
+const styleVersion = createHash('sha256').update(await readFile(new URL('assets/style.css', root))).digest('hex').slice(0, 16);
 const siteName = 'Game Your Psychology';
 const repo = 'https://github.com/jeddakholmes-byte/css5190-game-portfolio';
 const creditText = 'Some artwork, music, models, and other assets came from online or third-party sources. Copyright and other rights remain with their respective holders. This portfolio presents the coursework and its playable builds for educational display.';
@@ -24,7 +26,7 @@ function page({ title, description, base = '', body }) {
   <meta name="theme-color" content="#f3f3eb">
   <title>${escape(title)}</title>
   <link rel="icon" href="${base}assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="${base}assets/style.css">
+  <link rel="stylesheet" href="${base}assets/style.css?v=${styleVersion}">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
