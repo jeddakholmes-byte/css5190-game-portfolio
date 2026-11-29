@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Play The Last Signal | CSS5190</title>
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/player.css">
+  <script defer src="../../assets/player.js"></script>
+</head>
+<body class="player-page">
+  <header class="site-header wrap"><a class="wordmark" href="../../"><span class="mark" aria-hidden="true">✦</span> CSS5190 <span class="wordmark-sub">/ Game portfolio</span></a><nav aria-label="Player navigation"><a href="../../work/the-last-signal/">Assignment details</a></nav></header>
+  <main class="wrap player-main">
+    <div class="player-heading"><div><p class="eyebrow">Assignment 05</p><h1>The Last Signal</h1></div><a href="../../work/the-last-signal/#recording">Watch recording · Part 1</a></div>
+    <div class="screen" id="screen">
+      <canvas id="game" tabindex="0" aria-label="The Last Signal game" hidden></canvas>
+      <div class="splash" id="splash">
+        <img src="../../media/the-last-signal.jpg" alt="" width="1600" height="900">
+        <div class="splash-content">
+          <button class="button button-primary" id="start">Launch game <span aria-hidden="true">▶</span></button>
+          <p id="status" role="status"></p>
+          <progress id="progress" aria-label="Game loading progress" max="1" value="0" hidden></progress>
+        </div>
+      </div>
+    </div>
+    <div class="player-tools"><p>WASD or arrow keys move, mouse looks, Space jumps, Esc skips the opening, and R restarts. Reach the exit with at least 60 energy.</p><button class="button button-quiet" id="fullscreen" disabled>Fullscreen</button></div>
+    <noscript><p>JavaScript is required to run the playable build. <a href="../../work/the-last-signal/#recording">Watch the recording.</a></p></noscript>
+  </main>
+</body>
+</html>

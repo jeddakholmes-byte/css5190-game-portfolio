@@ -1,0 +1,11 @@
+{
+  "loaderUrl": "Build/the-last-signal.loader.js?v=7fb96ddea17185f8",
+  "dataUrl": "Build/the-last-signal.data.unityweb?v=b45af5adc2b82194",
+  "frameworkUrl": "Build/the-last-signal.framework.js.unityweb?v=c6af63681a92dd96",
+  "codeUrl": "Build/the-last-signal.wasm.unityweb?v=e0c8bcb2c440aa60",
+  "streamingAssetsUrl": "StreamingAssets",
+  "companyName": "CSS5190",
+  "productName": "The Last Signal",
+  "productVersion": "1.0",
+  "devicePixelRatio": 1
+}

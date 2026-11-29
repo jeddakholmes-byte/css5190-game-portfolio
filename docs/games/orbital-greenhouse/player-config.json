@@ -1,0 +1,11 @@
+{
+  "loaderUrl": "Build/orbital-greenhouse.loader.js?v=5a0d3b9eb87434a1",
+  "dataUrl": "Build/orbital-greenhouse.data.unityweb?v=e89c6a4a6e354524",
+  "frameworkUrl": "Build/orbital-greenhouse.framework.js.unityweb?v=4ebda3ba647f0ff3",
+  "codeUrl": "Build/orbital-greenhouse.wasm.unityweb?v=a3a7facefc536672",
+  "streamingAssetsUrl": "StreamingAssets",
+  "companyName": "CSS5190",
+  "productName": "Orbital Greenhouse",
+  "productVersion": "1.0",
+  "devicePixelRatio": 1
+}

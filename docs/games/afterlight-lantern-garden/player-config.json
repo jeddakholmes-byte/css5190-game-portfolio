@@ -1,0 +1,11 @@
+{
+  "loaderUrl": "Build/afterlight-lantern-garden.loader.js?v=2bb467fac0a3f319",
+  "dataUrl": "Build/afterlight-lantern-garden.data.unityweb?v=3de79a9fb77bfa71",
+  "frameworkUrl": "Build/afterlight-lantern-garden.framework.js.unityweb?v=452692a60dcf2471",
+  "codeUrl": "Build/afterlight-lantern-garden.wasm.unityweb?v=d29efe8fa5634ee8",
+  "streamingAssetsUrl": "StreamingAssets",
+  "companyName": "CSS5190",
+  "productName": "Afterlight Lantern Garden",
+  "productVersion": "1.0",
+  "devicePixelRatio": 1
+}

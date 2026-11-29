@@ -1,0 +1,11 @@
+{
+  "loaderUrl": "Build/warehouse-hazards.loader.js?v=b8a06dcdec588b1c",
+  "dataUrl": "Build/warehouse-hazards.data.unityweb?v=c92ea99cff894593",
+  "frameworkUrl": "Build/warehouse-hazards.framework.js.unityweb?v=6860184b41af51e4",
+  "codeUrl": "Build/warehouse-hazards.wasm.unityweb?v=813e25fec14cf2d5",
+  "streamingAssetsUrl": "StreamingAssets",
+  "companyName": "CSS5190",
+  "productName": "Simple Interactive 3D Scene",
+  "productVersion": "1.0",
+  "devicePixelRatio": 1
+}

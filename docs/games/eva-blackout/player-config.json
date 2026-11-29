@@ -1,0 +1,11 @@
+{
+  "loaderUrl": "Build/eva-blackout.loader.js?v=77c7aea63e6eee4f",
+  "dataUrl": "Build/eva-blackout.data.unityweb?v=ef80da52ca4f47c4",
+  "frameworkUrl": "Build/eva-blackout.framework.js.unityweb?v=f11654e399937b20",
+  "codeUrl": "Build/eva-blackout.wasm.unityweb?v=48238acf7bbba865",
+  "streamingAssetsUrl": "StreamingAssets",
+  "companyName": "CSS5190",
+  "productName": "EVA Blackout",
+  "productVersion": "1.0",
+  "devicePixelRatio": 1
+}

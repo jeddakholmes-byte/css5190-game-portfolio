@@ -1,0 +1,109 @@
+import { mkdir, writeFile } from 'node:fs/promises';
+import { projects } from './projects.mjs';
+
+const root = new URL('../docs/', import.meta.url);
+const siteName = 'Game Your Psychology';
+const repo = 'https://github.com/jeddakholmes-byte/css5190-game-portfolio';
+const creditText = 'Some artwork, music, models, and other assets came from online or third-party sources. Copyright and other rights remain with their respective holders. This portfolio presents the coursework and its playable builds for educational display.';
+
+const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const links = (entries = []) => entries.map(([label, url]) => `<li><a href="${escape(url)}">${escape(label)}</a></li>`).join('');
+const projectUrl = (project) => `work/${project.slug}/`;
+const playUrl = (project) => `games/${project.slug}/`;
+const preview = (project, base = '') => `<img src="${base}media/${project.slug}.jpg" alt="${escape(project.imageAlt)}" width="1600" height="900" loading="lazy">`;
+const play = (project, base = '', style = 'button button-primary') => `<a class="${style}" href="${base}${playUrl(project)}" aria-label="Play ${escape(project.title)} in browser">Play in browser <span aria-hidden="true">▶</span></a>`;
+
+function page({ title, description, base = '', body }) {
+  const home = base || './';
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="${escape(description)}">
+  <meta name="theme-color" content="#f3f3eb">
+  <title>${escape(title)}</title>
+  <link rel="icon" href="${base}assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="${base}assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="${home}"><span class="mark" aria-hidden="true">✦</span> CSS5190 <span class="wordmark-sub">/ Game portfolio</span></a>
+    <nav aria-label="Main navigation"><a href="${base}#assignments">Assignments</a><a href="${base}#credits">Credits</a></nav>
+  </header>
+  ${body}
+  <footer class="site-footer wrap"><p>CSS5190 · Fall 2026 · CUHK-Shenzhen</p><a href="${repo}">GitHub repository</a></footer>
+</body>
+</html>
+`;
+}
+
+function tile(project) {
+  return `<article class="tile" id="a${project.number}">
+    <a class="tile-image" href="${projectUrl(project)}" aria-label="View ${escape(project.title)}">${preview(project)}</a>
+    <div class="tile-body">
+      <p class="eyebrow"><span>A${project.number}</span> ${project.category}</p>
+      <h3><a href="${projectUrl(project)}">${escape(project.title)}</a></h3>
+      <p class="summary">${escape(project.summary)}</p>
+      <div class="actions">${play(project)}<a class="button button-quiet" href="${projectUrl(project)}#recording" aria-label="Watch ${escape(project.title)} recording">Watch recording</a></div>
+    </div>
+  </article>`;
+}
+
+const featured = projects.at(-1);
+const home = page({
+  title: `${siteName} | CSS5190 Portfolio`,
+  description: 'Five playable Unity assignments and their recorded demos from CSS5190 at CUHK-Shenzhen.',
+  body: `<main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow">Qiu Chaowei <span>·</span> Unity coursework</p>
+        <h1 id="title">Game Your<br><em>Psychology.</em></h1>
+        <p class="lede">Five Unity projects, from a first physics scene to a playable narrative obstacle course.</p>
+        <a class="button button-primary" href="#assignments">Explore the assignments</a>
+      </div>
+      <a class="hero-image" href="${projectUrl(featured)}" aria-label="View The Last Signal, assignment 05">
+        <img src="media/${featured.slug}.jpg" alt="${featured.imageAlt}" width="1600" height="900" fetchpriority="high">
+        <span class="hero-caption"><strong>The Last Signal</strong><small>Assignment 05</small></span>
+      </a>
+    </section>
+    <section class="projects" id="assignments" aria-labelledby="work-title">
+      <div class="section-head"><h2 id="work-title">The assignments</h2><p>Play the Unity builds or watch the recorded demos.</p></div>
+      <div class="project-grid">${projects.map(tile).join('\n')}</div>
+    </section>
+    <section class="credits" id="credits" aria-labelledby="credits-title">
+      <div><h2 id="credits-title">Asset credits</h2><p>${creditText}</p></div>
+      <ul>${links(projects.map((project) => [project.title, `${projectUrl(project)}#credits`]))}</ul>
+    </section>
+  </main>`,
+});
+
+await writeFile(new URL('index.html', root), home);
+
+for (const [index, project] of projects.entries()) {
+  const base = '../../';
+  const video = `assignment-${project.number}${project.part ? '-part-1' : ''}.mp4`;
+  const next = projects[index + 1] ?? projects[0];
+  const folder = new URL(projectUrl(project), root);
+  await mkdir(folder, { recursive: true });
+  await writeFile(new URL('index.html', folder), page({
+    title: `${project.title} | CSS5190`, description: project.summary, base,
+    body: `<main id="main" class="wrap detail">
+      <a class="back" href="${base}#assignments">All assignments</a>
+      <div class="detail-heading">
+        <div><p class="eyebrow"><span>A${project.number}</span> ${project.category}</p><h1>${escape(project.title)}</h1><p class="lede">${escape(project.summary)}</p></div>
+        <div class="control-card"><h2>How to play</h2><p>${escape(project.controls)}</p><p class="muted">For the best experience, play on a desktop browser.</p>${play(project, base)}</div>
+      </div>
+      <section id="recording" class="recording" aria-labelledby="recording-heading">
+        <div class="section-head"><h2 id="recording-heading">Recorded demo${project.part ? ' · Part 1' : ''}</h2><a href="${base}media/${video}">Open MP4</a></div>
+        <video controls playsinline preload="none" poster="${base}media/${project.slug}.jpg" aria-label="${escape(project.title)} recorded demo${project.part ? ', Part 1' : ''}">
+          <source src="${base}media/${video}" type="video/mp4">
+          <a href="${base}media/${video}">Open the MP4 recording</a>
+        </video>
+      </section>
+      <section class="credits detail-credits" id="credits" aria-labelledby="credits-title"><div><h2 id="credits-title">Asset credits</h2><p>${escape(project.credits)}</p></div>${project.sources ? `<ul>${links(project.sources)}</ul>` : ''}</section>
+      <a class="next-project" href="${base}${projectUrl(next)}"><span class="eyebrow">Next assignment · A${next.number}</span><strong>${escape(next.title)}</strong></a>
+    </main>`,
+  }));
+}

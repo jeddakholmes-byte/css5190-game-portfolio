@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Play Orbital Greenhouse | CSS5190</title>
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/player.css">
+  <script defer src="../../assets/player.js"></script>
+</head>
+<body class="player-page">
+  <header class="site-header wrap"><a class="wordmark" href="../../"><span class="mark" aria-hidden="true">✦</span> CSS5190 <span class="wordmark-sub">/ Game portfolio</span></a><nav aria-label="Player navigation"><a href="../../work/orbital-greenhouse/">Assignment details</a></nav></header>
+  <main class="wrap player-main">
+    <div class="player-heading"><div><p class="eyebrow">Assignment 02</p><h1>Orbital Greenhouse</h1></div><a href="../../work/orbital-greenhouse/#recording">Watch recording</a></div>
+    <div class="screen" id="screen">
+      <canvas id="game" tabindex="0" aria-label="Orbital Greenhouse game" hidden></canvas>
+      <div class="splash" id="splash">
+        <img src="../../media/orbital-greenhouse.jpg" alt="" width="1600" height="900">
+        <div class="splash-content">
+          <button class="button button-primary" id="start">Launch game <span aria-hidden="true">▶</span></button>
+          <p id="status" role="status"></p>
+          <progress id="progress" aria-label="Game loading progress" max="1" value="0" hidden></progress>
+        </div>
+      </div>
+    </div>
+    <div class="player-tools"><p>Use WASD to move, F to toggle forward walking, Tab to change camera, and R to restart.</p><button class="button button-quiet" id="fullscreen" disabled>Fullscreen</button></div>
+    <noscript><p>JavaScript is required to run the playable build. <a href="../../work/orbital-greenhouse/#recording">Watch the recording.</a></p></noscript>
+  </main>
+</body>
+</html>
