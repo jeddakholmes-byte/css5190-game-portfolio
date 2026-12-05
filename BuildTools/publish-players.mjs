@@ -49,7 +49,7 @@ for (const project of projects.filter(({ number }) => !numbers.length || numbers
   <script defer src="../../assets/player.js"></script>
 </head>
 <body class="player-page">
-  <header class="site-header wrap"><a class="wordmark" href="../../"><span class="mark" aria-hidden="true">✦</span> CSS5190 <span class="wordmark-sub">/ Game portfolio</span></a><nav aria-label="Player navigation"><a href="../../work/${slug}/">Assignment details</a></nav></header>
+  <header class="site-header wrap"><a class="wordmark" href="../../"><span class="mark" aria-hidden="true">✦</span> CSS5190 <span class="wordmark-sub">/ Game portfolio</span></a><nav aria-label="Player navigation"><a class="button button-quiet" href="../../"><span aria-hidden="true">←</span> Back to portfolio</a><a href="../../work/${slug}/">Assignment details</a></nav></header>
   <main class="wrap player-main">
     <div class="player-heading"><div><p class="eyebrow">Assignment ${number}</p><h1>${title}</h1></div><a href="../../work/${slug}/#recording">Watch recording${project.part ? ' · Part 1' : ''}</a></div>
     <div class="screen" id="screen">

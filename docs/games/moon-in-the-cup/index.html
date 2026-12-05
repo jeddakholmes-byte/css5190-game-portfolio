@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f4eb">
+  <meta name="description" content="A magic 3D camera game about seeing things from a different angle.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23282544%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27 fill=%27%23ffda78%27/%3E%3C/svg%3E">
+  <title>Put the Moon in the Cup</title>
+  <script type="module" crossorigin src="./assets/index-Du1jXpTA.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-va3aiMOv.css">
+  <style>
+    .portfolio-nav { display: flex; align-items: center; min-height: 39px; padding-top: 5px; }
+    .portfolio-nav a { display: inline-flex; align-items: center; gap: .48em; padding: .3em .67em; border-radius: .55em; color: #4a3e65; font-size: .88rem; font-weight: 750; }
+    .portfolio-nav a:hover { background: #fffaf1; }
+    .portfolio-nav a:focus-visible { outline: 2px solid #694eb0; outline-offset: 2px; }
+  </style>
+</head>
+<body data-level="0">
+  <main class="layout">
+    <nav class="portfolio-nav" aria-label="Portfolio navigation">
+      <a href="../../"><span aria-hidden="true">←</span> Back to portfolio</a>
+    </nav>
+    <header class="topbar">
+      <div class="identity">
+        <button id="brand-egg" class="brand-icon" type="button" aria-label="Magic Camera logo"><span data-icon="camera"></span></button>
+        <div class="brand-text">
+          <span>Magic Camera</span>
+          <small>3D Perspective Storybook</small>
+        </div>
+      </div>
+      <ol id="stars" class="progress" aria-label="Choose or replay any level"></ol>
+      <div class="toolbar">
+        <button id="secret-pill" class="secret-pill" type="button" aria-label="Open magic secrets clues" hidden>
+          <span data-icon="sparkle"></span>
+          <span id="secret-count">0/20</span>
+        </button>
+        <button id="sound" class="icon-button" type="button" aria-label="Turn sound on" aria-pressed="false"><span data-icon="muted"></span></button>
+        <button id="album-button" class="icon-button" type="button" aria-label="Open photo album"><span data-icon="album"></span><span id="photo-count" hidden>0</span></button>
+      </div>
+    </header>
+
+    <section id="stage" class="stage" data-level="0" data-state="loading" aria-label="Magic camera view">
+      <div id="world" role="img" aria-label="A 3D world with two objects at different distances"></div>
+      <div class="stage-frame" aria-hidden="true"></div>
+      <div class="viewfinder" aria-hidden="true"><i></i><i></i><i></i><i></i><b class="reticle"></b></div>
+      <div id="loading" class="screen loading">
+        <div class="loading-badge"><span data-icon="camera"></span></div>
+        <progress id="load-progress" max="100" value="15" aria-label="Loading the camera"></progress>
+        <p id="load-message">Warming up the camera…</p>
+      </div>
+      <div id="welcome" class="welcome" hidden>
+        <div class="welcome-tag"><span data-icon="sparkle"></span> 3D Magic Camera · 4 Worlds · 20 Secrets</div>
+        <h1>Put the Moon<br>in the Cup<span>.</span></h1>
+        <p>Turn the camera, peek from unexpected angles,<br>and watch every picture come alive.</p>
+        <div id="welcome-cards" class="welcome-cards"></div>
+        <button id="start" type="button" class="primary"><span data-icon="camera"></span> Start snapping</button>
+      </div>
+      <div id="hud" class="hud" hidden>
+        <aside id="target-card" class="target" aria-label="Picture to make">
+          <div class="target-tape" aria-hidden="true"></div>
+          <span id="level-stamp" class="level-stamp">01</span>
+          <div id="target-art"></div>
+          <h2 id="level-name"></h2>
+        </aside>
+        <div id="reward-banner" class="reward-banner" hidden><span data-icon="sparkle"></span><span></span></div>
+        <div class="stage-top-right">
+          <button id="prev-level" class="icon-button" type="button" aria-label="Go to previous level" title="Previous level" hidden><span class="flip-arrow" data-icon="arrow"></span></button>
+          <button id="reset" class="icon-button" type="button" aria-label="Reset camera angle and distance" title="Reset view"><span data-icon="reset"></span></button>
+        </div>
+        <span id="hint" class="hint" aria-hidden="true" hidden>➜</span>
+        <button id="stage-album" class="icon-button stage-album" type="button" aria-label="Open photo album" hidden><span data-icon="album"></span><span id="stage-count" hidden>0</span></button>
+        <div id="zoom" class="zoom" style="--zoom-progress:0" hidden>
+          <button id="zoom-in-btn" class="zoom-step" type="button" aria-label="Move camera closer"><span data-icon="zoom-in"></span></button>
+          <div id="zoom-track" class="zoom-track" role="presentation">
+            <div class="zoom-rail">
+              <div id="zoom-fill" class="zoom-fill"></div>
+            </div>
+            <div id="zoom-thumb" class="zoom-thumb"></div>
+            <input id="distance" class="sr-only" type="range" min="0" max="100" value="0" aria-label="Camera distance">
+          </div>
+          <button id="zoom-out-btn" class="zoom-step" type="button" aria-label="Move camera farther"><span data-icon="zoom-out"></span></button>
+        </div>
+        <div id="action" class="action">
+          <p id="instruction">
+            <span data-icon="hand"></span>
+            <span class="instruction-text"></span>
+            <span id="focus-meter" class="focus-meter" aria-hidden="true"><i id="focus-bar"></i></span>
+          </p>
+          <button id="next" type="button" class="primary" hidden>Next picture <span data-icon="arrow"></span></button>
+        </div>
+      </div>
+      <button id="secret-toast" class="secret-toast" type="button" hidden><span data-icon="sparkle"></span><span></span></button>
+      <div id="flash" class="flash" aria-hidden="true"></div>
+      <figure id="snapshot" class="snapshot" aria-hidden="true" hidden><img alt=""><figcaption></figcaption></figure>
+      <div id="announcement" class="sr-only" role="status"></div>
+    </section>
+    <footer class="bottom">
+      <span id="status"><span data-icon="sparkle"></span><span>Four pictures to discover</span></span>
+      <span class="control-note">Drag to explore · Tap &amp; peek for secrets <span data-icon="hand"></span></span>
+    </footer>
+  </main>
+
+  <dialog id="album" aria-labelledby="album-title">
+    <div class="album-content">
+      <button id="close-album" class="icon-button close-album" type="button" aria-label="Close album"><span data-icon="close"></span></button>
+      <div class="album-kicker"><span data-icon="sparkle"></span> PUT THE MOON IN THE CUP</div>
+      <h2 id="album-title">My Magic Album</h2>
+      <p id="album-description"></p>
+      <div id="photo-grid" class="photo-grid"></div>
+      <div class="album-actions">
+        <button id="save" class="primary" type="button" hidden><span data-icon="download"></span> Save postcard</button>
+        <button id="again" class="secondary" type="button" hidden><span data-icon="reset"></span> Play again</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="secrets-dialog" aria-labelledby="secrets-title">
+    <div class="album-content secrets-content">
+      <button id="close-secrets" class="icon-button close-album" type="button" aria-label="Close secrets guide"><span data-icon="close"></span></button>
+      <div class="album-kicker"><span data-icon="sparkle"></span> EXPLORER FIELD GUIDE</div>
+      <h2 id="secrets-title">Hidden Magic Secrets</h2>
+      <p id="secrets-summary"></p>
+      <div id="secrets-list" class="secrets-list"></div>
+    </div>
+  </dialog>
+
+</body>
+</html>

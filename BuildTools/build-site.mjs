@@ -53,21 +53,26 @@ function tile(project) {
   </article>`;
 }
 
-const featured = projects.at(-1);
+const moonGame = {
+  title: 'Put the Moon in the Cup',
+  path: 'games/moon-in-the-cup/',
+  image: 'media/moon-in-the-cup.jpg',
+};
 const home = page({
   title: `${siteName} | CSS5190 Portfolio`,
-  description: 'Five playable Unity assignments and their recorded demos from CSS5190 at CUHK-Shenzhen.',
+  description: 'A 3D forced-perspective camera game and five playable Unity assignments by Qiu Chaowei.',
   body: `<main id="main" class="wrap">
     <section class="hero" aria-labelledby="title">
       <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow">Qiu Chaowei <span>·</span> Unity coursework</p>
+        <p class="eyebrow hero-eyebrow">Qiu Chaowei <span>·</span> Game design</p>
         <h1 id="title">Game Your<br><em>Psychology.</em></h1>
-        <p class="lede">Five Unity projects, from a first physics scene to a playable narrative obstacle course.</p>
-        <a class="button button-primary" href="#assignments">Explore the assignments</a>
+        <p class="lede">Move the camera to catch the moon in a teacup, then turn four magical snapshots into a postcard.</p>
+        <div class="actions"><a class="button button-primary" href="${moonGame.path}">Play Put the Moon in the Cup <span aria-hidden="true">▶</span></a><a class="button button-quiet" href="${moonGame.path}design-report.pdf" lang="zh-CN">设计报告（PDF）</a></div>
+        <p><a href="#assignments">Explore the five Unity assignments</a></p>
       </div>
-      <a class="hero-image" href="${projectUrl(featured)}" aria-label="View The Last Signal, assignment 05">
-        <img src="media/${featured.slug}.jpg" alt="${featured.imageAlt}" width="1600" height="900" fetchpriority="high">
-        <span class="hero-caption"><strong>The Last Signal</strong><small>Assignment 05</small></span>
+      <a class="hero-image" href="${moonGame.path}" aria-label="Play ${moonGame.title}">
+        <img src="${moonGame.image}" alt="A glowing moon rests in a porcelain teacup against a deep blue sky" width="960" height="720" fetchpriority="high">
+        <span class="hero-caption"><strong>${moonGame.title}</strong><small>3D camera puzzle</small></span>
       </a>
     </section>
     <section class="projects" id="assignments" aria-labelledby="work-title">
@@ -76,7 +81,7 @@ const home = page({
     </section>
     <section class="credits" id="credits" aria-labelledby="credits-title">
       <div><h2 id="credits-title">Asset credits</h2><p>${creditText}</p></div>
-      <ul>${links(projects.map((project) => [project.title, `${projectUrl(project)}#credits`]))}</ul>
+      <ul>${links([...projects.map((project) => [project.title, `${projectUrl(project)}#credits`]), ['TripoSR · cloud and tree', `${moonGame.path}TripoSR-LICENSE.txt`]])}</ul>
     </section>
   </main>`,
 });
@@ -92,7 +97,7 @@ for (const [index, project] of projects.entries()) {
   await writeFile(new URL('index.html', folder), page({
     title: `${project.title} | CSS5190`, description: project.summary, base,
     body: `<main id="main" class="wrap detail">
-      <a class="back" href="${base}#assignments">All assignments</a>
+      <a class="back" href="${base}">Back to portfolio</a>
       <div class="detail-heading">
         <div><p class="eyebrow"><span>A${project.number}</span> ${project.category}</p><h1>${escape(project.title)}</h1><p class="lede">${escape(project.summary)}</p></div>
         <div class="control-card"><h2>How to play</h2><p>${escape(project.controls)}</p><p class="muted">For the best experience, play on a desktop browser.</p>${play(project, base)}</div>

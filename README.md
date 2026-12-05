@@ -12,6 +12,8 @@ Qiu Chaowei’s five Unity assignments for CSS5190 at CUHK-Shenzhen, Fall 2026.
 | 04 | EVA Blackout | [Play](https://jeddakholmes-byte.github.io/css5190-game-portfolio/games/eva-blackout/) |
 | 05 | The Last Signal | [Play](https://jeddakholmes-byte.github.io/css5190-game-portfolio/games/the-last-signal/) |
 
+[Play Put the Moon in the Cup](https://jeddakholmes-byte.github.io/css5190-game-portfolio/games/moon-in-the-cup/), a browser-based 3D camera puzzle for ages 6–8. The [Chinese design report](https://jeddakholmes-byte.github.io/css5190-game-portfolio/games/moon-in-the-cup/design-report.pdf) is available alongside the game.
+
 Each assignment page includes the recorded demo, play instructions, and asset credits. Assignment 05 includes the Part 1 recording.
 
 ## Preview and rebuild
