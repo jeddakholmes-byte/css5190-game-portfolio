@@ -1,0 +1,2369 @@
+{
+ "counts": {
+  "source": 80,
+  "embedded": 77,
+  "release": 85
+ },
+ "meshes": [
+  {
+   "key": "alarm_clock_01",
+   "group": "source",
+   "triangles": 8985
+  },
+  {
+   "key": "alarm_clock_01",
+   "group": "release",
+   "triangles": 8985
+  },
+  {
+   "key": "book_encyclopedia_set_01",
+   "group": "source",
+   "triangles": 67306
+  },
+  {
+   "key": "book_encyclopedia_set_01",
+   "group": "release",
+   "triangles": 67306
+  },
+  {
+   "key": "ceramic_vase_01",
+   "group": "source",
+   "triangles": 10296
+  },
+  {
+   "key": "ceramic_vase_01",
+   "group": "release",
+   "triangles": 10296
+  },
+  {
+   "key": "chinese_stool",
+   "group": "source",
+   "triangles": 1090
+  },
+  {
+   "key": "chinese_stool",
+   "group": "release",
+   "triangles": 1090
+  },
+  {
+   "key": "desk_lamp_arm_01",
+   "group": "source",
+   "triangles": 24102
+  },
+  {
+   "key": "desk_lamp_arm_01",
+   "group": "release",
+   "triangles": 24102
+  },
+  {
+   "key": "dining_chair_02",
+   "group": "source",
+   "triangles": 22013
+  },
+  {
+   "key": "drawer_cabinet",
+   "group": "source",
+   "triangles": 26406
+  },
+  {
+   "key": "drawer_cabinet",
+   "group": "release",
+   "triangles": 12409
+  },
+  {
+   "key": "electric_stove",
+   "group": "source",
+   "triangles": 13914
+  },
+  {
+   "key": "modern_ceiling_lamp_01",
+   "group": "source",
+   "triangles": 5602
+  },
+  {
+   "key": "multi_cleaner_bottle",
+   "group": "source",
+   "triangles": 6792
+  },
+  {
+   "key": "multi_cleaner_bottle",
+   "group": "release",
+   "triangles": 6792
+  },
+  {
+   "key": "painted_wooden_chair_01",
+   "group": "source",
+   "triangles": 724
+  },
+  {
+   "key": "painted_wooden_chair_01",
+   "group": "release",
+   "triangles": 724
+  },
+  {
+   "key": "potted_plant_01",
+   "group": "source",
+   "triangles": 176226
+  },
+  {
+   "key": "potted_plant_01",
+   "group": "release",
+   "triangles": 57889
+  },
+  {
+   "key": "sofa_02",
+   "group": "source",
+   "triangles": 2728
+  },
+  {
+   "key": "sofa_03",
+   "group": "source",
+   "triangles": 8004
+  },
+  {
+   "key": "sofa_03",
+   "group": "release",
+   "triangles": 8004
+  },
+  {
+   "key": "throw_pillows_01",
+   "group": "source",
+   "triangles": 6362
+  },
+  {
+   "key": "throw_pillows_01",
+   "group": "release",
+   "triangles": 6362
+  },
+  {
+   "key": "vintage_electric_kettle",
+   "group": "source",
+   "triangles": 14838
+  },
+  {
+   "key": "vintage_electric_kettle",
+   "group": "release",
+   "triangles": 14838
+  },
+  {
+   "key": "vintage_microwave",
+   "group": "source",
+   "triangles": 8120
+  },
+  {
+   "key": "vintage_microwave",
+   "group": "release",
+   "triangles": 8120
+  },
+  {
+   "key": "vintage_suitcase",
+   "group": "source",
+   "triangles": 16474
+  },
+  {
+   "key": "vintage_suitcase",
+   "group": "release",
+   "triangles": 16474
+  },
+  {
+   "key": "wall_clock",
+   "group": "source",
+   "triangles": 3658
+  },
+  {
+   "key": "wall_clock",
+   "group": "release",
+   "triangles": 3658
+  },
+  {
+   "key": "wooden_stool_01",
+   "group": "source",
+   "triangles": 10946
+  },
+  {
+   "key": "wooden_stool_01",
+   "group": "release",
+   "triangles": 10946
+  }
+ ],
+ "rows": [
+  {
+   "name": "assets/family.png",
+   "group": "source",
+   "width": 1254,
+   "height": 1254,
+   "min": 17,
+   "max": 230,
+   "mean": 108
+  },
+  {
+   "name": "assets/family_diff.jpg",
+   "group": "source",
+   "width": 1254,
+   "height": 1254,
+   "min": 17,
+   "max": 230,
+   "mean": 108
+  },
+  {
+   "name": "assets/marble_01_diff.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 85,
+   "max": 172,
+   "mean": 152
+  },
+  {
+   "name": "assets/moments_diff.jpg",
+   "group": "source",
+   "width": 1254,
+   "height": 1254,
+   "min": 25,
+   "max": 230,
+   "mean": 110
+  },
+  {
+   "name": "assets/plastered_wall_02_diff.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 163,
+   "max": 181,
+   "mean": 176
+  },
+  {
+   "name": "assets/rooftop_day_diff.jpg",
+   "group": "source",
+   "width": 3072,
+   "height": 1536,
+   "min": 8,
+   "max": 252,
+   "mean": 128
+  },
+  {
+   "name": "assets/urban_street_01_diff.jpg",
+   "group": "source",
+   "width": 4096,
+   "height": 2048,
+   "min": 4,
+   "max": 251,
+   "mean": 113
+  },
+  {
+   "name": "assets/venice_sunset_diff.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 1024,
+   "min": 10,
+   "max": 231,
+   "mean": 148
+  },
+  {
+   "name": "assets/wood_floor_deck_diff.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 13,
+   "max": 205,
+   "mean": 59
+  },
+  {
+   "name": "assets/wood_floor_worn_diff.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 38,
+   "max": 122,
+   "mean": 91
+  },
+  {
+   "name": "assets/wood_planks_grey_diff.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 11,
+   "max": 121,
+   "mean": 67
+  },
+  {
+   "name": "assets/wood_table_001_diff.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 4,
+   "max": 67,
+   "mean": 32
+  },
+  {
+   "name": "assets/wool_boucle_diff.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1269,
+   "min": 17,
+   "max": 211,
+   "mean": 107
+  },
+  {
+   "name": "assets/hd/alarm_clock_01_diff_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 0,
+   "max": 244,
+   "mean": 126
+  },
+  {
+   "name": "assets/hd/alarm_clock_01_nor_gl_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 68,
+   "max": 206,
+   "mean": 168
+  },
+  {
+   "name": "assets/hd/book_encyclopedia_set_01_cover_diff_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 24,
+   "max": 218,
+   "mean": 50
+  },
+  {
+   "name": "assets/hd/book_encyclopedia_set_01_cover_nor_gl_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 154,
+   "max": 181,
+   "mean": 170
+  },
+  {
+   "name": "assets/hd/book_encyclopedia_set_01_paper_diff_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 167,
+   "max": 211,
+   "mean": 192
+  },
+  {
+   "name": "assets/hd/book_encyclopedia_set_01_paper_nor_gl_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 117,
+   "max": 198,
+   "mean": 172
+  },
+  {
+   "name": "assets/hd/book_encyclopedia_set_01_paper_roughness_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 76,
+   "max": 76,
+   "mean": 76
+  },
+  {
+   "name": "assets/hd/ceramic_vase_01_diff_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 114,
+   "max": 240,
+   "mean": 210
+  },
+  {
+   "name": "assets/hd/ceramic_vase_01_nor_gl_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 157,
+   "max": 177,
+   "mean": 170
+  },
+  {
+   "name": "assets/hd/chinese_stool_diff_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 16,
+   "max": 97,
+   "mean": 47
+  },
+  {
+   "name": "assets/hd/chinese_stool_nor_gl_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 82,
+   "max": 202,
+   "mean": 165
+  },
+  {
+   "name": "assets/hd/desk_lamp_arm_01_diff_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 9,
+   "max": 255,
+   "mean": 138
+  },
+  {
+   "name": "assets/hd/desk_lamp_arm_01_nor_gl_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 75,
+   "max": 206,
+   "mean": 166
+  },
+  {
+   "name": "assets/hd/drawer_cabinet_diff_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 0,
+   "max": 235,
+   "mean": 92
+  },
+  {
+   "name": "assets/hd/drawer_cabinet_nor_gl_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 149,
+   "max": 179,
+   "mean": 170
+  },
+  {
+   "name": "assets/hd/marble_01_diff_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 85,
+   "max": 172,
+   "mean": 152
+  },
+  {
+   "name": "assets/hd/marble_01_diff_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 64,
+   "max": 172,
+   "mean": 152
+  },
+  {
+   "name": "assets/hd/marble_01_nor_gl_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 155,
+   "max": 171,
+   "mean": 168
+  },
+  {
+   "name": "assets/hd/marble_01_rough_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 127,
+   "max": 169,
+   "mean": 129
+  },
+  {
+   "name": "assets/hd/multi_cleaner_bottle_diff_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 25,
+   "max": 195,
+   "mean": 143
+  },
+  {
+   "name": "assets/hd/multi_cleaner_bottle_nor_gl_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 95,
+   "max": 193,
+   "mean": 169
+  },
+  {
+   "name": "assets/hd/painted_wooden_chair_01_diff_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 44,
+   "max": 237,
+   "mean": 173
+  },
+  {
+   "name": "assets/hd/painted_wooden_chair_01_nor_gl_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 97,
+   "max": 207,
+   "mean": 168
+  },
+  {
+   "name": "assets/hd/plastered_wall_02_diff_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 163,
+   "max": 181,
+   "mean": 176
+  },
+  {
+   "name": "assets/hd/plastered_wall_02_diff_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 158,
+   "max": 183,
+   "mean": 176
+  },
+  {
+   "name": "assets/hd/plastered_wall_02_nor_gl_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 118,
+   "max": 194,
+   "mean": 168
+  },
+  {
+   "name": "assets/hd/potted_plant_01_leaves_diff_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 0,
+   "max": 150,
+   "mean": 58
+  },
+  {
+   "name": "assets/hd/potted_plant_01_leaves_nor_gl_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 75,
+   "max": 210,
+   "mean": 168
+  },
+  {
+   "name": "assets/hd/potted_plant_01_leaves_rough_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 101,
+   "max": 210,
+   "mean": 141
+  },
+  {
+   "name": "assets/hd/potted_plant_01_pot_diff_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 39,
+   "max": 181,
+   "mean": 114
+  },
+  {
+   "name": "assets/hd/potted_plant_01_pot_nor_gl_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 73,
+   "max": 207,
+   "mean": 167
+  },
+  {
+   "name": "assets/hd/potted_plant_01_pot_rough_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 80,
+   "max": 254,
+   "mean": 147
+  },
+  {
+   "name": "assets/hd/sofa_03_diff_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 0,
+   "max": 164,
+   "mean": 63
+  },
+  {
+   "name": "assets/hd/sofa_03_nor_gl_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 75,
+   "max": 208,
+   "mean": 169
+  },
+  {
+   "name": "assets/hd/sofa_03_rough_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 50,
+   "max": 208,
+   "mean": 120
+  },
+  {
+   "name": "assets/hd/throw_pillows_01_diff_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 11,
+   "max": 157,
+   "mean": 81
+  },
+  {
+   "name": "assets/hd/throw_pillows_01_nor_gl_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 78,
+   "max": 207,
+   "mean": 161
+  },
+  {
+   "name": "assets/hd/throw_pillows_01_rough_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 144,
+   "max": 241,
+   "mean": 208
+  },
+  {
+   "name": "assets/hd/vintage_electric_kettle_diff_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 0,
+   "max": 221,
+   "mean": 89
+  },
+  {
+   "name": "assets/hd/vintage_electric_kettle_nor_gl_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 68,
+   "max": 204,
+   "mean": 168
+  },
+  {
+   "name": "assets/hd/vintage_microwave_diff_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 0,
+   "max": 245,
+   "mean": 73
+  },
+  {
+   "name": "assets/hd/vintage_microwave_nor_gl_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 74,
+   "max": 201,
+   "mean": 168
+  },
+  {
+   "name": "assets/hd/vintage_suitcase_01_diff_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 31,
+   "max": 139,
+   "mean": 68
+  },
+  {
+   "name": "assets/hd/vintage_suitcase_01_nor_gl_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 69,
+   "max": 209,
+   "mean": 167
+  },
+  {
+   "name": "assets/hd/vintage_suitcase_02_diff_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 31,
+   "max": 180,
+   "mean": 70
+  },
+  {
+   "name": "assets/hd/vintage_suitcase_02_nor_gl_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 69,
+   "max": 209,
+   "mean": 167
+  },
+  {
+   "name": "assets/hd/wall_clock_diff_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 0,
+   "max": 241,
+   "mean": 138
+  },
+  {
+   "name": "assets/hd/wall_clock_nor_gl_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 115,
+   "max": 202,
+   "mean": 167
+  },
+  {
+   "name": "assets/hd/wooden_stool_01_diff_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 4,
+   "max": 216,
+   "mean": 92
+  },
+  {
+   "name": "assets/hd/wooden_stool_01_nor_gl_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 67,
+   "max": 210,
+   "mean": 165
+  },
+  {
+   "name": "assets/hd/wooden_stool_01_rough_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 77,
+   "max": 247,
+   "mean": 134
+  },
+  {
+   "name": "assets/hd/wood_floor_deck_diff_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 13,
+   "max": 205,
+   "mean": 59
+  },
+  {
+   "name": "assets/hd/wood_floor_deck_nor_gl_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 108,
+   "max": 201,
+   "mean": 169
+  },
+  {
+   "name": "assets/hd/wood_floor_worn_diff_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 38,
+   "max": 122,
+   "mean": 91
+  },
+  {
+   "name": "assets/hd/wood_floor_worn_diff_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 37,
+   "max": 126,
+   "mean": 91
+  },
+  {
+   "name": "assets/hd/wood_floor_worn_nor_gl_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 151,
+   "max": 183,
+   "mean": 169
+  },
+  {
+   "name": "assets/hd/wood_planks_grey_diff_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 11,
+   "max": 121,
+   "mean": 67
+  },
+  {
+   "name": "assets/hd/wood_planks_grey_diff_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 3,
+   "max": 132,
+   "mean": 67
+  },
+  {
+   "name": "assets/hd/wood_planks_grey_nor_gl_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 108,
+   "max": 199,
+   "mean": 169
+  },
+  {
+   "name": "assets/hd/wood_table_001_diff_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 4,
+   "max": 67,
+   "mean": 32
+  },
+  {
+   "name": "assets/hd/wood_table_001_diff_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2048,
+   "min": 3,
+   "max": 81,
+   "mean": 32
+  },
+  {
+   "name": "assets/hd/wood_table_001_nor_gl_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 166,
+   "max": 172,
+   "mean": 170
+  },
+  {
+   "name": "assets/hd/wood_table_001_rough_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1024,
+   "min": 16,
+   "max": 116,
+   "mean": 60
+  },
+  {
+   "name": "assets/hd/wool_boucle_diff_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1269,
+   "min": 17,
+   "max": 211,
+   "mean": 107
+  },
+  {
+   "name": "assets/hd/wool_boucle_diff_2k.jpg",
+   "group": "source",
+   "width": 2048,
+   "height": 2538,
+   "min": 10,
+   "max": 215,
+   "mean": 108
+  },
+  {
+   "name": "assets/hd/wool_boucle_nor_gl_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1269,
+   "min": 140,
+   "max": 192,
+   "mean": 169
+  },
+  {
+   "name": "assets/hd/wool_boucle_rough_1k.jpg",
+   "group": "source",
+   "width": 1024,
+   "height": 1269,
+   "min": 85,
+   "max": 250,
+   "mean": 167
+  },
+  {
+   "name": "alarm_clock_01/alarm_clock_01_nor_gl.png",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 77,
+   "max": 202,
+   "mean": 168
+  },
+  {
+   "name": "alarm_clock_01/alarm_clock_01_diff.png",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 0,
+   "max": 245,
+   "mean": 127
+  },
+  {
+   "name": "alarm_clock_01/alarm_clock_01_metal.png-alarm_clock_01_rough.png",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 9,
+   "max": 214,
+   "mean": 103
+  },
+  {
+   "name": "alarm_clock_01/alarm_clock_01_nor_gl",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 77,
+   "max": 202,
+   "mean": 168
+  },
+  {
+   "name": "alarm_clock_01/alarm_clock_01_diff",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 0,
+   "max": 245,
+   "mean": 127
+  },
+  {
+   "name": "alarm_clock_01/alarm_clock_01_metal-alarm_clock_01_rough",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 9,
+   "max": 214,
+   "mean": 103
+  },
+  {
+   "name": "book_encyclopedia_set_01/book_encyclopedia_set_01_cover_nor_gl",
+   "group": "embedded",
+   "width": 1024,
+   "height": 1024,
+   "min": 156,
+   "max": 177,
+   "mean": 170
+  },
+  {
+   "name": "book_encyclopedia_set_01/book_encyclopedia_set_01_cover_diff",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 31,
+   "max": 159,
+   "mean": 50
+  },
+  {
+   "name": "book_encyclopedia_set_01/book_encyclopedia_set_01_cover_metallic-book_encyclopedia_set_01_cover_roughness",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 46,
+   "max": 158,
+   "mean": 122
+  },
+  {
+   "name": "book_encyclopedia_set_01/book_encyclopedia_set_01_paper_nor_gl",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 123,
+   "max": 198,
+   "mean": 172
+  },
+  {
+   "name": "book_encyclopedia_set_01/book_encyclopedia_set_01_paper_diff",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 173,
+   "max": 210,
+   "mean": 192
+  },
+  {
+   "name": "book_encyclopedia_set_01/book_encyclopedia_set_01_paper_roughness",
+   "group": "embedded",
+   "width": 1024,
+   "height": 1024,
+   "min": 76,
+   "max": 76,
+   "mean": 76
+  },
+  {
+   "name": "ceramic_vase_01/ceramic_vase_01_nor_gl",
+   "group": "embedded",
+   "width": 1024,
+   "height": 1024,
+   "min": 157,
+   "max": 177,
+   "mean": 170
+  },
+  {
+   "name": "ceramic_vase_01/ceramic_vase_01_diff",
+   "group": "embedded",
+   "width": 1024,
+   "height": 1024,
+   "min": 114,
+   "max": 240,
+   "mean": 210
+  },
+  {
+   "name": "ceramic_vase_01/ceramic_vase_01_metal-ceramic_vase_01_rough",
+   "group": "embedded",
+   "width": 1024,
+   "height": 1024,
+   "min": 4,
+   "max": 123,
+   "mean": 61
+  },
+  {
+   "name": "chinese_stool/chinese_stool_nor_gl",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 83,
+   "max": 201,
+   "mean": 165
+  },
+  {
+   "name": "chinese_stool/chinese_stool_diff",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 22,
+   "max": 94,
+   "mean": 48
+  },
+  {
+   "name": "chinese_stool/chinese_stool_rough",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 51,
+   "max": 150,
+   "mean": 115
+  },
+  {
+   "name": "desk_lamp_arm_01/desk_lamp_arm_01_nor_gl",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 82,
+   "max": 199,
+   "mean": 166
+  },
+  {
+   "name": "desk_lamp_arm_01/desk_lamp_arm_01_diff",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 59,
+   "max": 255,
+   "mean": 140
+  },
+  {
+   "name": "desk_lamp_arm_01/desk_lamp_arm_01_metal-desk_lamp_arm_01_rough",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 9,
+   "max": 221,
+   "mean": 108
+  },
+  {
+   "name": "dining_chair_02/dining_chair_02_nor_gl.png",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 95,
+   "max": 201,
+   "mean": 168
+  },
+  {
+   "name": "dining_chair_02/dining_chair_02_diff.png",
+   "group": "embedded",
+   "width": 1024,
+   "height": 1024,
+   "min": 2,
+   "max": 130,
+   "mean": 31
+  },
+  {
+   "name": "dining_chair_02/dining_chair_02_metal-dining_chair_02_rough.png",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 35,
+   "max": 158,
+   "mean": 112
+  },
+  {
+   "name": "drawer_cabinet/drawer_cabinet_nor_gl",
+   "group": "embedded",
+   "width": 1024,
+   "height": 1024,
+   "min": 155,
+   "max": 179,
+   "mean": 170
+  },
+  {
+   "name": "drawer_cabinet/drawer_cabinet_diff",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 0,
+   "max": 233,
+   "mean": 93
+  },
+  {
+   "name": "drawer_cabinet/drawer_cabinet_metallic.png-drawer_cabinet_roughness.png",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 20,
+   "max": 225,
+   "mean": 96
+  },
+  {
+   "name": "electric_stove/electric_stove_nor_gl",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 110,
+   "max": 199,
+   "mean": 169
+  },
+  {
+   "name": "electric_stove/electric_stove_diff",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 0,
+   "max": 238,
+   "mean": 119
+  },
+  {
+   "name": "electric_stove/electric_stove_metal-electric_stove_rough",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 15,
+   "max": 201,
+   "mean": 124
+  },
+  {
+   "name": "electric_stove/electric_stove_diff-electric_stove_opacity",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 0,
+   "max": 238,
+   "mean": 119
+  },
+  {
+   "name": "modern_ceiling_lamp_01/modern_ceiling_lamp_01_gl_normal",
+   "group": "embedded",
+   "width": 1024,
+   "height": 1024,
+   "min": 77,
+   "max": 213,
+   "mean": 169
+  },
+  {
+   "name": "modern_ceiling_lamp_01/modern_ceiling_lamp_01_basecolor",
+   "group": "embedded",
+   "width": 1024,
+   "height": 1024,
+   "min": 9,
+   "max": 237,
+   "mean": 165
+  },
+  {
+   "name": "modern_ceiling_lamp_01/modern_ceiling_lamp_01_metallic-modern_ceiling_lamp_01_roughness",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 8,
+   "max": 157,
+   "mean": 55
+  },
+  {
+   "name": "multi_cleaner_bottle/multi_cleaner_bottle_nor_gl",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 99,
+   "max": 194,
+   "mean": 169
+  },
+  {
+   "name": "multi_cleaner_bottle/multi_cleaner_bottle_diff",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 42,
+   "max": 193,
+   "mean": 143
+  },
+  {
+   "name": "multi_cleaner_bottle/multi_cleaner_bottle_rough",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 26,
+   "max": 137,
+   "mean": 102
+  },
+  {
+   "name": "painted_wooden_chair_01/painted_wooden_chair_01_nor_gl",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 107,
+   "max": 204,
+   "mean": 168
+  },
+  {
+   "name": "painted_wooden_chair_01/painted_wooden_chair_01_diff.png",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 47,
+   "max": 235,
+   "mean": 173
+  },
+  {
+   "name": "painted_wooden_chair_01/painted_wooden_chair_01_metal-painted_wooden_chair_01_rough.png",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 40,
+   "max": 143,
+   "mean": 103
+  },
+  {
+   "name": "potted_plant_01/potted_plant_01_pot_nor_gl",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 89,
+   "max": 200,
+   "mean": 167
+  },
+  {
+   "name": "potted_plant_01/potted_plant_01_pot_diff",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 57,
+   "max": 166,
+   "mean": 114
+  },
+  {
+   "name": "potted_plant_01/potted_plant_01_pot_rough",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 80,
+   "max": 248,
+   "mean": 147
+  },
+  {
+   "name": "potted_plant_01/potted_plant_01_leaves_nor_gl.png",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 89,
+   "max": 203,
+   "mean": 168
+  },
+  {
+   "name": "potted_plant_01/potted_plant_01_leaves_diff.png",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 0,
+   "max": 142,
+   "mean": 58
+  },
+  {
+   "name": "potted_plant_01/potted_plant_01_leaves_rough.png",
+   "group": "embedded",
+   "width": 1024,
+   "height": 1024,
+   "min": 101,
+   "max": 210,
+   "mean": 141
+  },
+  {
+   "name": "sofa_02/sofa_02_nor_gl",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 76,
+   "max": 201,
+   "mean": 166
+  },
+  {
+   "name": "sofa_02/sofa_02_diff",
+   "group": "embedded",
+   "width": 1024,
+   "height": 1024,
+   "min": 0,
+   "max": 60,
+   "mean": 15
+  },
+  {
+   "name": "sofa_02/sofa_02_metallic-sofa_02_roughness",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 51,
+   "max": 144,
+   "mean": 107
+  },
+  {
+   "name": "sofa_03/sofa_03_nor_gl",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 103,
+   "max": 200,
+   "mean": 169
+  },
+  {
+   "name": "sofa_03/sofa_03_diff.png",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 0,
+   "max": 147,
+   "mean": 63
+  },
+  {
+   "name": "sofa_03/sofa_03_rough.png",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 52,
+   "max": 207,
+   "mean": 120
+  },
+  {
+   "name": "sofa_03/sofa_03_diff.png-sofa_03_opacity",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 0,
+   "max": 147,
+   "mean": 63
+  },
+  {
+   "name": "throw_pillows_01/throw_pillows_01_nor_gl",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 100,
+   "max": 198,
+   "mean": 161
+  },
+  {
+   "name": "throw_pillows_01/throw_pillows_01_diff",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 12,
+   "max": 152,
+   "mean": 80
+  },
+  {
+   "name": "throw_pillows_01/throw_pillows_01_rough",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 144,
+   "max": 238,
+   "mean": 208
+  },
+  {
+   "name": "vintage_electric_kettle/vintage_electric_kettle_nor_gl",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 71,
+   "max": 199,
+   "mean": 168
+  },
+  {
+   "name": "vintage_electric_kettle/vintage_electric_kettle_diff",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 0,
+   "max": 220,
+   "mean": 89
+  },
+  {
+   "name": "vintage_electric_kettle/vintage_electric_kettle_metal-vintage_electric_kettle_rough",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 0,
+   "max": 238,
+   "mean": 127
+  },
+  {
+   "name": "vintage_electric_kettle/vintage_electric_kettle_diff-vintage_electric_kettle_alpha",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 0,
+   "max": 220,
+   "mean": 89
+  },
+  {
+   "name": "vintage_microwave/vintage_microwave_nor_gl",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 102,
+   "max": 200,
+   "mean": 169
+  },
+  {
+   "name": "vintage_microwave/vintage_microwave_diff",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 1,
+   "max": 246,
+   "mean": 74
+  },
+  {
+   "name": "vintage_microwave/vintage_microwave_metal-vintage_microwave_rough",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 6,
+   "max": 212,
+   "mean": 114
+  },
+  {
+   "name": "vintage_microwave/vintage_microwave_diff-vintage_microwave_alpha",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 1,
+   "max": 246,
+   "mean": 74
+  },
+  {
+   "name": "vintage_suitcase/vintage_suitcase_01_nor_gl",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 94,
+   "max": 202,
+   "mean": 168
+  },
+  {
+   "name": "vintage_suitcase/vintage_suitcase_01_diff",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 32,
+   "max": 135,
+   "mean": 68
+  },
+  {
+   "name": "vintage_suitcase/vintage_suitcase_01_metal-vintage_suitcase_01_rough",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 25,
+   "max": 173,
+   "mean": 101
+  },
+  {
+   "name": "vintage_suitcase/vintage_suitcase_02_nor_gl",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 94,
+   "max": 202,
+   "mean": 168
+  },
+  {
+   "name": "vintage_suitcase/vintage_suitcase_02_diff",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 33,
+   "max": 150,
+   "mean": 70
+  },
+  {
+   "name": "vintage_suitcase/vintage_suitcase_02_metal-vintage_suitcase_02_rough",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 25,
+   "max": 173,
+   "mean": 101
+  },
+  {
+   "name": "wall_clock/wall_clock_nor_gl",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 115,
+   "max": 201,
+   "mean": 167
+  },
+  {
+   "name": "wall_clock/wall_clock_diff",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 0,
+   "max": 237,
+   "mean": 138
+  },
+  {
+   "name": "wall_clock/wall_clock_metal-wall_clock_rough",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 22,
+   "max": 215,
+   "mean": 132
+  },
+  {
+   "name": "wall_clock/wall_clock_glass_rough",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 84,
+   "max": 113,
+   "mean": 89
+  },
+  {
+   "name": "wooden_stool_01/wooden_stool_01_nor_gl",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 76,
+   "max": 204,
+   "mean": 165
+  },
+  {
+   "name": "wooden_stool_01/wooden_stool_01_diff",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 9,
+   "max": 204,
+   "mean": 92
+  },
+  {
+   "name": "wooden_stool_01/wooden_stool_01_rough",
+   "group": "embedded",
+   "width": 640,
+   "height": 640,
+   "min": 78,
+   "max": 243,
+   "mean": 134
+  },
+  {
+   "name": "alarm_clock_01/alarm_clock_01_nor_gl.png",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 68,
+   "max": 206,
+   "mean": 168
+  },
+  {
+   "name": "alarm_clock_01/alarm_clock_01_diff.png",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 0,
+   "max": 244,
+   "mean": 126
+  },
+  {
+   "name": "alarm_clock_01/alarm_clock_01_metal.png-alarm_clock_01_rough.png",
+   "group": "release",
+   "width": 640,
+   "height": 640,
+   "min": 9,
+   "max": 214,
+   "mean": 103
+  },
+  {
+   "name": "alarm_clock_01/alarm_clock_01_nor_gl",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 68,
+   "max": 206,
+   "mean": 168
+  },
+  {
+   "name": "alarm_clock_01/alarm_clock_01_diff",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 0,
+   "max": 244,
+   "mean": 126
+  },
+  {
+   "name": "alarm_clock_01/alarm_clock_01_metal-alarm_clock_01_rough",
+   "group": "release",
+   "width": 640,
+   "height": 640,
+   "min": 9,
+   "max": 214,
+   "mean": 103
+  },
+  {
+   "name": "book_encyclopedia_set_01/book_encyclopedia_set_01_cover_nor_gl",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 154,
+   "max": 181,
+   "mean": 170
+  },
+  {
+   "name": "book_encyclopedia_set_01/book_encyclopedia_set_01_cover_diff",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 24,
+   "max": 218,
+   "mean": 50
+  },
+  {
+   "name": "book_encyclopedia_set_01/book_encyclopedia_set_01_cover_metallic-book_encyclopedia_set_01_cover_roughness",
+   "group": "release",
+   "width": 640,
+   "height": 640,
+   "min": 46,
+   "max": 158,
+   "mean": 122
+  },
+  {
+   "name": "book_encyclopedia_set_01/book_encyclopedia_set_01_paper_nor_gl",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 117,
+   "max": 198,
+   "mean": 172
+  },
+  {
+   "name": "book_encyclopedia_set_01/book_encyclopedia_set_01_paper_diff",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 167,
+   "max": 211,
+   "mean": 192
+  },
+  {
+   "name": "book_encyclopedia_set_01/book_encyclopedia_set_01_paper_roughness",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 76,
+   "max": 76,
+   "mean": 76
+  },
+  {
+   "name": "ceramic_vase_01/ceramic_vase_01_nor_gl",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 157,
+   "max": 177,
+   "mean": 170
+  },
+  {
+   "name": "ceramic_vase_01/ceramic_vase_01_diff",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 114,
+   "max": 240,
+   "mean": 210
+  },
+  {
+   "name": "ceramic_vase_01/ceramic_vase_01_metal-ceramic_vase_01_rough",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 4,
+   "max": 123,
+   "mean": 61
+  },
+  {
+   "name": "chinese_stool/chinese_stool_nor_gl",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 82,
+   "max": 202,
+   "mean": 165
+  },
+  {
+   "name": "chinese_stool/chinese_stool_diff",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 16,
+   "max": 97,
+   "mean": 47
+  },
+  {
+   "name": "chinese_stool/chinese_stool_rough",
+   "group": "release",
+   "width": 640,
+   "height": 640,
+   "min": 51,
+   "max": 150,
+   "mean": 115
+  },
+  {
+   "name": "desk_lamp_arm_01/desk_lamp_arm_01_nor_gl",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 75,
+   "max": 206,
+   "mean": 166
+  },
+  {
+   "name": "desk_lamp_arm_01/desk_lamp_arm_01_diff",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 9,
+   "max": 255,
+   "mean": 138
+  },
+  {
+   "name": "desk_lamp_arm_01/desk_lamp_arm_01_metal-desk_lamp_arm_01_rough",
+   "group": "release",
+   "width": 640,
+   "height": 640,
+   "min": 9,
+   "max": 221,
+   "mean": 108
+  },
+  {
+   "name": "drawer_cabinet/drawer_cabinet_nor_gl",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 149,
+   "max": 179,
+   "mean": 170
+  },
+  {
+   "name": "drawer_cabinet/drawer_cabinet_diff",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 0,
+   "max": 235,
+   "mean": 92
+  },
+  {
+   "name": "drawer_cabinet/drawer_cabinet_metallic.png-drawer_cabinet_roughness.png",
+   "group": "release",
+   "width": 640,
+   "height": 640,
+   "min": 20,
+   "max": 225,
+   "mean": 96
+  },
+  {
+   "name": "multi_cleaner_bottle/multi_cleaner_bottle_nor_gl",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 95,
+   "max": 193,
+   "mean": 169
+  },
+  {
+   "name": "multi_cleaner_bottle/multi_cleaner_bottle_diff",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 25,
+   "max": 195,
+   "mean": 143
+  },
+  {
+   "name": "multi_cleaner_bottle/multi_cleaner_bottle_rough",
+   "group": "release",
+   "width": 640,
+   "height": 640,
+   "min": 26,
+   "max": 137,
+   "mean": 102
+  },
+  {
+   "name": "painted_wooden_chair_01/painted_wooden_chair_01_nor_gl",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 97,
+   "max": 207,
+   "mean": 168
+  },
+  {
+   "name": "painted_wooden_chair_01/painted_wooden_chair_01_diff.png",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 44,
+   "max": 237,
+   "mean": 173
+  },
+  {
+   "name": "painted_wooden_chair_01/painted_wooden_chair_01_metal-painted_wooden_chair_01_rough.png",
+   "group": "release",
+   "width": 640,
+   "height": 640,
+   "min": 40,
+   "max": 143,
+   "mean": 103
+  },
+  {
+   "name": "potted_plant_01/potted_plant_01_pot_nor_gl",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 73,
+   "max": 207,
+   "mean": 167
+  },
+  {
+   "name": "potted_plant_01/potted_plant_01_pot_diff",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 39,
+   "max": 181,
+   "mean": 114
+  },
+  {
+   "name": "potted_plant_01/potted_plant_01_pot_rough",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 80,
+   "max": 254,
+   "mean": 147
+  },
+  {
+   "name": "potted_plant_01/potted_plant_01_leaves_nor_gl.png",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 75,
+   "max": 210,
+   "mean": 168
+  },
+  {
+   "name": "potted_plant_01/potted_plant_01_leaves_diff.png",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 0,
+   "max": 150,
+   "mean": 58
+  },
+  {
+   "name": "potted_plant_01/potted_plant_01_leaves_rough.png",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 101,
+   "max": 210,
+   "mean": 141
+  },
+  {
+   "name": "sofa_03/sofa_03_nor_gl",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 75,
+   "max": 208,
+   "mean": 169
+  },
+  {
+   "name": "sofa_03/sofa_03_diff.png",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 0,
+   "max": 164,
+   "mean": 63
+  },
+  {
+   "name": "sofa_03/sofa_03_rough.png",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 50,
+   "max": 208,
+   "mean": 120
+  },
+  {
+   "name": "sofa_03/sofa_03_diff.png-sofa_03_opacity",
+   "group": "release",
+   "width": 640,
+   "height": 640,
+   "min": 0,
+   "max": 147,
+   "mean": 63
+  },
+  {
+   "name": "throw_pillows_01/throw_pillows_01_nor_gl",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 78,
+   "max": 207,
+   "mean": 161
+  },
+  {
+   "name": "throw_pillows_01/throw_pillows_01_diff",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 11,
+   "max": 157,
+   "mean": 81
+  },
+  {
+   "name": "throw_pillows_01/throw_pillows_01_rough",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 144,
+   "max": 241,
+   "mean": 208
+  },
+  {
+   "name": "vintage_electric_kettle/vintage_electric_kettle_nor_gl",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 68,
+   "max": 204,
+   "mean": 168
+  },
+  {
+   "name": "vintage_electric_kettle/vintage_electric_kettle_diff",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 0,
+   "max": 221,
+   "mean": 89
+  },
+  {
+   "name": "vintage_electric_kettle/vintage_electric_kettle_metal-vintage_electric_kettle_rough",
+   "group": "release",
+   "width": 640,
+   "height": 640,
+   "min": 0,
+   "max": 238,
+   "mean": 127
+  },
+  {
+   "name": "vintage_electric_kettle/vintage_electric_kettle_diff-vintage_electric_kettle_alpha",
+   "group": "release",
+   "width": 640,
+   "height": 640,
+   "min": 0,
+   "max": 220,
+   "mean": 89
+  },
+  {
+   "name": "vintage_microwave/vintage_microwave_nor_gl",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 74,
+   "max": 201,
+   "mean": 168
+  },
+  {
+   "name": "vintage_microwave/vintage_microwave_diff",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 0,
+   "max": 245,
+   "mean": 73
+  },
+  {
+   "name": "vintage_microwave/vintage_microwave_metal-vintage_microwave_rough",
+   "group": "release",
+   "width": 640,
+   "height": 640,
+   "min": 6,
+   "max": 212,
+   "mean": 114
+  },
+  {
+   "name": "vintage_microwave/vintage_microwave_diff-vintage_microwave_alpha",
+   "group": "release",
+   "width": 640,
+   "height": 640,
+   "min": 1,
+   "max": 246,
+   "mean": 74
+  },
+  {
+   "name": "vintage_suitcase/vintage_suitcase_01_nor_gl",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 69,
+   "max": 209,
+   "mean": 167
+  },
+  {
+   "name": "vintage_suitcase/vintage_suitcase_01_diff",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 31,
+   "max": 139,
+   "mean": 68
+  },
+  {
+   "name": "vintage_suitcase/vintage_suitcase_01_metal-vintage_suitcase_01_rough",
+   "group": "release",
+   "width": 640,
+   "height": 640,
+   "min": 25,
+   "max": 173,
+   "mean": 101
+  },
+  {
+   "name": "vintage_suitcase/vintage_suitcase_02_nor_gl",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 69,
+   "max": 209,
+   "mean": 167
+  },
+  {
+   "name": "vintage_suitcase/vintage_suitcase_02_diff",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 31,
+   "max": 180,
+   "mean": 70
+  },
+  {
+   "name": "vintage_suitcase/vintage_suitcase_02_metal-vintage_suitcase_02_rough",
+   "group": "release",
+   "width": 640,
+   "height": 640,
+   "min": 25,
+   "max": 173,
+   "mean": 101
+  },
+  {
+   "name": "wall_clock/wall_clock_nor_gl",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 115,
+   "max": 202,
+   "mean": 167
+  },
+  {
+   "name": "wall_clock/wall_clock_diff",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 0,
+   "max": 241,
+   "mean": 138
+  },
+  {
+   "name": "wall_clock/wall_clock_metal-wall_clock_rough",
+   "group": "release",
+   "width": 640,
+   "height": 640,
+   "min": 22,
+   "max": 215,
+   "mean": 132
+  },
+  {
+   "name": "wall_clock/wall_clock_glass_rough",
+   "group": "release",
+   "width": 640,
+   "height": 640,
+   "min": 84,
+   "max": 113,
+   "mean": 89
+  },
+  {
+   "name": "wooden_stool_01/wooden_stool_01_nor_gl",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 67,
+   "max": 210,
+   "mean": 165
+  },
+  {
+   "name": "wooden_stool_01/wooden_stool_01_diff",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 4,
+   "max": 216,
+   "mean": 92
+  },
+  {
+   "name": "wooden_stool_01/wooden_stool_01_rough",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 77,
+   "max": 247,
+   "mean": 134
+  },
+  {
+   "name": "family",
+   "group": "release",
+   "width": 1254,
+   "height": 1254,
+   "min": 17,
+   "max": 230,
+   "mean": 108
+  },
+  {
+   "name": "marble_01",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 64,
+   "max": 172,
+   "mean": 152
+  },
+  {
+   "name": "moments",
+   "group": "release",
+   "width": 1254,
+   "height": 1254,
+   "min": 25,
+   "max": 230,
+   "mean": 110
+  },
+  {
+   "name": "plastered_wall_02",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 158,
+   "max": 183,
+   "mean": 176
+  },
+  {
+   "name": "urban_street_01",
+   "group": "release",
+   "width": 4096,
+   "height": 2048,
+   "min": 4,
+   "max": 251,
+   "mean": 113
+  },
+  {
+   "name": "venice_sunset",
+   "group": "release",
+   "width": 2048,
+   "height": 1024,
+   "min": 10,
+   "max": 231,
+   "mean": 148
+  },
+  {
+   "name": "wood_floor_deck",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 13,
+   "max": 205,
+   "mean": 59
+  },
+  {
+   "name": "wood_floor_worn",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 37,
+   "max": 126,
+   "mean": 91
+  },
+  {
+   "name": "wood_planks_grey",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 3,
+   "max": 132,
+   "mean": 67
+  },
+  {
+   "name": "wood_table_001",
+   "group": "release",
+   "width": 2048,
+   "height": 2048,
+   "min": 3,
+   "max": 81,
+   "mean": 32
+  },
+  {
+   "name": "wool_boucle",
+   "group": "release",
+   "width": 2048,
+   "height": 2538,
+   "min": 10,
+   "max": 215,
+   "mean": 108
+  },
+  {
+   "name": "marble_01_nor_gl_1k",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 155,
+   "max": 171,
+   "mean": 168
+  },
+  {
+   "name": "marble_01_rough_1k",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 127,
+   "max": 169,
+   "mean": 129
+  },
+  {
+   "name": "plastered_wall_02_nor_gl_1k",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 118,
+   "max": 194,
+   "mean": 168
+  },
+  {
+   "name": "wood_floor_deck_nor_gl_1k",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 108,
+   "max": 201,
+   "mean": 169
+  },
+  {
+   "name": "wood_floor_worn_nor_gl_1k",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 151,
+   "max": 183,
+   "mean": 169
+  },
+  {
+   "name": "wood_planks_grey_nor_gl_1k",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 108,
+   "max": 199,
+   "mean": 169
+  },
+  {
+   "name": "wood_table_001_nor_gl_1k",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 166,
+   "max": 172,
+   "mean": 170
+  },
+  {
+   "name": "wood_table_001_rough_1k",
+   "group": "release",
+   "width": 1024,
+   "height": 1024,
+   "min": 16,
+   "max": 116,
+   "mean": 60
+  },
+  {
+   "name": "wool_boucle_nor_gl_1k",
+   "group": "release",
+   "width": 1024,
+   "height": 1269,
+   "min": 140,
+   "max": 192,
+   "mean": 169
+  },
+  {
+   "name": "wool_boucle_rough_1k",
+   "group": "release",
+   "width": 1024,
+   "height": 1269,
+   "min": 85,
+   "max": 250,
+   "mean": 167
+  }
+ ]
+}

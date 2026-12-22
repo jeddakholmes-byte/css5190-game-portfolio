@@ -1,0 +1,597 @@
+import {closeViews} from './close'
+import {setTime} from './models'
+import {houseSeconds,stamp} from './time'
+import {replayFeed,warmup,solar,toggleDetail,economical} from './world'
+import {loaded} from './models'
+import {Vector3 as V} from 'three'
+import {cam,gl,rig,place,lighting,animate,draw,corridor,reunion,photoHit,setDay,target,tickObjects,handwriting,updateDay} from './world'
+import {events,schedule} from './data'
+import {ning,hurry,transfer,days,work,memories,prompts,assignment,insist,review,confirmed,reassign,familyLine,familyEN,sonLine} from './story'
+import {motor,nodes,stations,roomAt,advance,moving,pan,drive,yaw,pitch,reset} from './motion'
+const $=id=>document.getElementById(id),root=document.querySelector('main'),canvas=gl.domElement
+let en=false,mode='home',view='lens',drawer='',day=0,zone=0,plan=[],refs=[],photos=[],messages=[],record=[],ids=[],saved=null
+let sisLog=[],sisPending=null,sisRead=false,sisTopics=new Set()
+let readFamily=false,workOk=false,warned=false,result='',readJob=false
+const waitingJob=()=>job===1||job===3||job===5
+const overdue=()=>day>0&&['late','redo'].includes(record.find(r=>r.day===day-1)?.result)
+let safe=6,trust=0,jobs=0,seconds=0,elapsed=0,job=0,deadline=0,mailAt=0,deferred=false,muted=false
+let step=0,answer=0,ending='',dev=false,fold=false,freeze=false,guard=false,used=false,selected=0,toastEnd=0,zoom=57,fov=57,sens=1,now=0,tries=0,pending=null,releaseMode=false,failed=false
+const keys=new Set(),tr=(z,e)=>en?e:z,name=e=>en?e.en:e.zh,rooms=()=>tr(['客厅','厨房','走廊','卧室','浴室','书房','缝纫间'],['Lounge','Kitchen','Hall','Bedroom','Bath','Study','Sewing'])
+const pad=n=>String(n).padStart(2,'0'),time=s=>pad(Math.floor(Math.max(Math.ceil(s),0)/60))+':'+pad(Math.max(0,Math.ceil(s)%60)),btn=(k,l,c='')=>'<button data-k="'+k+'" class="'+c+'">'+l+'</button>',lang=()=>btn('lang',tr('EN','中文'))
+const localLights=Array(7).fill(false),drapes=Array(7).fill(false),periods=[1,1,2,3,2,4,5,3]
+const keyName='rail-photo-40.v1',done=()=>day===0?refs.filter(Boolean).length:photos.length,total=()=>day===0?7:ids.length,ready=()=>done()===total()
+const pick=(n)=>events[n-1],locked=()=>document.pointerLockElement===canvas
+const icon=key=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+({
+ phone:'<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/>',
+ cam:'<path d="M2 6h5l2-3h6l2 3h5v14H2z"/><circle cx="12" cy="13" r="4"/>',
+ album:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1"/><path d="m4 17 5-5 3 3 5-6 4 5"/>',
+ rail:'<path d="M2 19 16 5l5 5M3 12l8-8M9 19l6-6"/><circle cx="18" cy="18" r="3"/>',
+ pause:'<path d="M9 5v14m6-14v14"/>'
+})[key]+'</svg>'
+try{const s=JSON.parse(localStorage.getItem(keyName)||'null');if(s?.plan?.length===8&&s.plan.flat().length===28&&s.plan.flat().every(i=>!!pick(i))&&s.refs?.length===7&&s.refs.every(r=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(r))&&s.day>0&&s.day<=8)saved=s}catch{}
+function checkpoint(){
+ if(used||dev||safe<=0)return
+ saved={plan,refs,day:day+1,safe,trust,jobs,record}
+ try{localStorage.setItem(keyName,JSON.stringify(saved));diskError=false}catch{diskError=true}
+}
+let ac,diskError=false
+function tone(hz=635,len=.105,vol=.038,shape='sine'){
+ if(!ac||muted)return
+ const osc=ac.createOscillator(),gain=ac.createGain(),t=ac.currentTime
+ osc.type=shape;osc.frequency.value=hz;gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(vol,t+.008);gain.gain.exponentialRampToValueAtTime(.0001,t+len);osc.connect(gain).connect(ac.destination);osc.start();osc.stop(t+len)
+}
+function sound(){if(!ac)ac=new AudioContext();if(ac.state==='suspended')ac.resume()}
+function notify(text,s=2.5){if(!$('toast'))return;$('toast').textContent=text;toastEnd=now+s;$('toast').hidden=false}
+function cursor(){if(locked())document.exitPointerLock()}
+function canAim(){return mode==='play'&&!drawer&&view!=='map'&&!releaseMode}
+function capture(){if(!canAim()||locked())return;try{const q=canvas.requestPointerLock();if(q)q.catch(()=>failed=true)}catch{failed=true}}
+document.onpointerlockchange=()=>{if(locked()){failed=false;if(!canAim())cursor()}}
+document.onpointerlockerror=()=>failed=true
+function panel(title,body,buttons,sub='',cls=''){
+ cursor();keys.clear()
+ root.innerHTML='<div class="shade '+cls+'"><article><small>'+sub+'</small><h2>'+title+'</h2>'+body+'<footer>'+buttons+'</footer></article></div>'
+}
+function home(){
+ clearPhotos()
+ restoreSample()
+ mode='home';updateDay(0);cursor();keys.clear();drawer='';dev=false;lab();setDay([]);reunion(false);lighting(0,0,[false,false,true,false,false,true,true],[])
+ root.innerHTML=`<section class="home"><header><b>${icon('rail')} REMEMBER ME　 /　V4.0</b><span>${btn('dev',tr('开发者','Developer'))}${lang()}</span></header>
+ <div class="intro"><small>01 — 08　　${tr('八天的家庭相册','EIGHT DAYS AT HOME')}</small>
+ <h1>${tr('遥望之轨','The Distant<br>Rail')}</h1><i>${tr('THE DISTANT RAIL','遥 望 之 轨')}</i>
+ <p>${tr('妈妈确诊阿尔茨海默病后，我和姐姐轮流照应她。<br>我在做一本老街相册。翻到裁缝铺那一页，<br>我认出了妈妈的缝纫机。','Mum has been forgetting things lately.<br>On Monday I photographed every room.<br>On Tuesday something was different.')}</p>
+ <footer>${btn('start',tr('开始第一天　 →','Start day one　 →'),'gold')}${saved?btn('continue',saved.day===8?tr('继续回廊','Resume memories'):tr('继续第 '+(saved.day+1)+' 天','Resume day '+(saved.day+1))):''}</footer></div>
+ <div class="edition">CAM 01　 /　${tr('客厅','LOUNGE')}　　　　　　　　　　　${tr('观察　·　拍照　·　联系家人','LOOK　·　PHOTOGRAPH　·　STAY IN TOUCH')}</div></section>`
+}
+function start(resume=false){
+ restoreSample()
+ reset();keys.clear();releaseMode=false;used=dev;freeze=guard=false;view='lens';drawer='';step=0
+ let c=resume?saved:null
+ day=c?.day||0;trust=c?.trust||0;jobs=c?.jobs||0;safe=c?.safe||6;refs=c?[...c.refs]:Array(7).fill(null);record=c?[...c.record]:[];plan=c?.plan||schedule()
+ albumImages.length=0
+ if(c&&day<8)refs.forEach((url,i)=>cacheRoom(i,url))
+ if(day===8)memory();else begin()
+}
+const previews=new Set(),albumImages=[]
+function cacheRoom(i,url){
+ const image=new Image()
+ image.decoding='async';image.src=url
+ albumImages[i]=image
+ image.decode().catch(()=>{})
+}
+function clearPhotos(){
+ for(const url of previews)URL.revokeObjectURL(url)
+ previews.clear()
+}
+function begin(){
+ clearPhotos();exposure=0;feedReady=false;paintAt=-1;toastEnd=0
+ mode='play';drawer='';view='lens';ids=plan[day];updateDay(day);seconds=[0,225,210,205,195,190,185,180][day];elapsed=job=tries=0;mailAt=[17,12,23,14,9,18,16,10][day];deferred=warned=readJob=false;result=''
+ sisPending=null;sisRead=false;sisTopics.clear()
+ sisLog=[[false,tr(ning[day][0],'How is Mum doing today? Are you coming by?'),stamp(day,0)]]
+ readFamily=workOk=false;photos=[];messages=[];pending=null;reunion(false);setDay(ids);localLights.splice(0,7,day===6,day===6,true,day===6,day===6,true,true);drapes.fill(false);lighting(0,periods[day],localLights,drapes)
+ solar(houseSeconds(day,0));setTime(houseSeconds(day,0));reset();pan(-yaw,-.354-pitch);zone=0;zoom=fov=62;keys.clear();hud()
+}
+function move(i){
+ view='lens'
+ if(i===zone&&!moving()&&(i===3||i===4)&&motor.distanceTo(nodes[stations[i]])<.07){
+ if(i===3){drive(27,new V(2.38,2.65,15.26));zoom=50}
+ else{drive(44,new V(4.67,2.65,11.45));zoom=60}
+ return
+ }
+ zoom= i===2?73:i>=5?69:62
+ drive(stations[i],place(i,0,1.21,i===2?-2.81:-1.16))
+}
+function hud(){
+ root.innerHTML=`<div class="vignette"></div><header class="strip"><section><em>●　LIVE</em><b id="room"></b><time id="house"></time></section><section class="timer"><label id="date"></label></section>
+ <section class="views">${btn('lens',tr('监控','Feed'))}${btn('map',tr('户型 G','Plan G'))}</section>
+ <section>${btn('album',icon('album')+tr('相册 Q','Album Q'))}${btn('mobile',icon('phone')+'<span id="inbox"></span>','phoneBtn')}${btn('pause',icon('pause'))}</section></header>
+ <div id="status"><small>${tr('第 ','DAY ')+pad(day+1)+' / 08　 '+days[day][+en]}</small><b id="goal"></b><p id="hint"></p><div id="progress"></div><span id="clock"></span></div>
+ <div id="map">${rooms().map((r,i)=>btn('room'+i,r)).join('')}</div>
+ <div id="finder"><div></div><span>+</span></div><div id="flash"></div>
+ <div id="toast" hidden></div><div id="reading" hidden></div><div id="nav">${rooms().map((r,i)=>btn('room'+i,'<kbd>'+(i+1)+'</kbd> '+r)).join('')}</div>
+ <footer id="foot"><span id="controls"></span>${btn('shoot',icon('cam')+tr('拍照','Photo'))}${btn('finish',tr('结束今天 →','Finish day →'),'gold')}</footer>
+ <div id="tray"></div>`
+ sync();lab()
+}
+function put(id,str){let el=$(id);if(el&&el.textContent!==str)el.textContent=str}
+function sync(){
+ if(mode!=='play'||!$('room'))return
+ const busy=moving(),left=Math.max(0,total()-done())
+ put('room','CAM '+pad(zone+1)+'　'+rooms()[zone]);put('house',tr('家中 ','Home ')+stamp(day,elapsed))
+ put('phoneTime',stamp(day,elapsed,true))
+ put('date',day?tr('剩余 ','Left ')+time(seconds):tr('不限时','Untimed'))
+ put('goal',ready()?tr('今天的照片拍齐了','All photos taken'):day?tr('找出 '+left+' 处变化','Find '+left+' more changes'):tr('给七个房间拍照','Photograph all 7 rooms'))
+ put('hint',view==='map'?tr('点房间名，沿轨道过去。','Select a room.'):busy?tr('沿轨道移动中…','Travelling…'):ready()?(job!==4?tr('照片已齐。按 P 查看周经理的任务，处理后按回车结束今天。','Press P to check work, then Enter to finish.'):tr('今天的事都办好了。按回车进入日结。','Press Enter to finish.')):day?tr('找挪动或多出的物件，左键拍照。Q 对照原图。原有纸条会换内容，留意新贴的。','Frame the change and click. Q opens day-one photos.'):refs[zone]?tr('已留底。按 '+(refs.findIndex(r=>!r)+1)+' 去下一个房间。','Saved. Press '+(refs.findIndex(r=>!r)+1)+' for the next room.'):tr('今天家里一切正常。左键拍照，滚轮拉近可以读纸条。','Everything is normal. Look around with the mouse. Click to save this room.'))
+ if(day&&!seconds&&pending)put('hint',tr('时间到。请发出最后一张照片或放弃。','Time up. Send or discard your last photo.'))
+ if(sample){put('goal',tr('单项预览 ','Preview ')+pad(sample));put('hint',tr('预览时停表，不改变当天的照片和进度。','Clock stopped. Progress unchanged.'))}
+ put('progress','● '.repeat(done())+'○ '.repeat(left)+'　'+done()+' / '+total())
+ put('clock',day?tr('安全 ','Safety ')+safe+'/6':'')
+ let waiting=waitingJob()
+ put('inbox',waiting?tr('周经理 ','Manager ')+time(deadline):result==='late'&&!readJob?tr('工作逾期 P','Overdue P'):pending?tr('待发照片 P','Draft P'):!readFamily?tr('妈妈 · 1　P','Mum · 1　P'):!sisRead?tr('姐姐 · 1　P','Ning · 1　P'):tr('手机 P','Phone P'))
+ $('inbox').parentElement.classList.toggle('unread',waiting)
+ root.querySelector('[data-k="finish"]').hidden=!ready();root.querySelector('[data-k="shoot"]').hidden=view!=='lens';$('finder').hidden=view!=='lens'||!!drawer
+ $('map').hidden=view!=='map'
+ $('toast').hidden=now>toastEnd
+ put('controls',drawer==='send'?tr('1 / 2 选回复　·　可切换会话，照片会保留　·　P 收起','1 / 2 reply · Draft saved · P close'):['mum','sis','phone'].includes(drawer)?tr('P 收起手机　·　向上滚动查看之前的对话','P close · Scroll up for history'):locked()?tr('左键 拍照　·　滚轮 变焦　·　WASD 沿轨　·　P 手机　·　Tab 释放鼠标','Click photo · Scroll zoom · WASD rail · P phone · Tab cursor'):tr('Tab 接管镜头　·　空格 拍照　·　P 手机　·　F2 调试','Tab mouse look · Space photo · P phone · F2 assist'))
+ root.querySelectorAll('#nav button').forEach((b,i)=>{b.classList.toggle('on',zone===i);b.classList.toggle('taken',!day&&!!refs[i])})
+ root.querySelectorAll('.views button').forEach(b=>b.classList.toggle('on',b.dataset.k===view))
+ if(view==='map')root.querySelectorAll('#map button').forEach((b,i)=>{let unit=Math.min(innerHeight/21.6,innerWidth/30.6);b.style.left=innerWidth/2+[-4,4,0,-4,4,-10.8,10.8][i]*unit+'px';b.style.top=innerHeight/2+[-5,-5,0,5,5,0,0][i]*unit+'px'})
+ let note=view==='lens'&&!drawer&&fov<34&&!moving()?handwriting():''
+ $('reading').hidden=!note;put('reading',note)
+ put('workDot',waiting?time(deadline):result==='late'&&!readJob?'!':'')
+ $('inbox').parentElement.classList.toggle('urgent',waiting&&deadline<=10)
+ if(job===2)put('typing',tr('周经理正在输入…','Typing…'))
+ if(drawer==='phone')put('deadline',waiting?tr(job===5?'更正时限  ':'回复时限  ','Reply in  ')+time(deadline):'')
+}
+// The feed target holds the same exposure as the viewfinder. Replay only
+// the final pass, without drawing the whole room and its mirrors again.
+function snapshot(onEncoded=null){
+ if(onEncoded)replayFeed();else draw()
+ const c=onEncoded&&typeof OffscreenCanvas!=='undefined'?new OffscreenCanvas(1,1):document.createElement('canvas')
+ const scale=Math.min(1,1440/canvas.width,960/canvas.height)
+ c.width=Math.round(canvas.width*scale);c.height=Math.round(canvas.height*scale)
+ const ctx=c.getContext('2d')
+ ctx.imageSmoothingQuality='high'
+ ctx.drawImage(canvas,0,0,c.width,c.height)
+ if(!onEncoded)return c.toDataURL('image/jpeg',.92)
+ if(c.convertToBlob){c.convertToBlob({type:'image/jpeg',quality:.92}).then(onEncoded,()=>onEncoded(null));return}
+ c.toBlob(blob=>onEncoded(blob||null),'image/jpeg',.92)
+}
+let exposure=0,feedReady=false
+function saveRoom(){
+ const album=refs,i=zone,token=++exposure
+ notify(tr('正在保存照片…','Saving…'))
+ function finish(url){
+  if(album!==refs||exposure!==token)return
+  album[i]=url
+  if(url)cacheRoom(i,url)
+  exposure=0
+  if(mode!=='play')return
+  notify(url?rooms()[i]+tr(' · 已存入相册',' · Added to album'):tr('未能保存，请重拍。','Please retake.'))
+  if(drawer==='album'||drawer==='mum')tray()
+  sync()
+ }
+ snapshot(blob=>{
+  if(!blob){finish(null);return}
+  const reader=new FileReader()
+  reader.onload=()=>finish(reader.result);reader.onerror=()=>finish(null)
+  reader.readAsDataURL(blob)
+ })
+}
+function develop(id){
+ const album=photos,shot={id,src:''}
+ pending=shot
+ snapshot(blob=>{
+  if(!blob||photos!==album||mode!=='play'&&mode!=='pause')return
+  const result=pending===shot?shot:album.find(p=>p.id===id)
+  if(!result)return
+  result.src=URL.createObjectURL(blob);previews.add(result.src)
+  const image=document.querySelector('.photoMsg img[data-id="'+id+'"]')
+  if(image)image.src=result.src
+ })
+ open('send')
+}
+function shoot(){
+ if(sample){notify(tr('预览中，返回游戏后可以拍照。','Exit preview to shoot.'));return}
+ if(mode!=='play'||drawer)return
+ if(exposure||!feedReady)return
+ if(view!=='lens'||moving()||axis('d','a')||axis('w','s')){notify(tr('等镜头停稳，在监控视角拍照。','Stop the camera and use the feed.'));return}
+ if(ready()){finishDay();return}
+ if(pending){open('send');return}
+ if(day&&!seconds)return
+ if(!day&&refs[zone]){notify(tr('这里拍过了，按数字键换个房间。','Already saved. Pick another room.'));return}
+ const id=day?photoHit():0
+ tone(126,.066,.072,'triangle');setTimeout(()=>tone(477,.073,.029),68)
+ $('flash').animate([{opacity:.56},{opacity:0}],{duration:205})
+ if(!day){saveRoom();return}
+ if(!id){tries++;if(!guard)seconds=Math.max(0,seconds-3);notify(tr('框内没拍到变化。把物件放在中央再试。','No change in the frame. Centre the object.')+(guard?'':'  −3s'));return}
+ if(photos.some(p=>p.id===id)){notify(tr('这张已经发给妈妈了。','Already sent to Mum.'));return}
+ develop(id)
+}
+function send(care){
+ if(!pending)return
+ const photo={...pending,care,when:stamp(day,elapsed),due:now+(pick(pending.id).risk?1.18:1.76)};photos.push(photo);pending=null
+ if(care)trust++
+ open('mum');tone(655);lab()
+}
+function open(which){
+ if(which==='sis')sisRead=true
+ if(which==='phone')readJob=true
+ if(which==='mum'||which==='send'){readFamily=true;which=pending?'send':'mum'}
+ drawer=which;keys.clear()
+ if(drawer)cursor()
+ tray();sync()
+ if(!drawer)capture()
+}
+function promptFor(e){
+ if(en)return e.risk?'Mum, keep clear. I’ll get help.':'I noticed this, Mum. Tell me about it.'
+ return prompts[e.id-1]
+}
+function shortFor(e){
+ if(e.risk)return tr('妈，别动了。等我回来收。','Leave it for my sister. Don’t do it again.')
+ return tr(['妈，先放回原处吧。','怎么又挪了？放回去吧。','妈，这事晚点再说，我得开会。','我还在忙，回来再看。'][e.id%4],'Mum, put it back the way it was.')
+}
+function conversation(photo){
+ const e=pick(photo.id)
+ return [[true,photo.care?promptFor(e):shortFor(e),photo.when],[false,photo.care?(en?e.replyEn:e.reply):tr(['嗯，我自己来。','先放着吧。','我想想放哪儿。','你忙你的。'][e.id%4],'I’ll see to it.'),photo.received||photo.when]]
+}
+function sisterChoices(){
+ const choices=[],line=ning[day],lastPhoto=pending||photos.at(-1),e=lastPhoto&&pick(lastPhoto.id)
+ if(e&&!sisTopics.has(e.id)){
+  const place=rooms()[e.zone]
+  const reply=({3:'我来核对药盒和记录。先别凭照片猜她吃过没有。',11:'我这就给妈打电话。你联系楼下的陈姨，别光等我的消息。',34:'我叫楼下陈姨过去看看。你先跟妈说一声，别往浴室走。',33:'我联系妈，等我过去再看洗衣机。',39:'我去找陈姨帮忙擦干。你跟妈说一声，别进浴室。',9:'她刚才还在找这双鞋。你告诉她找着了，我回去收。',27:'袖口那块布我认得。你小时候的裤子也是那个颜色。',49:'她连那块补丁都没拆。爸说新布比旧衣服还结实。',25:'又定到四点半了吧？你给她报声平安，我也给她打个电话。'})[e.id]
+  choices.push([e.id,tr('姐，'+name(e)+'。'+(e.risk?'你能联系一下妈吗？':'你知道怎么回事吗？'),'Ning, '+name(e)+'. Can you check in?'),tr(reply||(e.risk?'我现在给妈打电话。你也别等我到家才联系她。':['我上午没留意'+place+'。我问问妈，她说不定正找这个。','我昨天走的时候还没这样。等她有空，咱们一起问问。','我回去看看'+place+'，先别急着收。'][e.id%3]),'I’ll call Mum and check.')])
+ }
+ if(!sisTopics.has(0))for(let j of [1,3])choices.push([0,tr(line[j],j===1?'I’ll come by after work.':'Can you sit with her for a bit?'),tr(line[j+1],j===1?'Call me when you get here.':'I can call her now.')])
+ return choices
+}
+function askSister(index){
+ if(drawer!=='sis'||sisPending)return
+ const option=sisterChoices()[index];if(!option)return
+ const [topic,line,reply]=option
+ sisTopics.add(topic);sisLog.push([true,line,stamp(day,elapsed)])
+ sisPending={reply,at:now+1.35+Math.min(1.3,reply.length*.024)}
+ tray()
+}
+function receiveSister(){
+ if(!sisPending)return
+ sisLog.push([false,sisPending.reply,stamp(day,elapsed)])
+ sisPending=null;sisRead=drawer==='sis'
+ if(sisRead)tray();else tone(702,.12,.018)
+}
+function tray(){
+ if(!$('tray'))return
+ const box=$('tray')
+ if(!drawer){box.innerHTML='';return}
+ if(drawer==='album'){
+ box.innerHTML='<section class="album"><header><b>'+tr('第一天的家','Day one')+'</b>'+btn('close','×')+'</header><div class="grid">'+rooms().map((r,i)=>btn('ref'+i,(refs[i]?'<img data-room="'+i+'">':'<i>—</i>')+'<span>'+r+'</span>')).join('')+'</div></section>'
+ box.querySelectorAll('img[data-room]').forEach(el=>{
+  const i=+el.dataset.room
+  if(albumImages[i])el.replaceWith(albumImages[i])
+  else el.src=refs[i]
+ })
+ return
+ }
+ if(drawer.startsWith('ref')){
+ let z=+drawer.at(-1)
+ box.innerHTML='<section class="album single"><header>'+btn('album','‹　'+tr('相册','Album'))+'<b>'+rooms()[z]+'　/　01</b>'+btn('close','×')+'</header><img>'+btn('room'+z,tr('前往房间','Go to room'),'gold')+'</section>'
+ const image=box.querySelector('img')
+ if(albumImages[z])image.replaceWith(albumImages[z])
+ else image.src=refs[z]
+ return
+ }
+ const sister=drawer==='sis',boss=drawer==='phone',draft=drawer==='send',waiting=waitingJob()
+ const daylabel=(n)=>tr('12 月 '+(7+n)+' 日　'+['周一','周二','周三','周四','周五','周六','周日','周一'][n],'Dec '+(7+n))
+ const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+ const bubble=(me,text,when='')=>'<div class="bubble '+(me?'mine':'theirs')+'">'+escapeText(text)+(when?'<time>'+escapeText(when)+'</time>':'')+'</div>'
+ const greeting=d=>bubble(false,(en?familyEN:familyLine)[d])+(en?'':bubble(true,sonLine[d]))+(d===0&&day>0?bubble(true,tr('妈，七个屋都拍好了，给您发过来了。','I sent you all seven photos.')):'')
+ const past=record.filter(r=>r.day<day&&r.day>=0).map(r=>{
+  let body=sister?(r.sister||[]).map(([me,t,when])=>bubble(me,t,when)).join(''):boss?(r.thread||[]).map(([me,t,when])=>bubble(me,t,when)).join(''):greeting(r.day)+(r.dialog||[]).map(([me,t,when])=>bubble(me,t,when)).join('')
+  return body?'<small>'+daylabel(r.day)+'</small>'+body:''
+ }).join('')
+ let feed=past+'<small class="chatDate">'+daylabel(day)+'</small>',foot=''
+ const choice=(k,n,t)=>btn(k,'<kbd>'+n+'</kbd><span>'+t+'</span>','choice')
+ if(sister){
+  feed+=sisLog.map(([me,t,when])=>bubble(me,t,when)).join('')
+  const options=sisterChoices()
+  foot=sisPending?'<p>'+tr('姐姐正在输入…','Ning is typing…')+'</p>':options.length?options.map(([,line],j)=>choice('ask'+j,j+1,line)).join(''):btn('close',tr('收起手机','Put away'),'return')
+ }else if(boss){
+  feed+=messages.map(([me,t,when])=>bubble(me,t,when)).join('')
+  if(!messages.length)feed+='<div class="quiet">'+tr('今天 · '+assignment[day],'Today · Old Streets')+'</div>'
+  if(waiting){
+   let opts=job===5?[8]:job===1?[2,4]:day%2?[10,8]:[8,10]
+   foot='<small id="deadline"></small>'+opts.map((i,j)=>choice('reply'+i,j+1,work[day][i+Number(en)])).join('')
+  }else if(job===2)foot='<p id="typing">'+tr('周经理正在输入…','Typing…')+'</p>'
+  else if(job===4)foot='<p class="jobResult '+result+'">'+(result==='late'?tr('已逾期 · 任务转交','Overdue · reassigned'):workOk?tr('已按时交付','Delivered on time'):tr('已更正 · 记录返工一次','Corrected · rework logged'))+'</p>'
+  else foot='<p>'+tr('暂时没有新消息','No assignment yet.')+'</p>'
+ }else{
+  feed+=greeting(day)
+  if(day===0&&ready())feed+=bubble(true,tr('妈，七个屋都拍好了，你看看。','I took all seven, Mum.'))+bubble(false,tr('看见啦。明天你要是看见家里哪儿有变化，拍下来发我，咱俩一起看看。','Got them. Send a picture if anything changes.'))
+  for(let photo of photos){
+   if(photo.src!==undefined)feed+='<figure class="photoMsg"><img data-id="'+photo.id+'" '+(photo.src?'src="'+photo.src+'"':'')+'><figcaption>'+rooms()[pick(photo.id).zone]+' · '+name(pick(photo.id))+'</figcaption></figure>'
+   for(let [me,t,when] of conversation(photo)){
+    if(!me&&photo.due)feed+='<small>'+tr('妈妈正在输入…','Typing…')+'</small>'
+    else feed+=bubble(me,t,when)
+   }
+  }
+  if(draft){
+   const e=pick(pending.id)
+   feed+='<figure class="photoMsg draft"><img data-id="'+pending.id+'" '+(pending.src?'src="'+pending.src+'"':'')+'><figcaption>'+rooms()[e.zone]+' · '+name(e)+'</figcaption></figure>'
+   foot='<div class="draftbar"><span>'+tr('附图回复妈妈','Attach a message')+'</span>'+btn('discard',tr('重拍','Retake'))+'</div>'+choice('care',1,promptFor(e))+choice('correct',2,shortFor(e))
+  }else foot=btn('close',ready()?tr('收起手机','Put away'):tr('继续看家里  →','Back to camera →'),'return')
+ }
+ const close=btn('close','×','closeChat')
+ const tab=(key,who,title,dot,selected)=>btn(key,'<span class="avatar '+(key==='phone'?'office':key==='sis'?'ning':'')+'">'+who+'</span><strong>'+title+'</strong><b id="'+(key==='phone'?'workDot':key==='sis'?'sisDot':'familyDot')+'">'+dot+'</b>',selected?'chosen':'')
+ const nav='<div class="tabs">'+tab('mum',tr('安','M'),tr('妈妈','Mum'),pending?tr('待发','Draft'):!readFamily?'1':'',!boss&&!sister)+tab('sis',tr('宁','N'),tr('姐姐','Ning'),!sisRead?'1':'',sister)+tab('phone',tr('周','Z'),tr('周经理','Zhou'),waiting?time(deadline):'',boss)+'</div>'
+ const inner='<div class="phoneTop"><time id="phoneTime">'+stamp(day,elapsed,true)+'</time><div class="island"></div><svg viewBox="0 0 45 14" aria-hidden="true"><path d="M1 12V9h2v3zm4 0V6h2v6zm4 0V3h2v9zm4 0V1h2v11z" fill="currentColor"/><rect x="21" y="2" width="20" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="23" y="4" width="14" height="6" rx="1" fill="currentColor"/><path d="M43 5v4" stroke="currentColor" stroke-width="2"/></svg></div><header><strong>'+(sister?tr('姐姐 · 阿宁','Ning'):boss?tr('周经理 · 老街相册','Zhou · Old Streets'):tr('妈妈','Mum'))+'</strong><small>'+tr('12 月 '+(7+day)+' 日','Dec '+(7+day))+'</small>'+close+'</header>'+nav+'<div class="thread">'+feed+'</div><div class="replies">'+foot+'</div><i></i>'
+ let phone=box.querySelector('.phone')
+ const old=phone?.querySelector('.thread')
+ const reading=old&&phone.dataset.chat===drawer&&old.scrollHeight-old.scrollTop-old.clientHeight>32
+ const scroll=reading?old.scrollTop:Infinity
+ if(!phone){box.innerHTML='<section class="phone"></section>';phone=box.querySelector('.phone')}
+ phone.dataset.chat=drawer
+ phone.classList.toggle('sibling',sister);phone.classList.toggle('business',boss);phone.classList.toggle('composing',draft);phone.innerHTML=inner
+ const thread=phone.querySelector('.thread');thread.scrollTop=reading?scroll:thread.scrollHeight
+}
+function workMessage(me,text){
+ messages.push([me,text,stamp(day,elapsed)])
+}
+function refreshJob(sound=true){
+ if(sound){tone(838,.16,.027);setTimeout(()=>tone(1090,.19,.022),105)}
+ if(drawer==='phone')tray()
+ sync()
+}
+function arriveMail(){
+ if(job!==0&&job!==2)return
+ const first=job===0
+ job=first?1:3;warned=false
+ deadline=(first?[78,54,49,50,42,46,44,38][day]:deferred?24:40)-(overdue()?6:0)
+ let lead=first&&overdue()?tr('昨天的'+reassign[day-1]+(record.find(r=>r.day===day-1)?.result==='late'?'没等到你回话，今天盯紧群。':'返过工，今天发之前先过我。'),'Double-check everything after yesterday. '):''
+ workMessage(false,lead+work[day][(first?0:6)+Number(en)])
+ refreshJob()
+}
+function takeOver(){
+ if(job===4)return
+ job=4;result='late';workOk=false;readJob=drawer==='phone'
+ workMessage(false,tr(transfer[day],'Lin is taking this over. I need an explanation tomorrow.'))
+ refreshJob()
+}
+function updateWork(dt){
+ if(job===4||freeze||document.hidden)return
+ if(job===0||job===2){
+  if(elapsed>=mailAt)arriveMail()
+  return
+ }
+ deadline=Math.max(0,deadline-dt)
+ if(!deadline){takeOver();return}
+ if(!warned&&deadline<=10){
+  warned=true
+  workMessage(false,tr(job===5?'改完没有？我这边还压着没发。':hurry[day],'Ten seconds. Confirm now or I will reassign it.'))
+  refreshJob()
+ }
+}
+function respond(i){
+ if(!(job===1?[2,4]:job===3?[8,10]:job===5?[8]:[]).includes(i))return
+ workMessage(true,work[day][i+Number(en)])
+ if(job===1){
+  deferred=i===4;job=2;mailAt=elapsed+(deferred?2.5:4.5)
+  if(deferred)workMessage(false,tr(insist[day],'That deadline stands. I need an answer now.'))
+ }else if(i===10){
+  job=5;deadline=18;warned=false;result='redo'
+  workMessage(false,tr(review[day],'That answer is incorrect. Recheck it and resubmit now.'))
+ }else{
+  workOk=job===3;job=4
+  if(workOk){result='ok';jobs++}
+  workMessage(false,(workOk?'':tr('下次自己先核一遍。','Correction received. I recorded the rework. '))+tr(confirmed[day],'Confirmed. Close the task.'))
+ }
+ refreshJob(false);tone(539)
+}
+function finishDay(){
+ if(pending){open("send");return}
+ if(!ready()&&(!day||seconds>0))return
+ if(job!==4&&!(dev&&(guard||freeze))&&(!day||seconds>0)){
+ open('phone');return
+ }
+ if(job!==4&&!dev)takeOver()
+ let missed=ids.filter(id=>!photos.some(p=>p.id===id))
+ if(!guard)safe=Math.max(0,safe-missed.length)
+ if(!safe){end('B');return}
+ if(sisPending)receiveSister()
+ drawer='';mode='recap'
+ record.push({day,photos:photos.map(p=>p.id),missed,work:job===4,ok:workOk,result,thread:messages.slice(),sister:sisLog.slice(),dialog:photos.flatMap(conversation)})
+ checkpoint();recap()
+}
+function recap(){
+ const r=record.at(-1)
+ const follow=!en?'<p class="after">'+(r.work?'周经理　“'+String(r.thread.at(-1)?.[1]||'文件放我桌上。').replaceAll('<','&lt;')+'”':day===7?'周经理替我签了交接单，把样书放在了我桌上。':'周经理接手了今天没做完的事。')+'</p>':''
+ panel(days[day][+en],'<p>'+days[day][2+Number(en)]+'</p>'+follow+(diskError?'<p>'+tr('浏览器空间不足或禁用了存储。进度只保存在当前窗口。','Progress is available in this window only.')+'</p>':'')+'<div class="summary">'+tr('留存照片 ','Photos ')+done()+'/'+total()+'　'+tr('一次通过 ','On time ')+jobs+'/'+(day+1)+'　'+tr('安全 ','Safety ')+safe+'/6</div>'+(r.missed.length?'<p>'+tr('漏掉了 ','Missed ')+r.missed.map(id=>rooms()[pick(id).zone]+' · '+name(pick(id))).join(' / ')+'</p>':'')+(day===0?'<p>'+tr('明天起自己寻找变化。按 Q 翻看今天的照片，把变化放进取景框，拍下来发给妈妈。时间和旧纸条的内容每天都会变，不用拍。新贴的字条也算变化。拿不准时可以先问姐姐。','Starting tomorrow, use Q to compare with today. Frame each change, take a photo and send it to Mum.')+'</p>':''),btn('next',day===7?tr('回家　→','Go home →'):tr('进入第 '+(day+2)+' 天　→','Day '+(day+2)+' →'),'gold')+lang(),'DAY　'+pad(day+1)+'　/　08')
+}
+function memory(){
+ step=Math.max(0,step);mode='memory';cursor();lab();answer=Math.floor(Math.random()*3);corridor(step,answer)
+ const m=memories[step],opts=m[en?3:2].split('|')
+ root.innerHTML='<section class="memory"><small>MEMORY　'+pad(step+1)+' / 06　　　'+tr('机会 ','Chances ')+safe+'</small><h2>'+m[+en]+'</h2><p>'+tr('回想这八天。哪一样东西，妈妈最舍不得丢？','Think back over eight days. Which would Mum want to keep?')+'</p><footer>'+[0,1,2].map(i=>btn('pick'+i,(i+1)+'　'+opts[i===answer?2:i<answer?i:i-1])).join('')+'</footer><div id="toast" hidden></div></section>'
+ lab()
+}
+function end(e){
+ mode='end';ending=e;drawer='';lab();setDay(e==='C'?[10]:[]);reunion(e==='C');lighting(1,5,[false,true],[])
+ const [title,body]=e==='A'?tr(['完美的牢笼','我把相册递给妈。她没翻开，先把桌上的碗往里推了推。“这么摆，镜头里看着对了吗？”'],['A Perfect Cage','Everything is back in place. At the click of the intercom, Mum hides her bowl behind her back.']):e==='B'?tr(['失锚的夜','相册还没翻完，我拨通了姐姐的电话。“阿宁，今晚一起陪陪妈吧。我一个人有点忙不过来了。”'],['A Night Adrift','I call my sister. Tonight we’ll look after Mum together. I can’t do everything alone.']):tr(['同频的黄昏','我把相册翻到裁缝铺那一页。妈指着窗边说，“你小时候就坐在这儿，捡我掉的线头。”她把第四只碗推给我。“坐，汤还热着呢。”'],['In Tune at Dusk','I open the door. Mum slides the fourth bowl towards me. “Sit. The soup’s still warm.”'])
+ panel(title,'<p>'+body+'</p><p>'+tr('工作一次通过 ','Work on target ')+jobs+'/8　'+tr('耐心回应 ','Kind replies ')+trust+'</p>',btn('home',tr('回到首页','Home'),'gold')+lang(),'ENDING　/　'+e,'outcome')
+}
+function pause(){
+ if(sample){restoreSample();lab()}
+ mode='pause'
+ panel(tr('暂停','Paused'),'<p>'+tr('第一天给七个房间各拍一张照片。以后的七天，找出家里变动的物件，拍照发给妈妈。按 Q 翻相册，P 打开手机。照片可以留在草稿里，先问姐姐，或切到周经理的对话，再切回妈妈。手机和相册打开时仍在计时。周经理会在截止前催办。答错需更正，逾期则由同事接手。','Take one photo per room on day one. Then spot changes, photograph them and contact Mum. Q album, P work chat. The clock runs while you use either.')+'</p><p>'+tr('数字 1–7 换房，WASD 沿轨，鼠标转向，滚轮变焦。在卧室或浴室停稳后再按一次房间号，可以去镜子旁。Tab 切换指针，空格拍照，G 户型，L 灯光，C 窗帘，F2 辅助。误拍扣 3 秒，漏拍一处扣一格安全。','1–7 rooms · Press 4 or 5 again to travel to the mirror · WASD rail · Mouse look · Scroll zoom · Tab cursor · Space photo · G map · F2 assist. False shots cost 3 seconds. Each missed change costs a shield.')+'</p><label>'+tr('转向灵敏度','Look speed')+' <input id="sens" value="'+sens+'" min=".25" max="2" step=".05" type="range"></label>',btn('resume',tr('继续','Resume'),'gold')+btn('detail',economical?tr('画质 · 流畅','Fast'):tr('画质 · 高清','High'))+btn('mute',muted?tr('开声音','Sound on'):tr('静音','Mute'))+lang()+btn('dev',tr('开发者','Developer'))+btn('home',tr('首页','Home')))
+ $('sens').oninput=e=>sens=+e.target.value
+}
+const desk=document.createElement('aside');document.body.append(desk)
+// The preview is a temporary overlay, independent of the saved eight-day schedule.
+let sample=0,previousFreeze=false,sampleZoom=0,beforeZoom=57
+function restoreSample(){
+ if(!sample)return
+ sample=0;sampleZoom=0;zoom=beforeZoom;freeze=previousFreeze;setDay(ids);sync()
+}
+function lab(){
+ desk.hidden=!dev;
+ if(mode!=='play')restoreSample()
+ if(dev&&sample){
+  desk.innerHTML='<header><b>'+tr('单项预览','Preview')+'　'+pad(sample)+' / 56</b>'+btn('backSample',tr('返回游戏','Back'))+'</header><p>'+rooms()[pick(sample).zone]+' · '+name(pick(sample))+'</p><div>'+btn('prevSample','‹ '+tr('上一个','Previous'))+btn('nextSample',tr('下一个','Next')+' ›')+'</div><div>'+btn('detailSample',tr('近看','Detail'))+btn('wideSample',tr('看周围','Context'))+'</div><p>'+promptFor(pick(sample))+'</p><p>'+tr('妈妈　','Mum　')+tr(pick(sample).reply,pick(sample).replyEn)+'</p>'
+  return
+ }
+ if(!dev)return
+ desk.innerHTML='<header><b>F2　'+tr('开发者辅助','Developer')+'</b>'+btn('fold',fold?'＋':'−')+'</header>'+(fold?'':'<div>'+btn('freeze',tr('停表','Freeze'),freeze?'on':'')+btn('guard',tr('保护','Guard'),guard?'on':'')+btn('assist',tr('完成今天','Clear day'))+'</div><select id="stage">'+days.map((e,i)=>'<option value="'+i+'" '+(i===day?'selected':'')+'>'+pad(i+1)+' '+e[+en]+'</option>').join('')+'</select>'+btn('jump',tr('跳转','Go'))+'<div class="list">'+(mode==='memory'?tr('选择 ','Keep ')+(answer+1):!day?tr('第一天没有变化，拍七个房间。','No changes. Photograph seven rooms.'):ids.map(i=>btn('aim'+i,(photos.some(x=>x.id===i)?'✓ ':'')+rooms()[pick(i).zone]+' · '+name(pick(i)))).join(''))+'</div>'+(mode==='play'?'<div class="samples"><select id="sample">'+events.map(e=>'<option value="'+e.id+'">'+pad(e.id)+' '+name(e)+'</option>').join('')+'</select>'+btn('showSample',tr('预览','Test'))+'</div>':'')+btn('mem',tr('回廊','Memory'))+['A','B','C'].map(c=>btn('end'+c,c)).join('')+btn('dev',tr('关闭','Close')))
+}
+function action(k){
+ if(!k)return
+ if(mode==='play'&&day&&!seconds&&pending&&!['care','correct','discard','pause'].includes(k))return
+ if(k==='dev'){
+ if(sample)restoreSample()
+ if(mode==='home')start()
+ if(mode==='pause'){mode='play';hud()}
+ used=true;dev=!dev;fold=false;releaseMode=dev
+ if(!dev){freeze=guard=false;capture()}else cursor()
+ lab();return
+ }
+ if(dev){
+ if(sample&&(k==='detailSample'||k==='wideSample')){
+  sampleZoom=k==='detailSample'?closeViews[sample-1]:58
+  drive(stopFor(sample),target(sample))
+  if(motor.distanceTo(nodes[stopFor(sample)])<.01){zoom=sampleZoom;sampleZoom=0}
+  return
+ }
+ if(k==='backSample'){restoreSample();lab();return}
+ if(k==='showSample'||k==='prevSample'||k==='nextSample'){
+  if(!sample){previousFreeze=freeze;beforeZoom=zoom}
+  sample=k==='showSample'?+$('sample').value:(sample+(k==='prevSample'?54:56))%56+1
+  freeze=true;view='lens';drawer='';tray();setDay([sample]);zoom=58;sampleZoom=closeViews[sample-1]
+  drive(stopFor(sample),target(sample));lab();return
+ }
+ if(sample&&k!=='pause'&&!k.startsWith('room')&&k!=='lens')return
+ if(k==='fold'){fold=!fold;lab();return}
+ if(k==='guard'||k==='freeze'){if(k==='guard')guard=!guard;else freeze=!freeze;lab();return}
+ if(k==='jump'){day=+$('stage').value;begin();return}
+ if(k==='mem'){step=0;memory();return}
+ if(k.startsWith('end')){end(k.at(-1));return}
+ if(k.startsWith('aim')&&mode==='play'){let id=+k.slice(3);drawer='';tray();view='lens';zoom=58;drive(stopFor(id),target(id));return}
+ if(k==='assist'&&mode==='play'){pending=null;if(!day)refs=rooms().map((r,i)=>refs[i]||baseline(i));else photos=ids.map(id=>({id,care:true}));job=4;finishDay();return}
+ }
+ if(k==='lang'){en=!en;document.documentElement.lang=en?'en':'zh';if(mode==='home')home();else if(mode==='recap')recap();else if(mode==='pause')pause();else if(mode==='end')end(ending);return}
+ if(k==='home'){home();return}
+ if(k==='start'||k==='continue'){start(k==='continue');capture();return}
+ if(k==='next'&&mode==='recap'){if(++day===8){step=0;memory()}else{begin();capture()}return}
+ if(mode==='memory'&&k.startsWith('pick')){
+ if(+k.slice(4)===answer){tone(670,.48);if(++step===6)end(trust>=16?'C':'A');else memory()}
+ else{if(!guard)safe--;if(!safe)end('B');else{root.querySelector('small').textContent='MEMORY　'+pad(step+1)+' / 06　　　'+tr('机会 ','Chances ')+safe;notify(tr('再想想，这件东西和家里人有什么关系？','Which object tells a family story?'));tone(176)}}
+ return
+ }
+ if(k==='detail'){toggleDetail();pause();return}
+ if(k==='mute'){muted=!muted;pause();return}
+ if(k==='resume'){last=performance.now();mode='play';hud();tray();capture();return}
+ if(mode!=='play')return
+ if(k==='discard'){pending=null;open('');return}
+ 
+ if(/^ask[012]$/.test(k)){askSister(+k.at(-1));return}
+ if(['phone','mum','mobile','sis'].includes(k)){
+  if(k==='mobile'){open(['phone','mum','send','sis'].includes(drawer)?'':job%2||result==='late'&&!readJob?'phone':pending||!readFamily?'mum':!sisRead?'sis':'phone');return}
+  open(k);return
+ }
+ if(drawer==='send'&&!['care','correct','close','pause'].includes(k))return
+ if(k==='pause'){pause();return}
+ if(k==='shoot'){shoot();return}
+ if(k==='finish'&&ready()){finishDay();return}
+ if(k==='close'){open('');return}
+ if(k==='care'||k==='correct'){send(k==='care');return}
+ if(k.startsWith('reply')){respond(+k.slice(5));return}
+ if(k.startsWith('ref')&&!refs[+k.slice(3)])return
+ if(k==='album'||k.startsWith('ref')){open(drawer===k?'':k);return}
+ if(k==='map'||k==='lens'){feedReady=false;view=k;open('');return}
+ if(k.startsWith('room')){move(+k.slice(4));open('');return}
+}
+const stopFor=id=>id===24?7:stations[pick(id).zone]
+function baseline(i){
+ let v=cam.position.clone(),q=cam.quaternion.clone(),f=cam.fov
+ cam.position.copy(nodes[stations[i]]);cam.lookAt(place(i,0,1.21,i===2?-2.81:-1.16));cam.fov=i===2?73:i>=5?69:62;cam.updateProjectionMatrix()
+ let url=snapshot();cam.position.copy(v);cam.quaternion.copy(q);cam.fov=f;cam.updateProjectionMatrix();return url
+}
+document.onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(k){sound();action(k)}}
+canvas.onmousedown=e=>{if(mode!=='play')return;if(drawer){open('');return}sound();if(e.button===2){releaseMode=true;cursor()}else if(locked()||failed&&canAim())shoot();else{releaseMode=false;capture()}}
+canvas.oncontextmenu=e=>e.preventDefault()
+window.onmousemove=e=>{if(!canAim()||!locked()&&!(failed&&e.target===canvas))return
+ if(Math.abs(e.movementX)>innerWidth*.72||Math.abs(e.movementY)>innerHeight*.72)return
+ const z=.00235*sens*fov/57;pan(-e.movementX*z,-e.movementY*z)}
+window.onwheel=e=>{if(mode==='play'&&!drawer&&view==='lens'&&!(e.target instanceof Node&&desk.contains(e.target)))zoom=Math.max(8.5,Math.min(78,zoom*Math.exp(Math.max(-.95,Math.min(.95,e.deltaY*.00161)))))}
+window.onkeydown=e=>{
+ let k=e.key.toLowerCase();if(e.target.closest('select,input')&&!['escape','f2','tab'].includes(k))return
+ if(['f2','tab',' ','enter'].includes(k))e.preventDefault();if(e.repeat)return;sound()
+ if(k==='f2')return action('dev')
+ if(mode!=='play'){
+ if(mode==='memory'&&/^[123]$/.test(k))action('pick'+(+k-1))
+ else if(k==='enter'||mode==='pause'&&k==='escape')action(({home:'start',pause:'resume',recap:'next',end:'home'})[mode])
+ return
+ }
+ if(k==='escape'){action(drawer?'close':view==='map'?'lens':'pause');return}
+ if(drawer==='sis'&&['1','2','3'].includes(k))return askSister(+k-1)
+ if(drawer==='send'&&['1','2'].includes(k))return action(k==='1'?'care':'correct')
+ if(k==='p')return action('mobile')
+ if(drawer==='send'&&k==='q')return
+ if(k==='q'){action(drawer.startsWith('ref')?'close':'album');return}
+ if(drawer){
+ if(k==='enter'&&ready()&&['phone','mum','sis'].includes(drawer)){finishDay();return}
+ if(['1','2'].includes(k)&&drawer==='phone'&&job%2)action(document.querySelectorAll('.replies .choice')[+k-1]?.dataset.k);return}
+ if(k==='tab'){releaseMode=locked()||failed&&canAim();if(releaseMode)cursor();else capture();return}
+ if(k==='l'||k==='c'){
+ if(k==='c'&&![0,1,3,4].includes(zone)){notify(tr('这个房间没有窗帘。','No curtains in this room.'));return}
+ let sw=k==='l'?localLights:drapes;sw[zone]=!sw[zone];lighting(zone,periods[day],localLights,drapes);notify(rooms()[zone]+' · '+(k==='l'?(sw[zone]?tr('灯已打开','Lights on'):tr('灯已关闭，按 L 开灯','Lights off · L to switch on')):(sw[zone]?tr('拉上窗帘，按 L 开灯','Curtains closed · L for light'):tr('拉开窗帘','Curtains open'))),1.9);tone(k==='l'?483:135,.16);return
+ }
+ if(k==='g')return action(view==='map'?'lens':'map')
+ if(/^[1-7]$/.test(k))return action('room'+(+k-1))
+ if(k===' '||k==='enter'){action(ready()?'finish':'shoot');return}
+ keys.add(k)
+}
+window.onkeyup=e=>keys.delete(e.key.toLowerCase())
+window.onblur=()=>{keys.clear();if(mode==='play')pause()}
+const axis=(a,b)=>Number(keys.has(a))-Number(keys.has(b))
+document.addEventListener('visibilitychange',()=>{last=performance.now()})
+let last=performance.now(),paintAt=0
+function frame(ms){
+ requestAnimationFrame(frame)
+ let passed=Math.max(0,(ms-last)*.001),dt=Math.min(.05,passed);last=ms;now+=dt
+ if(mode==='memory'){draw(true);if($('toast'))$('toast').hidden=now>toastEnd;return}
+ if(mode==='home'||mode==='end'){
+ setTime(mode==='home'?houseSeconds(0,ms*.001):18*3600+Math.floor(ms*.001))
+ rig(now,0,0,0,'lens');animate(now,dt)
+ if(mode==='home'){cam.position.set(1.74,2.02,3.84);cam.lookAt(-.658+.109*Math.sin(now*.22),1.36,-.39)}
+ else{cam.position.set(6.097,1.552,2.856);cam.lookAt(7.45,1.071,0)}
+ cam.fov=53;cam.updateProjectionMatrix();draw();return
+ }
+ if(mode!=='play')return
+ const delta=freeze||document.hidden?0:passed
+ if(!sample&&sisPending&&now>=sisPending.at)receiveSister()
+ if(!sample&&photos.some(p=>p.due&&now>=p.due)){
+  for(const p of photos)if(p.due&&now>=p.due){p.due=0;p.received=stamp(day,elapsed)}
+  if(drawer==='mum'||drawer==='send')tray()
+  else{readFamily=false;tone(634,.08,.016)}
+ }
+ elapsed+=delta
+ const homeTime=houseSeconds(day,elapsed);setTime(homeTime);solar(homeTime)
+ if(!drawer&&view==='lens')pan(axis('arrowleft','arrowright')*dt*1.28*sens,axis('arrowup','arrowdown')*dt*sens)
+ advance(dt,axis('d','a'),axis('w','s'));zone=roomAt(motor)
+ if(sample&&sampleZoom&&!moving()){zoom=sampleZoom;sampleZoom=0}
+ cam.position.copy(motor);cam.rotation.set(pitch,yaw,0,'YXZ')
+ fov*=Math.pow(zoom/fov,1-Math.exp(-dt*11));cam.fov=fov;cam.updateProjectionMatrix()
+ rig(now,0,yaw,pitch,view);tickObjects(now,elapsed);animate(now,dt);draw();feedReady=view==='lens'
+ if(!freeze){
+ if(day&&!ready()){
+  const remaining=seconds
+  seconds=Math.max(0,seconds-delta)
+  if(!seconds){
+   if(pending){
+    if(remaining>0||drawer!=='send')open('send')
+    put('hint',tr('时间到。请发出最后一张照片或放弃。','Time up. Send or discard your last photo.'))
+   }else{finishDay();return}
+  }
+ }
+ updateWork(delta)
+ }
+ if(now-paintAt>.091){sync();paintAt=now}
+}
+root.innerHTML='<div class="loading">遥望之轨　 / 　正在布置房间…</div>'
+loaded.then(async()=>{updateDay(0);await warmup();home();last=performance.now();requestAnimationFrame(frame)}).catch(err=>{root.innerHTML='<div class="loading">未能加载家具。请使用支持 WebGL 2 的桌面浏览器重新打开。</div>';console.error(err)})

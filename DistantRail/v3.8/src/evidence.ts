@@ -1,0 +1,278 @@
+import * as T from 'three'
+// Dimensions use the same room units, finishes and material lighting as the furniture.
+// Everything in this module rests on a local y=0 surface unless wall-mounted.
+export function evidence({D,group,mesh,b,o,soft,cy,ring,cord,shadow,tex,textile,linen,grain,weave,prop}){
+ const ivory=0xece6d6,ink=0x332d29,steel=0x9b9990,brass=0xb89b6b
+ const metal=m=>D.finish(m,.32,.68)
+ function print(p,x,y,z,w,d,title,detail='',color='#e3dab9',angle=0){
+  const q=group(p,x,y,z);q.rotation.y=angle
+  b(q,ivory,0,.001,0,w,.002,d)
+  const t=D.printMap(w/d,(c,W,H)=>{
+   c.fillStyle=color;c.fillRect(0,0,W,H)
+   c.strokeStyle='#78624455';c.lineWidth=1.5
+   for(let i=1;i<6;i++){c.beginPath();c.moveTo(W*.07,H*i/6);c.lineTo(W*.93,H*i/6);c.stroke()}
+   c.fillStyle='#483732';c.textAlign='center'
+   for(let [s,r] of [[title,.46],[detail,.75]]){
+    c.font='bold '+Math.min(W*.84/Math.max(1,s.length),H*.24)+'px STKaiti,KaiTi,serif'
+    c.fillText(s,W*.5,H*r)
+   }
+  },title+' '+detail)
+  D.label(q,0,.0023,0,w,d,t).rotation.x=-Math.PI/2
+  return q
+ }
+ function reminder(g){
+  let hall=g.userData.photoId===17
+  const rows=hall?[['关火','再出门'],['带钥匙','右边口袋'],['关火','锁门']]:[['夜灯','床头右边'],['起夜','先开灯']]
+  rows.forEach(([title,detail],i)=>{
+   let q=group(g,(i-.5)*.252,Math.sin(i*3.8)*.105,.003*i)
+   q.rotation.x=Math.PI/2;q.rotation.y=(i===1?-.08:.062)
+   print(q,0,0,0,.262,.268,title,detail,['#d9cb9e','#ede6cb','#e1d39e'][i])
+   b(q,0xbdaa83,0,.004,-.129,.092,.002,.028).rotation.y=.17
+  })
+ }
+ function notes(g){
+  if(g.userData.photoId===5){
+   print(g,-.046,0,-.032,.213,.151,'请敲门','门铃坏了','#dbd1b9',-.14)
+   print(g,.059,.003,.019,.232,.141,'请敲门','我在家','#eadbbc',.096)
+  }else if(g.userData.photoId===18){
+   for(let j=0;j<4;j++){
+    let p=print(g,[0,-.25,.246,.097][j],j*.0025,[0,.123,-.012,.186][j],.187,.229,'十二月',String(j+3)+' 日','#e5d9bd',.84*Math.sin(j*7.24))
+    for(let k of [-1,1])cy(p,0xa28e74,k*.046,.003,-.099,.007,.001)
+   }
+  }else{
+   for(let j=0;j<4;j++){
+    const q=print(g,(j%2-.5)*.232,.002*j,(j>1?.112:-.119),.189,.179,['小远收','南街旧址','搬走了','再问阿宁'][j],['写给小远','十四号','信退回了','新门牌'][j],'#dcd1b6',.44*Math.sin(j*4))
+    for(let i=0;i<13;i++)b(q,ivory,(i-6)*.014,.001,.089,.014,.002,.005+.004*Math.sin(i*7)).rotation.y=i*.72
+   }
+  }
+ }
+ function pills(g){
+  const q=group(g,.018,.007,-.015);q.rotation.y=.29
+  metal(soft(q,0xb0b4b4,0,0,0,.159,.006,.086,.003))
+  for(let i=0;i<10;i++){
+   let x=(i%5-2)*.028,z=i<5?-.02:.02
+   D.band(q,steel,x,.003,z,.011,.0017)
+   if(i>2)o(q,ivory,x,.006,z,.01,.007,.01)
+   else cy(q,0x4a4641,x,.003,z,.009,.001)
+  }
+  for(let [x,z] of [[-.08,.059],[-.032,.081],[.059,.062]]){
+   D.finish(cy(g,ivory,x,.005,z,.013,.009,1,24),.66)
+   b(g,0xb4a790,x,.0096,z,.019,.0006,.001).rotation.y=x*51
+  }
+  shadow(g,0,0,.248,.196,.001)
+ }
+ // A double split ring, grooved shank and individually cut teeth.
+ function key(g){
+  const hanging=g.userData.photoId===8
+  const q=group(g,0,hanging?0:.011,0)
+  if(hanging){q.rotation.x=Math.PI/2;q.rotation.y=.07;soft(q,0x6e4933,0,-.002,.089,.039,.008,.074,.004)}
+  for(let y of [0,.004])metal(D.band(q,steel,0,y,0,.039,.003))
+  for(let i=0;i<(hanging?3:1);i++){
+   const a=group(q,0,.005*i,0);a.rotation.y=hanging?(i-1)*.49+.12:1.24
+   const c=i===1?steel:brass
+   metal(D.band(a,c,0,.003,.058,.023,.006))
+   metal(soft(a,c,0,.003,.117,.024,.006,.096,.002))
+   b(a,0x796948,-.005,.006,.12,.002,.001,.077)
+   for(let k=0;k<5;k++)metal(b(a,c,.012,.003,.12+k*.009,[.007,.017,.008,.014,.006][k],.006,.008))
+  }
+  if(!hanging){
+   cord(q,0x862e21,[[-.021,0,.034],[-.088,0,.081],[-.186,-.006,.065],[-.21,-.006,.024],[-.155,-.005,-.003],[-.068,0,.016],[-.028,.005,.032]],.005)
+   for(let j=0;j<5;j++)cy(q,0x9c4433,-.047-j*.005,0,.036,.009,.007).rotation.z=Math.PI/2
+   shadow(g,0,.027,.476,.152,.001)
+  }
+ }
+ function bowl(g,r=.145){
+  const q=group(g);q.scale.setScalar(r)
+  D.finish(D.lathe(q,ivory,0,0,0,[[0,.03],[.42,.03],[.44,0],[.54,0],[.56,.09],[.88,.149],[1,.232],[.986,.25],[.62,.128],[0,.093]]),.22)
+  D.band(q,0x3f525d,0,.235,0,.976,.012)
+  shadow(q,0,0,2.5,2.5,.006)
+ }
+ function soap(g){
+  bowl(g,.153)
+  const q=group(g,0,.048,0);q.rotation.y=-.32
+  D.finish(soft(q,0xdab095,0,0,0,.169,.069,.102,.023),.44)
+  D.label(q,0,.0346,0,.092,.041,D.tag('香  皂','','#dab095','#a57561')).rotation.x=-1.571
+ }
+ const crust=tex(c=>{
+  c.fillStyle='#ba7e44';c.fillRect(0,0,512,512)
+  for(let i=0;i<7200;i++){
+   c.fillStyle=i%3?'#efcb8652':'#67371170'
+   c.fillRect(256+256*Math.sin(i*19.64),256+256*Math.sin(i*13.652),2+i%6,3)
+  }
+ })
+ function biscuits(g){
+  bowl(g,.189)
+  for(let j=0;j<5;j++){
+   const q=group(g,.101*Math.sin(1.257*j),.037+.002*Math.sin(j),.101*Math.cos(1.257*j));q.rotation.y=j*1.257
+   let m=soft(q,crust,0,0,0,.093,.022,.116,.01)
+   m.material.bumpMap=crust;m.material.bumpScale=.003
+   for(let k=0;k<6;k++)cy(q,0x845327,k%2?.022:-.022,.011,Math.floor(k/2)*.031-.03,.003,.001)
+  }
+ }
+ function tin(g){
+  for(let [w,h,y,c] of [[.37,.144,.078,steel],[.383,.007,.151,ink],[.389,.023,.166,0xb1b5af]]){
+   metal(soft(g,c,0,y,0,w,h,w*.66,.012))
+  }
+  metal(cord(g,steel,[[-.059,.177,0],[-.045,.208,0],[.045,.208,0],[.059,.177,0]],.006))
+  for(let a of [-1,1])metal(soft(g,0x787d78,.19*a,.131,0,.014,.065,.072,.004))
+  shadow(g,0,0,.489,.337,.003)
+ }
+ function wrinkled(g,c,w,d,h,x,y,z,turn=0){
+  let q=group(g,x,y,z);q.rotation.y=turn
+  let body=textile(soft(q,c,0,h*.5,0,w,h,d,Math.min(h*.44,.05)),linen)
+  body.geometry=body.geometry.clone()
+  let v=body.geometry.attributes.position
+  for(let j=0;j<v.count;j++){
+   let a=v.getX(j),u=v.getZ(j),f=v.getY(j)/h+.5
+   v.setY(j,v.getY(j)+f*(.008*Math.sin(28*a+7*u)+.004*Math.cos(39*u-a*7)))
+   v.setZ(j,u+.006*Math.sin(a*31+u*8))
+  }
+  body.geometry.computeVertexNormals()
+  cord(q,c,[[-w*.44,h*.5,d*.494],[0,h*.37,d*.51],[w*.44,h*.43,d*.49]],.003)
+  return q
+ }
+ function coat(g){
+  const c=0x465555,pale=0x76847e
+  wrinkled(g,c,.482,.679,.044,0,0,0)
+  for(let a of [-1,1]){
+   let q=wrinkled(g,c,.159,.51,.041,.287*a,.009,-.02,-a*.23)
+   wrinkled(q,0x394846,.161,.082,.041,0,0,.248)
+   cy(q,ink,0,.046,.256,.013,.004)
+   const lapel=wrinkled(g,pale,.09,.16,.024,a*.062,.048,-.239,a*.48)
+   cord(lapel,0xb4ae92,[[.027,.026,-.06],[.028,.029,0],[.029,.024,.062]],.0013)
+   if(a<0){
+    textile(soft(q,0x867460,0,.042,.198,.129,.009,.081,.004))
+    for(let j=0;j<13;j++)b(q,0xdccba7,(j-6)*.009,.047,.228,.003,.001,.009)
+   }
+  }
+  wrinkled(g,0x52635d,.032,.503,.011,0,.047,.078)
+  for(let j=0;j<5;j++){
+   let z=-.117+j*.093
+   cy(g,0x4a4137,0,.062,z,.012,.007,1,22)
+   b(g,0xb9a889,0,.066,z,.008,.001,.002)
+  }
+  wrinkled(g,c,.147,.135,.014,.123,.045,-.067)
+  if(g.userData.photoId===47)print(g,.124,.057,-.147,.119,.083,'留饭','小远','#d5c5a3',.08)
+  wrinkled(g,pale,.158,.03,.012,.123,.059,-.119)
+  shadow(g,0,0,1.07,.931,.003)
+ }
+ function clothes(g){
+  const floor=g.userData.photoId===55
+  for(let j=0;j<3;j++){
+   const q=wrinkled(g,[0x826958,0x9b947d,0x425762][j],.47,.382,.079,-.21,.074*j,0,.084*j)
+   for(let a of [.13,.151])b(q,0xb1a996,a,.037,.196,.009,.04,.003)
+  }
+  let q=group(g,.284,0,.023);q.rotation.y=-.273
+  if(floor){
+   for(let i=0;i<3;i++)wrinkled(q,[0x90816d,0x506568,0x9e9277][i],.42,.312,.025,i*.089,i*.018,i*.086,i*.42)
+  }else{
+   wrinkled(q,0x976e59,.395,.452,.077,0,0,0)
+   cord(q,0x593630,[[-.098,.082,-.215],[-.067,.086,-.14],[0,.083,-.116],[.067,.087,-.14],[.098,.08,-.215]],.014)
+   for(let a of [-1,1])wrinkled(q,0x885c44,.105,.32,.052,a*.096,.071,.048,-a*.38)
+  }
+  shadow(g,0,0,1.39,.673,.004)
+ }
+ function drape(g){
+  const id=g.userData.photoId,cover=id===53,wardrobe=id===26
+  let w=cover?1.69:wardrobe?.83:.448,h=cover?1.014:wardrobe?2.417:.74
+  const geo=new T.PlaneGeometry(1,1,64,48),v=geo.attributes.position
+  for(let j=0;j<v.count;j++){
+   const x=v.getX(j),f=.5-v.getY(j),a=x*34+f*1.7
+   const fold=(Math.sin(a)+.29*Math.sin(80*x-f*6))*(.009+f*.024)
+   v.setXYZ(j,x*w*(.98+.054*f),h*(1-f)+.015*f*Math.sin(a),fold+.015*f)
+  }
+  geo.computeVertexNormals()
+  const sheet=mesh(g,geo,wardrobe?0x948d78:cover?0x566668:0xb8ab8c,0,0,0,1,1,1)
+  textile(sheet,material(cover));sheet.material.side=T.DoubleSide
+  function material(dark){return dark?weave:linen}
+  for(let row of [45,47]){
+   const edge=[];for(let i=0;i<=64;i++){const k=row*65+i;edge.push([v.getX(k),v.getY(k),v.getZ(k)+.002])}
+   cord(g,cover?0x929980:0x5f665e,edge,.004)
+  }
+  if(cover){
+   wrinkled(g,0x586768,w,.696,.041,0,h-.034,-.339)
+   for(let a of [-1,1])textile(soft(g,0x506063,w*.488*a,.506,-.33,.03,1,.666,.014))
+  }else{
+   const depth=wardrobe?.087:.082
+   cy(g,steel,0,h-.014,-depth/2,.014,w+.045,1,24).rotation.z=1.57
+   for(let a of [-1,1])cy(g,steel,a*w*.401,h-.014,-depth,.012,depth*1.39).rotation.x=1.57
+   wrinkled(g,0x978f7d,w,.09,.027,0,h-.023,-.046)
+  }
+ }
+ function paper(g){
+  const path=[[-.321,.006,.531],[-.228,.012,.423],[-.12,.057,.378],[.026,.04,.311],[.121,.184,.14],[.165,.146,-.062],[.18,.224,-.245]]
+  const line=new T.CatmullRomCurve3(path.map(a=>new T.Vector3(...a)))
+  const geo=new T.PlaneGeometry(1,1,14,56),v=geo.attributes.position
+  for(let j=0;j<v.count;j++){
+   let x=v.getX(j),f=v.getY(j)+.5,p=line.getPoint(f)
+   v.setXYZ(j,p.x+x*.189,p.y+.01*Math.cos(15*x+17*f),p.z+x*.044)
+  }
+  geo.computeVertexNormals()
+  const m=mesh(g,geo,0xece7d9,0,0,0,1,1,1);textile(m,weave);m.material.side=T.DoubleSide
+  for(let j=0;j<4;j++){
+   let q=group(g,.094*Math.sin(j*3.92),.043+.028*j,.193*Math.cos(j))
+   q.rotation.z=j*.94;q.rotation.y=j*.47
+   let geo=new T.IcosahedronGeometry(.133,2),v=geo.attributes.position
+   for(let k=0;k<v.count;k++)v.setY(k,v.getY(k)*(.69+.29*Math.sin(v.getX(k)*87+v.getZ(k)*37)))
+   geo.computeVertexNormals();textile(mesh(q,geo,0xeeeadd,0,0,0,1,.68,1),weave)
+  }
+ }
+ function umbrella(g){
+  g.rotation.z=g.userData.photoId===1?1.491:.203
+  const geo=new T.CylinderGeometry(.081,.014,.856,72,25),v=geo.attributes.position
+  for(let j=0;j<v.count;j++){
+   let a=Math.atan2(v.getX(j),v.getZ(j)),r=1+.162*Math.sin(a*9+v.getY(j)*6)
+   v.setXYZ(j,v.getX(j)*r,v.getY(j),v.getZ(j)*r)
+  }
+  geo.computeVertexNormals()
+  textile(mesh(g,geo,0x273d48,0,.486,0,1,1,1),weave)
+  cy(g,0x292f30,0,.494,0,.012,.982)
+  cord(g,0x553828,[[0,.913,0],[0,1.034,0],[.065,1.094,0],[.126,1.056,0],[.126,.993,0]],.021)
+  cy(g,0x202e31,0,.66,0,.077,.056)
+  cy(g,brass,0,.953,0,.016,.026)
+ }
+ function stool(g){prop(g,'wooden_stool_01',0,0,0,.477,.509,.459,.31);shadow(g,0,0,.708,.691,.004)}
+ function cushion(g){
+  wrinkled(g,0xd4c3aa,.675,.409,.168,0,0,0)
+  const piping=[]
+  for(let j=0;j<=48;j++){
+   const a=j*Math.PI/24,f=x=>Math.sign(x)*Math.pow(Math.abs(x),.27)
+   piping.push([.34*f(Math.sin(a)),.085+.009*Math.sin(5*a),.207*f(Math.cos(a))])
+  }
+  cord(g,0x966e54,piping,.004)
+  for(let x of [-.23,.21])b(g,0x8a816b,x,.08,.207,.009,.111,.005)
+ }
+ function tray(g){
+  let m=soft(g,0x956446,0,.027,0,.474,.054,1.466,.017);m.material.map=grain
+  for(let a of [-1,1])soft(g,0x86533a,.214*a,.075,0,.037,.048,1.462,.006)
+  D.cup(g,0,.055,.145,.82,ivory,false)
+  print(g,0,.055,-.193,.219,.186,'厨房','记得收杯子')
+ }
+ function clock(g){
+  let id=g.userData.photoId
+  if(id===36||id===50){
+   // A fitted, brushed-metal wind-up timer, not another copy of the bedside alarm.
+   const face=group(g,0,.109,0);face.rotation.x=-.18;face.rotation.y=id===36?-.34:.24
+   for(let [r,z,c,d] of [[.106,0,id===36?0x728080:0x755543,.077],[.101,.041,steel,.012],[.092,.046,ivory,.011]]){
+    D.finish(cy(face,c,0,0,z,r,d,1,64),.32,c===steel?.64:.18).rotation.x=Math.PI/2
+   }
+   const dial=D.printMap(1,(c,w,h)=>{
+    c.fillStyle='#e4dfcc';c.fillRect(0,0,w,h)
+    c.translate(w/2,h/2);c.fillStyle='#333337';c.textAlign='center';c.textBaseline='middle';c.font='bold 37px Georgia'
+    for(let i=0;i<60;i++){
+     c.fillRect(-2,-248,4,i%5?16:29)
+     if(i%5===0)c.fillText(String(i),0,-186)
+     c.rotate(Math.PI/30)
+    }
+   })
+   const m=mesh(face,new T.CircleGeometry(.09,64),dial,0,0,.052,1,1,1)
+   const hand=group(face,0,0,.056);hand.rotation.z=id===36?-2.09:-1.047
+   soft(hand,0x784537,0,.029,0,.007,.094,.006,.002)
+   D.finish(cy(face,steel,0,0,.064,.037,.025,1,42),.26,.55).rotation.x=1.57
+   soft(g,ink,0,.008,0,.133,.016,.094,.007)
+  }else prop(g,'alarm_clock_01',0,0,0,.246,.294,.118,.29)
+  shadow(g,0,0,.337,.187,.004)
+  if(id!==36)print(g,-.141,.002,.126,.168,.106,id===43?'四点半':'歇一歇',id===43?'接小远':'别熬夜','#e1d5af',-.196)
+ }
+ return {key,pills,reminder,notes,soap,biscuits,tin,coat,clothes,drape,paper,umbrella,stool,cushion,tray,clock}
+}

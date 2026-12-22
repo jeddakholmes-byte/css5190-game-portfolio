@@ -1,0 +1,251 @@
+import * as T from 'three'
+import {prop} from './models'
+export function workshop({group,mesh,b,cy,o,cord,ring,soft,tex,materialTex,textile,shadow}){
+ const brass=0xb28b55,metal=0x919b9c,ink=0x272421,ivory=0xf1ecda,nut=0x563524
+ function finish(m,rough=.26,metal=0){
+  m.material=m.material.clone();m.material.roughness=rough;m.material.metalness=metal;return m
+ }
+ function lathe(p,c,x,y,z,profile,n=56){
+  let m=mesh(p,new T.LatheGeometry(profile.map(a=>new T.Vector2(...a)),n),c,x,y,z,1,1,1)
+  m.material.side=T.DoubleSide;return m
+ }
+ function band(p,c,x,y,z,r,t=.004){let q=ring(p,c,x,y,z,r,t);q.rotation.x=Math.PI/2;return q}
+ function label(p,x,y,z,w,h,map){
+  map.anisotropy=12
+  return mesh(p,new T.PlaneGeometry(w,h),map,x,y,z,1,1,1)
+ }
+ function tag(title,sub='',bg='#efe9d7',fg='#44392d'){
+  return tex(c=>{c.fillStyle=bg;c.fillRect(0,0,512,512);c.strokeStyle=fg;c.lineWidth=5;c.strokeRect(23,26,466,460);c.textAlign='center';c.fillStyle=fg;c.font='bold 102px "Songti SC",serif';c.fillText(title,256,sub?252:298,430);c.font='64px serif';c.fillText(sub,256,380,416)})
+ }
+ const paper=tex(c=>{c.fillStyle='#e4d6b8';c.fillRect(0,0,512,512);for(let i=0;i<512;i+=3){c.fillStyle='rgba(74,56,31,'+(.19+.13*Math.sin(i*67))+')';c.fillRect(0,i,512,1)}})
+ const titles='南方花木 旧时光 家常菜谱 旅行札记 春日来信 草木集 缝纫手册 四季小食 庭院日记 布料与裁剪 百花图鉴 海边的夏天 一日三餐 山与海 旧城故事 本草图录 江南 山茶花谱 花鸟画法 昨夜星辰 岁月如歌 猫和小院 中国地理 秋日来信'.split(' ')
+ const palette=[0x28483b,0x733b2c,0xdcceae,0x253b44,0x5b4b37,0xe3dbca,0x584044,0x65543a,0x344c53,0xd8c19c]
+ const spines=titles.map((title,i)=>tex(c=>{
+  let col=palette[i%10],light=[2,5,9].includes(i%10)
+  c.fillStyle='#'+col.toString(16);c.fillRect(0,0,512,512)
+  let gr=c.createLinearGradient(0,0,512,0);for(let [x,y] of [[0,'#0006'],[.15,'#fff1'],[.64,'#fff0'],[1,'#0005']])gr.addColorStop(x,y)
+  c.fillStyle=gr;c.fillRect(0,0,512,512);c.fillStyle=light?'#3e342d':'#efdaaa'
+  c.textAlign='center';c.font='bold 58px "Songti SC",serif'
+  for(let [k,t] of Array.from(title).entries())c.fillText(t,252,100+k*61)
+  c.font='31px Georgia';c.fillText('卷 '+(i%4+1),256,447)
+  for(let y of [23,28,405,464,470])c.fillRect(49,y,414,2)
+ }))
+ function volumes(p,x,y,z,seed,count=14){
+  let l=x
+  for(let j=0;j<count;j++){
+   const k=(seed*11+j*7)%titles.length,u=.5+.5*Math.sin(17*k+seed),w=.039+.038*u,h=.257+.137*(.5+.5*Math.cos(k*27+seed)),d=h*.68
+   let g=group(p,l+w/2,y,z-.027*u)
+   b(g,palette[k%10],0,h*.5,-d*.5,w,h,d)
+   b(g,paper,0,h-.002,-d*.51,w-.009,.005,d-.018)
+   label(g,0,h/2,.0009,w,h,spines[k])
+   if(j===count-1&&count>8)g.rotation.z=-.18
+   l+=w+.003
+  }
+ }
+ function stack(p){
+  for(let j=0;j<3;j++){
+   let q=group(p,-.397,.542+j*.047,.02);q.rotation.y=[.18,.32,.084][j]
+   let w=.511-j*.042,d=w*.72,c=palette[j]
+   for(let y of [0,.042])soft(q,c,0,y,0,w,.006,d,.002)
+   b(q,paper,0,.021,0,w-.013,.037,d-.014)
+   soft(q,c,0,.021,d*.5,w,.047,.015,.007)
+   let spine=label(q,0,.021,d*.5+.008,.044,w,spines[j]);spine.rotation.z=Math.PI/2
+   if(j===2){
+    let cover=tex(c=>{
+     c.fillStyle='#dec99f';c.fillRect(0,0,512,512);c.strokeStyle='#714b39';c.lineWidth=3;c.strokeRect(18,18,476,476)
+     c.fillStyle='#473526';c.font='bold 62px "Songti SC",serif';c.fillText('家常菜谱',59,116)
+     c.font='26px serif';c.fillText('一九八六年  ·  修订本',63,164)
+     for(let i=0;i<13;i++){c.beginPath();c.ellipse(170+i*17,360-i*6,60,20,i*1.8,0,6.3);c.fillStyle=i%2?'#884524':'#516049';c.fill()}
+     c.fillStyle='#6b352a';c.fillRect(27,20,7,471)
+    })
+    const face=label(q,0,.0455,0,w-.008,d-.008,cover);face.rotation.x=-Math.PI/2
+   }
+  }
+  shadow(p,-.4,.02,.83,.56,.539)
+ }
+ function cup(p,x,y,z,s=1,c=ivory,full=true){
+  let g=group(p,x,y,z);g.scale.setScalar(s)
+  finish(lathe(g,c,0,0,0,[[0,.008],[.056,.008],[.057,0],[.072,0],[.074,.011],[.091,.026],[.099,.07],[.104,.19],[.106,.207],[.104,.211],[.098,.211],[.096,.203],[.092,.065],[.081,.039],[.067,.029],[0,.029]]),.18)
+  finish(cord(g,c,[[.094,.173,0],[.157,.181,0],[.179,.147,0],[.158,.089,0],[.096,.057,0]],.013),.17)
+  for(let y of [.041,.181,.189,.21])band(g,0x35556a,0,y,0,y<.05?.096:y<.2?.104:.102,.0024)
+  if(full){finish(cy(g,0x371d0f,0,.17,0,.096,.004,1,64),.1);band(g,0x9a6134,0,.172,0,.093,.0025)}
+  shadow(g,0,0,.36,.33,.002);return g
+ }
+ function lamp(p,x,y,z,h){
+  const g=group(p,x,y,z),s=Math.min(1,h/.99)
+  g.scale.setScalar(s);h/=s
+  finish(lathe(g,brass,0,0,0,[[0,0],[.245,0],[.246,.023],[.232,.039],[.193,.043],[.183,.052],[.066,.079],[.04,.138],[.02,.17],[.02,h-.127],[.044,h-.121],[.042,h],[0,h]]),.32,.72)
+  const shade=lathe(g,0xead9b7,0,h,0,[[.363,-.23],[.249,.224]],112)
+  shade.material=shade.material.clone();shade.material.map=tex(c=>{c.fillStyle='#eee3ce';c.fillRect(0,0,512,512);for(let j=0;j<512;j+=4){c.fillStyle='#70533329';c.fillRect(j,0,1,512);c.fillRect(0,j,512,1)}})
+  let geo=shade.geometry,v=geo.attributes.position
+  for(let k=0;k<v.count;k++){let f=1+.009*(Math.floor(k/2)%2?1:-1);v.setXYZ(k,v.getX(k)*f,v.getY(k),v.getZ(k)*f)}
+  geo.computeVertexNormals()
+  for(let [y,r] of [[-.23,.363],[.224,.249]])band(g,0x896d48,0,h+y,0,r,.006)
+  for(let j=0;j<3;j++)cord(g,brass,[[0,h-.01,0],[Math.cos(j*2.094)*.246,h+.211,Math.sin(j*2.094)*.246]],.004)
+  cord(g,brass,[[.073,h,0],[.073,h-.38,0]],.003);o(g,brass,.073,h-.397,0,.012,.026,.012)
+  if(h>1.4)cord(g,ink,[[.05,.009,0],[.392,.011,-.117],[.64,.014,-.52],[.62,.012,-.65]],.008)
+  shadow(g,0,0,.8,.68,.004)
+ }
+ function hook(p,x,y,z){
+  const g=group(p,x,y,z)
+  finish(soft(g,brass,0,0,0,.083,.132,.028,.014),.34,.68)
+  for(let a of [-1,1]){cy(g,ink,0,a*.045,.015,.009,.006).rotation.x=1.57;b(g,brass,0,.045*a,.019,.011,.002,.002)}
+  finish(cord(g,brass,[[0,.021,0],[0,-.018,.07],[0,-.014,.123],[0,.049,.146]],.014),.3,.67)
+  o(g,brass,0,.051,.146,.022)
+ }
+ function shoe(p,x,y,z,s=1,c=0x4a3024){
+  let g=group(p,x,y,z);g.scale.setScalar(s)
+  let last=[[0,-.275,.073],[.079,-.245,.168],[.098,-.177,.206],[.095,-.055,.191],[.106,.042,.136],[.119,.138,.106],[.112,.211,.082],[.079,.255,.068],[0,.272,.052]]
+  let shape=new T.Shape()
+  for(let a of [-1,1])for(let [w,d] of a<0?last:last.slice().reverse())shape.lineTo(a*w,d)
+  let sole=new T.ExtrudeGeometry(shape,{depth:.028,bevelSegments:3,bevelSize:.007,bevelThickness:.007})
+  mesh(g,sole,ink,0,.036,0,1,1,1).rotation.x=1.571
+  let vec=[],idx=[]
+  for(let [j,[w,d,h]] of last.entries())for(let i=0;i<=24;i++){
+   let a=i/24*Math.PI
+   vec.push(w*Math.cos(a),.036+Math.sin(a)*h,d)
+   if(i&&j){let k=j*25+i;idx.push(k,k-1,k-25,k-25,k-1,k-26)}
+  }
+  let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vec,3));geo.setIndex(idx);geo.computeVertexNormals()
+  let upper=finish(mesh(g,geo,c,0,0,0,1,1,1),.45);upper.material.side=T.DoubleSide
+  o(g,0x211c19,0,.223,-.142,.064,.029,.087)
+  for(let a of [-1,1]){
+   cord(g,0x997a54,last.map(([w,d])=>[a*w,.043,d]),.0036)
+   for(let i=0;i<4;i++)cord(g,0x251f1a,[[a*.044,.21-i*.014,-.075+i*.029],[0,.234-i*.015,-.06+i*.029],[-a*.044,.202-i*.014,-.046+i*.029]],.0046)
+  }
+  shadow(g,0,0,.371,.703,.003);return g
+ }
+ function dial(g,x,y,z,r){
+  for(let [a,d,c] of [[1,0,ink],[.9,.015,metal],[.79,.026,0xc2c2bd]])finish(cy(g,c,x,y,z+d,r*a,.04,1,40),.25,.58).rotation.x=1.571
+  b(g,ink,x,y+r*.51,z+.048,.006,r*.47,.005)
+ }
+ function refrigerator(p){
+  const g=group(p,2.944,0,-2.35)
+  const steel=0xbec4c0
+  soft(g,ink,0,.06,0,1.162,.114,.835,.03)
+  finish(soft(g,steel,0,1.266,-.07,1.225,2.343,.93,.052),.43,.32)
+  let tray=group(g,0,0,.399)
+  soft(tray,0x788884,0,1.648,0,1.141,1.426,.042,.014)
+  for(let a of [-1,1])b(tray,ivory,a*.572,1.65,.058,.033,1.443,.132)
+  for(let j=0;j<4;j++){
+   let y=.988+j*.357
+   soft(tray,0xdae6e5,0,y,.07,1.105,.026,.143,.011)
+   for(let k=0;k<4;k++)if(j!==1&&k!==j){
+    let q=group(tray,-.412+.214*k,y+.014,.049);q.scale.setScalar(.69)
+    lathe(q,[0x91a494,ivory,0x8e5424,0x576844][(j+k)%4],0,0,0,[[.11,0],[.108,.25],[.081,.28],[.061,.29],[.064,.33]])
+    cy(q,ivory,0,.339,0,.07,.031);label(q,0,.141,.111,.161,.129,tag(["牛奶","果茶","酱","蜜"][k]))
+   }
+  }
+  function front(y,h){
+   let q=group(g,.604,y,.552)
+   if(h>1){
+    soft(q,0xeeeae0,-.604,0,-.158,1.127,1.433,.057,.027)
+    for(let a of [-.574,-.111,.351]){
+     soft(q,0xc6d4d0,-.61,a,-.228,.984,.137,.116,.021)
+     for(let j=0;j<3;j++){
+      cy(q,[0x875331,0x515d34,0xc6a267][j],-.34-j*.237,a+.123,-.213,.054,.17,1,24)
+      cy(q,ivory,-.34-j*.237,a+.22,-.213,.044,.027)
+     }
+    }
+   }
+   soft(q,ink,-.604,0,-.085,1.203,h,.121,.02)
+   finish(soft(q,steel,-.604,0,.009,1.218,h-.019,.13,.037),.384,.41)
+   cord(q,metal,[[-1.08,-.223,.075],[-1.08,-.199,.145],[-1.08,.19,.145],[-1.08,.225,.073]],.026)
+   return q
+  }
+  const top=front(1.67,1.53);front(.494,.798)
+  label(top,-.296,.595,.075,.259,.065,tag('霜  华','','#bfc6c1','#3a4244'))
+  let note=group(top,-.395,.166,.091);note.rotation.z=.103
+  label(note,0,0,0,.368,.286,tag('记得关火','再出门','#ead997','#583633'))
+  cy(note,0x9d4940,0,.131,.012,.032,.026).rotation.x=1.57
+  for(let j=0;j<6;j++)b(g,0x353831,0,.052+j*.008,.48,.975,.004,.022)
+  shadow(g,0,0,1.891,1.61,.008)
+  return active=>top.rotation.y=active?1.42:0
+ }
+ function washer(p){
+  const g=group(p,-2.61,0,-2.27)
+  finish(soft(g,0xe6e5dc,0,.699,-.069,1.334,1.309,1.132,.047),.312,.16)
+  soft(g,0xefede5,0,1.342,-.047,1.366,.061,1.191,.017)
+  b(g,0x494843,0,.052,0,1.245,.076,.965)
+  soft(g,0xd6d5cc,0,1.22,.518,1.307,.192,.077,.007)
+  soft(g,0xece9e4,-.431,1.229,.562,.412,.148,.024,.007)
+  soft(g,0x656764,-.432,1.192,.579,.274,.023,.017,.008)
+  label(g,-.451,1.25,.577,.187,.037,tag('洗涤剂','','#ebe9e4','#54504b'))
+  dial(g,-.08,1.221,.584,.086)
+  soft(g,ink,.342,1.225,.565,.532,.152,.041,.016)
+  label(g,.338,1.237,.588,.458,.095,tag('棉麻   40°','漂洗   脱水   启动','#1c2426','#a0c3c6'))
+  for(let j=0;j<11;j++){let a=j*.53;b(g,ink,-.08+Math.sin(a)*.114,1.222+Math.cos(a)*.089,.565,.016,.004,.005).rotation.z=-a}
+  soft(g,0xeeeeeb,0,.169,.515,1.319,.206,.049,.016)
+  dial(g,.499,.164,.528,.071)
+  for(let [r,z,c] of [[.476,.513,ink],[.46,.529,metal],[.425,.546,ink],[.372,.553,0x424749],[.326,.565,0x24292a]])finish(cy(g,c,0,.647,z,r,.035,1,64),.3,.29).rotation.x=1.57
+  for(let i=0;i<3;i++)ring(g,0x4f5758,0,.647,.588,.282-i*.027,.008)
+  for(let [r,z,c,t] of [[.433,.58,metal,.039],[.391,.602,ink,.036],[.344,.616,0x4f5755,.012]])finish(ring(g,c,0,.647,z,r,t),.194,.69)
+  soft(g,ink,.415,.664,.618,.053,.229,.055,.024)
+  let glass=o(g,0x98abb1,0,.647,.666,.355,.355,.057)
+  glass.material=new T.MeshStandardMaterial({color:0xb3ced5,opacity:.21,transparent:true,metalness:.65,roughness:.13,depthWrite:false})
+  shadow(g,0,0,1.8,1.54,.005)
+ }
+ function porcelain(p){
+  const q=group(p,-.89,0,-1.811),c=0xf8f7ee
+  let base=finish(lathe(q,c,0,0,0,[[0,.002],[.22,.002],[.238,.012],[.24,.046],[.21,.19],[.206,.281],[.23,.33],[.339,.421],[.361,.506],[.364,.575],[.358,.59],[.305,.59],[.292,.55],[.254,.421],[.124,.32],[.106,.273],[0,.273]]),.197)
+  base.scale.z=1.398
+  let seat=finish(lathe(q,c,0,0,0,[[.27,.609],[.363,.61],[.373,.626],[.368,.649],[.352,.659],[.265,.659],[.251,.647],[.251,.625],[.27,.609]]),.284)
+  seat.scale.z=1.409
+  let water=finish(cy(q,0x8aaba9,0,.399,0,.221,.005,1,48),.07);water.scale.z*=1.383
+  soft(q,c,0,.502,-.53,.696,.945,.34,.113)
+  soft(q,c,0,.993,-.542,.72,.073,.353,.036)
+  let lid=finish(lathe(q,c,0,.969,-.39,[[0,-.022],[.316,-.02],[.357,-.01],[.36,.009],[.348,.022],[.224,.031],[0,.032]]),.24)
+  lid.rotation.x=1.457;lid.scale.z=1.156
+  for(let a of [-1,1])finish(cy(q,metal,a*.2,.671,-.374,.031,.128),.22,.75).rotation.z=1.57
+  shadow(q,0,-.1,1.17,1.58,.009)
+  let roll=group(p,-1.559,.99,-2.843);cord(roll,metal,[[.13,0,-.13],[.13,.016,.045],[-.133,0,.045]],.017)
+  cy(roll,ivory,0,0,.045,.118,.197,1,36).rotation.z=1.571
+  soft(roll,ivory,0,-.094,.162,.189,.192,.008,.003)
+ }
+ function basin(q){
+  finish(soft(q,0xabb3ab,0,.931,0,1.495,.096,.742,.033),.25)
+  let bowl=finish(lathe(q,0xfaf9ef,0,.978,.042,[[0,0],[.286,0],[.404,.042],[.488,.16],[.491,.201],[.487,.21],[.461,.21],[.453,.19],[.414,.111],[.326,.064],[.162,.04],[0,.04]]),.152)
+  bowl.scale.z=.555
+  cy(q,metal,0,1.027,.038,.041,.012,1,32)
+  for(let a of [-1,1]){
+   let x=.574*a
+   lathe(q,a<0?0x736049:0xe0d7c0,x,.979,-.096,[[0,0],[.077,0],[.082,.02],[.079,.194],[.07,.215],[.035,.22],[.033,.256]])
+   cy(q,metal,x,1.244,-.096,.039,.045)
+   b(q,metal,x,1.278,-.052,.028,.023,.125)
+   label(q,x,1.097,-.015,.121,.092,tag(a<0?'洁面':'洗手液'))
+  }
+ }
+ function sewing(q){
+  const paint=0x182523
+  finish(soft(q,paint,0,.058,0,1.51,.109,.583,.047),.245,.44)
+  for(let a of [-1,1]){
+   b(q,brass,a*.685,.114,0,.007,.002,.469);b(q,brass,0,.114,a*.235,1.37,.002,.008)
+  }
+  let path=new T.Shape()
+  path.moveTo(.566,.113);path.bezierCurveTo(.474,.238,.649,.736,.392,.764);path.lineTo(-.478,.764)
+  path.bezierCurveTo(-.63,.753,-.614,.413,-.54,.373);path.lineTo(-.431,.373)
+  path.bezierCurveTo(-.43,.643,-.236,.509,.093,.55);path.bezierCurveTo(.33,.54,.30,.335,.194,.113);path.closePath()
+  finish(mesh(q,new T.ExtrudeGeometry(path,{depth:.218,bevelThickness:.037,bevelSize:.034,bevelSegments:6,curveSegments:18}),paint,0,0,-.109,1,1,1),.23,.36)
+  for(let y of [.581,.735])b(q,brass,-.074,y,.148,.744,.008,.004)
+  label(q,-.072,.659,.149,.449,.122,tag('金   燕','1958','#172321','#d9b97a'))
+  soft(q,metal,-.481,.116,0,.295,.012,.31,.006)
+  for(let j=0;j<7;j++)b(q,ink,-.411+j*.01,.123,0,.003,.002,.235)
+  for(let x of [-.525,-.468])cy(q,metal,x,.278,0,.014,.248,1,20)
+  cy(q,metal,-.468,.14,0,.003,.086)
+  soft(q,metal,-.519,.133,.036,.038,.018,.119,.008)
+  finish(soft(q,metal,-.59,.56,0,.067,.366,.234,.029),.27,.72)
+  for(let z of [-.034,.034])cy(q,metal,.243,.862,z,.009,.225)
+  cy(q,0x914234,.243,.882,.034,.057,.143,1,36)
+  for(let y of [.804,.954])cy(q,nut,.243,y,.034,.066,.013)
+  for(let j=0;j<14;j++)band(q,0xaf6653,.243,.818+j*.009,.034,.056,.002)
+  dial(q,.39,.45,.153,.085);dial(q,-.494,.5,.155,.05)
+  cord(q,0xa5694a,[[.251,.943,.096],[-.387,.814,.156],[-.533,.531,.19],[-.473,.392,.139],[-.468,.137,.023]],.0026)
+  let wheel=group(q,.673,.605,0);wheel.rotation.y=1.57
+  for(let z of [-.04,.04])finish(ring(wheel,paint,0,0,z,.244,.026),.234,.62)
+  finish(ring(wheel,metal,0,0,0,.24,.023),.29,.75)
+  for(let j=0;j<5;j++)soft(wheel,paint,0,0,0,.019,.478,.031,.008).rotation.z=j*.6283
+  cy(wheel,metal,0,0,-.067,.043,.312).rotation.x=1.571
+  dial(wheel,0,0,.081,.069)
+ }
+ return {lathe,band,label,tag,volumes,stack,cup,lamp,hook,shoe,refrigerator,washer,porcelain,basin,sewing,finish}
+}
