@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>遥望之轨 · v7.0</title>
+<style>body{margin:0;background:radial-gradient(ellipse at 36% 22%,#44362c,#121615 78%);color:#f5e2bd;height:100vh;display:grid;place-items:center}main{width:min(80vw,410px)}h1{font:400 54px SimSun,serif;letter-spacing:.13em}p{font:14px system-ui;line-height:2;opacity:.8}progress{width:100%;height:6px;accent-color:#d98053}button{background:#e9cfab;border:none;padding:12px 24px;cursor:pointer}</style>
+<main><small>春 华 裁 缝 铺　 /　 v7.0</small><h1>遥望之轨</h1><progress></progress><p id="state">正在准备照片和家具，请用电脑浏览器游玩。</p><button hidden onclick="location.reload()">重新加载</button></main>
+<script>
+(async()=>{
+const bar=document.querySelector('progress'),line=document.getElementById('state')
+async function get(path){
+ for(let i=0;i<3;i++)try{const r=await fetch(path,{cache:i?'reload':'default'});if(!r.ok)throw Error(r.status);return await r.blob()}catch(e){if(i===2)throw e;await new Promise(ok=>setTimeout(ok,800*(i+1)))}
+}
+try{
+ const body=await (await get('game.bin')).text()
+ if(!body.toLowerCase().includes('<script')) throw Error('Missing game')
+ const re=/~RAIL\[([a-f0-9]{64})\]~/g
+ const ids=[...new Set([...body.matchAll(re)].map(m=>m[1]))],map=new Map()
+ bar.max=Math.max(ids.length,1);bar.value=0
+ async function worker(){
+  while(ids.length){
+   const id=ids.pop(),data=await get('../media/'+id+'.bin')
+   const enc=await new Promise((ok,bad)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result.split(',')[1]);reader.onerror=bad;reader.readAsDataURL(data)})
+   map.set(id,enc);bar.value=map.size;line.textContent='正在布置房间　'+Math.floor(bar.value*100/bar.max)+'%'
+  }
+ }
+ await Promise.all(Array.from({length:8},worker))
+ const result=body.replace(re,(_,id)=>map.get(id));map.clear()
+ document.open();document.write(result);document.close()
+}catch(e){line.textContent='下载未完成，请检查网络后重试。';document.querySelector('button').hidden=false;console.error(e)}
+})()
+</script></html>

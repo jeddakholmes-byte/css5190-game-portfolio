@@ -1,13 +1,13 @@
 # 遥望之轨 · The Distant Rail
 
-[在线试玩 7.0](https://jeddakholmes-byte.github.io/css5190-game-portfolio/games/distant-rail/) · [操作与重拍](v7.0/README.md) · [实测记录，含剧透](v7.0/QA.md) · [素材与授权](v7.0/ASSETS.md)
+[在线试玩 7.1](https://jeddakholmes-byte.github.io/css5190-game-portfolio/games/distant-rail/) · [玩法与更新](v7.1/README.md) · [八天实测记录](v7.1/QA.md) · [素材来源](v7.1/ASSETS.md)
 
-妈妈想给《老街相册》交一张裁缝铺的照片。你只有一台装在家中滑轨上的相机。第一天拍下七间屋子，接下来的七天，留意哪里变了，发张照片问问她。
+陈远，四十二岁，家电维修站排班员。妈妈确诊阿尔茨海默病后想留在自己家。她和孩子们商量安装了一台沿着天花板移动的相机。每天当手机收到巡看提醒，陈远需要对照房间、问问妈妈，必要时请姐姐到场。与此同时，维修站还有人等他排班。
 
-请使用支持 WebGL 2 的桌面浏览器。首次加载约 90 MB，照片与进度保存在当前浏览器。
+使用支持 WebGL 2 的桌面浏览器。首次加载约 90 MB。存档与图鉴保存在当前浏览器。
 
-本分支保存全部十二个版本，从 v1 到 v7.0。网页入口使用主分支。
+本分支存放从 v1 到 v7.1 的全部十三版。
 
 ## 还原离线版
 
-在仓库根目录执行 `python DistantRail/restore.py v7.0`。脚本使用 docs/games/distant-rail 中的共享素材生成单文件 HTML，核对 SHA-256 后写入当前目录，不覆盖同名文件。其他版本用相应目录名替换 v7.0。各版本源代码、素材及说明按目录保存。重新构建请在对应目录内操作。
+在仓库根目录运行 `python DistantRail/restore.py v7.1`。脚本按 SHA-256 验证后，在当前目录写入单文件 HTML，不覆盖同名文件。还原旧版时把版本号换成对应目录名。

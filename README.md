@@ -1,5 +1,11 @@
 # Game Your Psychology
 
+## The Distant Rail · Version archive
+
+[Play 7.1](https://jeddakholmes-byte.github.io/css5190-game-portfolio/games/distant-rail/) · [Restore any of the thirteen editions](DistantRail/README.md) · [Current portfolio](https://github.com/jeddakholmes-byte/css5190-game-portfolio)
+
+## CSS5190 assignments
+
 Qiu Chaowei’s five Unity assignments for CSS5190 at CUHK-Shenzhen, Fall 2026.
 
 [Open the public portfolio](https://jeddakholmes-byte.github.io/css5190-game-portfolio/)
