@@ -3,7 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { projects } from './projects.mjs';
 
 const root = new URL('../docs/', import.meta.url);
-const styleVersion = createHash('sha256').update(await readFile(new URL('assets/style.css', root))).digest('hex').slice(0, 16);
+const styleVersion = createHash('sha256').update((await readFile(new URL('assets/style.css', root),'utf8')).replaceAll('\r\n','\n')).digest('hex').slice(0, 16);
 const siteName = 'Game Your Psychology';
 const repo = 'https://github.com/jeddakholmes-byte/css5190-game-portfolio';
 const creditText = 'Some artwork, music, models, and other assets came from online or third-party sources. Copyright and other rights remain with their respective holders. This portfolio presents the coursework and its playable builds for educational display.';
@@ -60,20 +60,30 @@ const moonGame = {
 };
 const home = page({
   title: `${siteName} | CSS5190 Portfolio`,
-  description: 'A 3D forced-perspective camera game and five playable Unity assignments by Qiu Chaowei.',
+  description: 'Two photography games and five playable Unity assignments by Qiu Chaowei.',
   body: `<main id="main" class="wrap">
     <section class="hero" aria-labelledby="title">
       <div class="hero-copy">
         <p class="eyebrow hero-eyebrow">Qiu Chaowei <span>·</span> Game design</p>
         <h1 id="title">Game Your<br><em>Psychology.</em></h1>
-        <p class="lede">Move the camera to catch the moon in a teacup, then turn four magical snapshots into a postcard.</p>
-        <div class="actions"><a class="button button-primary" href="${moonGame.path}">Play Put the Moon in the Cup <span aria-hidden="true">▶</span></a><a class="button button-quiet" href="${moonGame.path}design-report.pdf" lang="zh-CN">设计报告（PDF）</a></div>
-        <p><a href="#assignments">Explore the five Unity assignments</a></p>
+        <p class="lede">Catch the moon in a teacup or spend eight days looking after Mum from the other end of a camera rail.</p>
+        <div class="actions"><a class="button button-primary" href="${moonGame.path}">Play Put the Moon in the Cup <span aria-hidden="true">▶</span></a><a class="button button-quiet" href="games/distant-rail/">Play The Distant Rail</a></div>
+        <p><a href="${moonGame.path}design-report.pdf">Moon game design report (中文 PDF)</a> · <a href="#assignments">Explore the five Unity assignments</a></p>
       </div>
       <a class="hero-image" href="${moonGame.path}" aria-label="Play ${moonGame.title}">
         <img src="${moonGame.image}" alt="A glowing moon rests in a porcelain teacup against a deep blue sky" width="960" height="720" fetchpriority="high">
         <span class="hero-caption"><strong>${moonGame.title}</strong><small>3D camera puzzle</small></span>
       </a>
+    </section>
+    <section class="hero" id="rail" style="border-top:1px solid var(--line)" aria-labelledby="rail-title">
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow"><span lang="zh-CN">遥望之轨</span> · Version 7.0</p>
+        <h2 id="rail-title">The Distant Rail</h2>
+        <p class="lede">Mum set the table for four again. Before you remind her who’s coming to dinner, take a picture and ask about that extra bowl. Explore seven rooms through a camera on a ceiling rail.</p>
+        <div class="actions"><a class="button button-primary" href="games/distant-rail/">Play in browser <span aria-hidden="true">▶</span></a><a class="button button-quiet" href="${repo}/tree/main/DistantRail">Guide &amp; editions</a></div>
+        <p>Desktop · WebGL 2 · 中文 / English · 56 discoveries</p>
+      </div>
+      <a href="games/distant-rail/" aria-label="Play The Distant Rail"><img src="media/distant-rail.jpg" alt="The Distant Rail title screen" width="1366" height="768" style="width:100%;height:auto" loading="lazy"></a>
     </section>
     <section class="projects" id="assignments" aria-labelledby="work-title">
       <div class="section-head"><h2 id="work-title">The assignments</h2><p>Play the Unity builds or watch the recorded demos.</p></div>
@@ -81,7 +91,7 @@ const home = page({
     </section>
     <section class="credits" id="credits" aria-labelledby="credits-title">
       <div><h2 id="credits-title">Asset credits</h2><p>${creditText}</p></div>
-      <ul>${links([...projects.map((project) => [project.title, `${projectUrl(project)}#credits`]), ['TripoSR · cloud and tree', `${moonGame.path}TripoSR-LICENSE.txt`]])}</ul>
+      <ul>${links([...projects.map((project) => [project.title, `${projectUrl(project)}#credits`]), ['The Distant Rail · materials and models', `${repo}/blob/main/DistantRail/v7.0/ASSETS.md`], ['TripoSR · cloud and tree', `${moonGame.path}TripoSR-LICENSE.txt`]])}</ul>
     </section>
   </main>`,
 });

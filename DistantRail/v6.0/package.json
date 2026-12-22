@@ -1,0 +1,1 @@
+{"name":"distant-rail","private":true,"type":"module","scripts":{"build":"node build.mjs"},"dependencies":{"three":"0.187.0","vite":"7.2.2"},"devDependencies":{"playwright":"^1.66.1"}}

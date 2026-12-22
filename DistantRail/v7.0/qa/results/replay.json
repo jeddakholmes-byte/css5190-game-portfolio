@@ -1,0 +1,40 @@
+{
+  "tested": 56,
+  "clearance": {
+    "rooms": 7,
+    "segments": 52,
+    "collisions": []
+  },
+  "endings": [
+    [
+      "C",
+      28,
+      8,
+      8
+    ],
+    [
+      "A",
+      0,
+      8,
+      8
+    ],
+    [
+      "B",
+      28,
+      8,
+      8
+    ]
+  ],
+  "branches": [
+    "defer",
+    "correction",
+    "next-day deadline",
+    "warning",
+    "timeout",
+    "late reply lock",
+    "last draft",
+    "resume",
+    "checkpoint isolation"
+  ],
+  "errors": []
+}
