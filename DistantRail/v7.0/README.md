@@ -1,6 +1,6 @@
 # 遥望之轨 · V7.0
 
-[在线试玩](https://jeddakholmes-byte.github.io/css5190-game-portfolio/games/distant-rail/)　·　[查看实测记录，含剧透](QA.md)　·　[素材授权与来源](ASSETS.md)
+[在线试玩](https://jeddakholmes-byte.github.io/css5190-game-portfolio/games/distant-rail/v7.0/)　·　[查看实测记录，含剧透](QA.md)　·　[素材授权与来源](ASSETS.md)
 
 离线包解压后，用桌面 Chrome 打开 `The-Distant-Rail-V7.0.html`，浏览器需要支持 WebGL 2。游戏、照片和消息均在本机运行，无需联网。游戏不会调用真实摄像头或麦克风。V7.0 使用独立的本机存档，V5.0、V6.0 目录及存档不受影响。建议把 HTML 放到固定位置后再开始玩。
 

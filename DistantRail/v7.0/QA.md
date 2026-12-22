@@ -1,6 +1,6 @@
 # 遥望之轨 V7.0 实测记录
 
-[试玩](https://jeddakholmes-byte.github.io/css5190-game-portfolio/games/distant-rail/)　[操作说明](README.md)　[素材说明](ASSETS.md)
+[试玩](https://jeddakholmes-byte.github.io/css5190-game-portfolio/games/distant-rail/v7.0/)　[操作说明](README.md)　[素材说明](ASSETS.md)
 
 本地桌面 Chrome，Playwright 自动操作。通关测试使用额外的只读观察器获取轨道位置、目标方向和日程，用键鼠移动、变焦、拍照、回消息和选择回忆，未启用开发者辅助。它能检验操作和流程，不能代表初次游玩的找物耗时或玩家对故事的理解。单项测试可直接设置事件、时间和机位。发行文件不含测试入口。
 
