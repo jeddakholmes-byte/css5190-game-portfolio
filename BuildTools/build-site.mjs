@@ -72,7 +72,7 @@ const home = page({
         <p class="eyebrow hero-eyebrow"><span lang="zh-CN">遥望之轨</span> · Version ${railVersion} · Qiu Chaowei</p>
         <h1 id="title" style="font-size:clamp(3.25rem,7vw,7rem)">The Distant<br><em>Rail.</em></h1>
         <p class="lede">At 4:30, Mum calls to say she’ll pick you up from school. You’re 42, halfway through a shift at a repair shop.</p>
-        <p>Mum has Alzheimer’s and wants to live at home. Compare photos from her rail camera, call your sister back and dispatch repairs from the same phone.</p>
+        <p>Mum has Alzheimer’s and wants to live at home. You agreed to ask before switching on her camera. Compare room photos, call your sister and dispatch repairs from the same phone.</p>
         <div class="actions" style="margin-block:1.35rem .85rem"><a class="button button-primary" href="games/distant-rail/">Play The Distant Rail <span aria-hidden="true">▶</span></a><a class="button button-quiet" href="${repo}/tree/main/${railPath}">How to play</a></div>
         <p style="font-size:.88rem;color:var(--muted)">Desktop · WebGL 2 · 中文 / English · P opens the phone</p>
       </div>
