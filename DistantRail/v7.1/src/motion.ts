@@ -121,13 +121,13 @@ export function advance(dt,right,forward,priority=''){
  manual='';speed=0
  if(!path.length)return
  elapsed+=dt
- let f=Math.min(1,elapsed/duration),ease=f*f*(3-2*f)
+ let f=Math.min(1,elapsed/duration),ease=f*f*f*(10+f*(6*f-15))
  // Trapezoidal velocity with symmetric ramps, capped during long crossings.
  const r=.21,progress=f<r?f*f/(2*r*(1-r)):f>1-r?1-(1-f)*(1-f)/(2*r*(1-r)):(f-r/2)/(1-r)
  let distance=total*progress
  for(const [corner,radius] of bends){
   const dx=distance-corner,t=Math.abs(dx)/radius
-  if(t<1){distance=corner+dx*(1-.79*(1-t)**2);break}
+  if(t<1){distance=corner+dx*(1-(1-t)**3);break}
  }
  let amount=distance-travelled
  travelled=distance

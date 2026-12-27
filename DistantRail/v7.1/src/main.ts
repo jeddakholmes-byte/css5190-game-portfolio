@@ -14,17 +14,57 @@ function mountPrint(d){
 }
 let said=-1,search=0,level=0,leadId=0,assistOn=true,quiet=0,errorsHere=0
 function printPhoto(d){
- return '<figure class="souvenir"><figcaption>'+tr('春华裁缝铺　·　妈把我贴在了右下角','Mum saved me a corner')+'</figcaption></figure>'
+ return '<figure class="souvenir"><figcaption>'+tr('春华裁缝铺　·　陈远摄','Spring Blossom Tailors · Photo by Yuan')+'</figcaption></figure>'
 }
 function dialogue(d,i){
  const s=sceneText[d].slice(en?5:0)
  return i<0?[s[0]]:[s[0],s[1+2*i],s[2+2*i]]
 }
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
 function introduce(){
  mode='story';cursor();keys.clear()
  const row=sceneText[day].slice(en?5:0)
- root.innerHTML='<div class="opening"><section><small>12 / '+pad(7+day)+'　　 '+stamp(day,0,true)+'　　 '+tr('第 '+(day+1)+' 天','Day '+(day+1))+' / 8</small><h2>'+days[day][+en]+'</h2>'+signal(day,rooms(),ids,tr,events)+'<p>'+chapterText[day][+en]+'</p></section><article><header>'+tr('妈妈','Mum')+'<small>'+tr('阅读时不计时','Timer paused')+'</small></header><section>'+dialogue(day,said).map((line,i)=>'<div class="bubble '+(i===1?'mine':'theirs')+'">'+line+'</div>').join('')+'</section><footer>'+(said<0?[0,1].map(i=>btn('say'+i,'<kbd>'+(i+1)+'</kbd> '+row[1+i*2])).join(''):btn('listen',tr(day?'查看巡看提醒　↵':'开始拍房间底图　↵',day?'Review alert　↵':'Set up camera　↵'),'gold'))+'</footer></article></div>'
-
+ const first=ids.find(id=>pick(id).risk)??ids[0]
+ const z=first?pick(first).zone:0
+ const prompt=first?tr((pick(first).risk?'先看':'从')+rooms()[z]+(pick(first).risk?'':'开始')+'　·　共 '+ids.length+' 处变化',
+  (pick(first).risk?'Check first · ':'Start in ')+rooms()[z]+' · '+ids.length+' changes'):''
+ const photo=day===6?printPhoto(day):day&&refs[z]?
+  '<figure class="keepsake"><img alt=""><figcaption>'+tr('第一天我拍的'+rooms()[z],'My first photo · '+rooms()[z])+'</figcaption></figure>':signal(day,rooms(),ids,tr,events)
+ root.innerHTML=`<div class="opening"><section>
+ <small>${tr('12 月 '+(day+7)+' 日','DEC '+(day+7))}　 ${stamp(day,0,true)}　 /　 ${tr('第 '+(day+1)+' 天','Day '+(day+1))}</small>
+ <h2>${days[day][+en]}</h2><p>${chapterText[day][+en]}</p>${photo}
+ ${first?'<div class="today">'+prompt+'</div>':''}</section>
+ <article><header>${tr('妈妈','Mum')}<small>${tr('读消息时停表','Timer paused')}</small></header>
+ <section aria-live="polite"><div class="bubble theirs"></div></section>
+ <footer>${[0,1].map(i=>btn('say'+i,'<kbd>'+(i+1)+'</kbd> '+row[1+i*2])).join('')}</footer></article></div>`
+ root.querySelector('.theirs').textContent=row[0]
+ const image=root.querySelector('.keepsake img')
+ if(image)image.src=refs[z]
+ if(day===6)mountPrint(5)
+}
+// Leave the room photo and the first message in place while the reply arrives.
+function answerCall(){
+ if(day===6)mountPrint(day)
+ const article=root.querySelector('.opening article')
+ const thread=article.querySelector('section')
+ for(const [i,text] of dialogue(day,said).slice(1).entries()){
+  const bubble=document.createElement('div')
+  bubble.className='bubble '+(i?'theirs incoming':'mine')
+  bubble.textContent=text
+  thread.append(bubble)
+ }
+ article.querySelector('footer').innerHTML=btn('listen',tr(day?'接通相机　↵':'拍下七间屋　↵',day?'Open camera　↵':'Photograph the rooms　↵'),'gold')
+ thread.scrollTop=thread.scrollHeight
+}
+function connect(){
+ const sheet=root.querySelector('.opening')
+ last=performance.now();readFamily=true;mode='play';hud();capture()
+ if(!sheet||reduceMotion.matches)return
+ sheet.setAttribute('inert','')
+ sheet.classList.add('leaving')
+ root.append(sheet)
+ const fade=sheet.animate([{opacity:1},{opacity:0}],{duration:360,easing:'ease-out'})
+ fade.onfinish=()=>sheet.remove()
 }
 function nudge(manual=false){
  const left=ids.filter(n=>!photos.some(p=>p.id===n))
@@ -111,9 +151,9 @@ function home(){
  <div class="roman">${tr('THE DISTANT RAIL','遥 望 之 轨')}</div>
  <nav>${saved?btn('continue',saved.day===8?tr('继续回廊','Resume memories'):tr('继续　·　第 '+(saved.day+1)+' 天','Resume　·　Day '+(saved.day+1))):''}
  ${btn('start',tr(saved?'重新开始':'开始游戏',saved?'New game':'Start game'))}
- ${btn('archive',tr('异常图鉴','Field notes')+' <small>'+pad(finds.size)+' / 56</small>')}
+ ${btn('archive',tr('家中相册','Field notes')+' <small>'+pad(finds.size)+' / 56</small>')}
  ${btn('guide',tr('操作说明','How to play'))}</nav></div>
- <footer class="edition">V 7.1　　${lang()}${btn('dev',tr('开发者','Developer'))}</footer></section>`
+ <footer class="edition">V 7.1.1　　${lang()}${btn('dev',tr('开发者','Developer'))}</footer></section>`
 }
 let leaf=1
 function archive(n){
@@ -122,7 +162,7 @@ function archive(n){
 }
 function guide(){
  mode='guide'
- panel(tr('家里的巡看提醒','Checking in on Mum'),'<p>'+tr('妈妈得了阿尔茨海默病。她想继续住在自己家，同意装一台滑轨相机。你是她儿子陈远，在维修站排班。相机发现变化时，你负责看一眼。需要有人到场，就联系住在附近的姐姐。','Mum has Alzheimer’s. She chose a rail camera so she could stay at home. Check changes during your shift and call Ning for help.')+'</p><p>'+tr('第一天给七个房间拍照留底。从第二天起，按 Q 对照相册，找到变化后拍照发给妈妈，收进图鉴。按 P 处理消息，按 H 逐级提示，按 Esc 可关自动提示。','Record seven rooms. From day two compare with Q, photograph changes and send them to Mum. Press P for family and work.')+'</p><p>'+tr('1–7 直达房间，重复按 4 或 5 去镜前。WASD 沿轨移动，拐角按住就能通过，岔路提前按想去的方向。鼠标转向，滚轮变焦，左键拍照，Tab 释放指针。','1–7 travel, 4 or 5 twice for mirrors. Hold WASD through corners and press your turn early. Mouse to aim, wheel to zoom, click to shoot. Tab for cursor.')+'</p>',btn('home',tr('返回标题','Back'),'gold'))
+ panel(tr('家里的巡看提醒','Checking in on Mum'),'<p>'+tr('妈妈得了阿尔茨海默病。她想继续住在自己家，同意装一台滑轨相机。你是她儿子陈远，在维修站排班。相机发现变化时，你负责看一眼。需要有人到场，就联系住在附近的姐姐。','Mum has Alzheimer’s. She chose a rail camera so she could stay at home. Check changes during your shift and call Ning for help.')+'</p><p>'+tr('第一天给七个房间拍照留底。从第二天起，按 Q 对照相册，找到变化后拍照问问妈妈。按 P 处理消息，按 H 逐级提示，按 Esc 可关自动提示。','Record seven rooms. From day two compare with Q, photograph changes and send them to Mum. Press P for family and work.')+'</p><p>'+tr('1–7 直达房间，重复按 4 或 5 去镜前。WASD 沿轨移动，拐角按住就能通过，岔路提前按想去的方向。鼠标转向，滚轮变焦，左键拍照，Tab 释放指针。','1–7 travel, 4 or 5 twice for mirrors. Hold WASD through corners and press your turn early. Mouse to aim, wheel to zoom, click to shoot. Tab for cursor.')+'</p>',btn('home',tr('返回标题','Back'),'gold'))
 }
 function start(resume=false){
  restoreSample()
@@ -183,8 +223,8 @@ function sync(){
  put('room',pad(zone+1)+'　'+rooms()[zone]);put('house',tr('家中 ','Home ')+stamp(day,elapsed))
  put('phoneTime',stamp(day,elapsed,true))
  put('date',day?(ready()?tr('已拍齐 ','Done '):drawer?tr('找变化暂停 ','Paused '):tr('剩余 ','Left '))+time(seconds):tr('不限时','Untimed'))
- put('goal',ready()?tr(day?'今天的提醒已看完':'七间屋已留好底图','Review complete'):day?tr('巡看提醒 · 还剩 '+left+' 处','Find '+left+' more changes'):tr('建立家中底图','Photograph all 7 rooms'))
- put('hint',view==='map'?tr('点房间名，沿轨道过去。','Select a room.'):busy?tr('沿轨道移动中…','Travelling…'):ready()?(job!==4?tr('照片已齐。按 P 查看周经理的任务，处理后按回车结束今天。','Press P to check work, then Enter to finish.'):tr('今天的事都办好了。按回车进入日结。','Press Enter to finish.')):day?tr('找挪动或多出的物件，左键拍照。Q 对照原图。原有纸条会换内容，留意新贴的。','Frame the change and click. Q opens day-one photos.'):refs[zone]?tr('空格或 R 重拍，按 '+(refs.findIndex(r=>!r)+1)+' 去下一个房间。','Saved. Press '+(refs.findIndex(r=>!r)+1)+' for the next room.'):tr('左键拍照，滚轮拉近读纸条。按 P 看姐姐和周经理的消息。','Everything is normal. Look around with the mouse. Click to save this room.'))
+ put('goal',ready()?tr(day?'今天的提醒已看完':'七张都拍好了','Review complete'):day?tr('还剩 '+left+' 处','Find '+left+' more changes'):tr('每间屋拍一张','Photograph all 7 rooms'))
+ put('hint',view==='map'?tr('点房间名，沿轨道过去。','Select a room.'):busy?tr('沿轨道移动中…','Travelling…'):ready()?(job!==4?tr('照片已齐。按 P 查看周经理的任务，处理后按回车结束今天。','Press P to check work, then Enter to finish.'):tr('按回车，收起相机。','Press Enter to finish.')):day?tr('找挪动或多出的物件，左键拍照。Q 对照原图。原有纸条会换内容，留意新贴的。','Frame the change and click. Q opens day-one photos.'):refs[zone]?tr('空格或 R 重拍，按 '+(refs.findIndex(r=>!r)+1)+' 去下一个房间。','Saved. Press '+(refs.findIndex(r=>!r)+1)+' for the next room.'):tr('左键拍照，滚轮拉近读纸条。按 P 看姐姐和周经理的消息。','Everything is normal. Look around with the mouse. Click to save this room.'))
  if(!day&&refs[zone])put('shootLabel',tr('重拍 R','Retake R'));else put('shootLabel',tr('拍照','Photo'))
  if(day&&!sample&&!ready()&&!busy&&!pending&&view==='lens'){
   if(level&&leadId)put('hint',rooms()[pick(leadId).zone]+(level>=2?' · '+(en?hints:clues)[leadId-1]:'')+tr(level===3?'　滚轮拉近 · 空格拍照':level>=2?'　H 带我过去':'　H 缩小范围',level===3?' · Zoom / Space':level>=2?' · H guide me':' · H closer clue'))
@@ -196,7 +236,7 @@ function sync(){
  put('progress','━ '.repeat(done())+'┄ '.repeat(left)+'　'+done()+' / '+total())
  const priority=ids.find(id=>pick(id).risk&&!photos.some(p=>p.id===id))
  const suggested=priority||ids.find(id=>!photos.some(p=>p.id===id))
- if(day&&suggested&&!sample&&assistOn&&!level&&!pending&&view==='lens'&&!busy)put('hint',tr((priority?'先确认安全 · ':'建议先看 · ')+rooms()[pick(suggested).zone]+'　 Q 底图 / H 提示',(priority?'Check first · ':'Start in · ')+rooms()[pick(suggested).zone]+'   Q compare / H hint'))
+ if(day&&suggested&&!sample&&assistOn&&!level&&!pending&&view==='lens'&&!busy)put('hint',tr((priority?'先看':'先看')+rooms()[pick(suggested).zone]+'　 Q 对照 / H 提示',(priority?'Check first · ':'Start in · ')+rooms()[pick(suggested).zone]+'   Q compare / H hint'))
  put('clock',day?tr('安全 ','Safety ')+safe+'/6':'')
  let waiting=waitingJob()
  put('inbox',waiting?tr('周经理 · ','Zhou · ')+time(deadline)+'  P':result==='late'&&!readJob?tr('工作逾期 P','Overdue P'):pending?tr('照片待发 P','Draft P'):!readFamily?tr('妈妈 · 1　P','Mum · 1　P'):!sisRead?tr('姐姐 · 1　P','Ning · 1　P'):tr('手机 P','Phone P'))
@@ -292,14 +332,14 @@ function shoot(){
  if(sample){notify(tr('预览中，返回游戏后可以拍照。','Exit preview to shoot.'));return}
  if(mode!=='play'||drawer)return
  if(exposure||!feedReady)return
- if(view!=='lens'||moving()||axis('d','a')||axis('w','s')){notify(tr('等镜头停稳，在监控视角拍照。','Stop the camera and use the feed.'));return}
+ if(view!=='lens'||moving()||axis('d','a')||axis('w','s')){notify(tr('等镜头停稳，回到取景画面再拍。','Stop the camera and use the feed.'));return}
  if(ready()&&day){finishDay();return}
  if(pending){open('send');return}
  if(day&&!seconds)return
  if(proof||mode!=='play')return
  const id=day?photoHit():0
  tone(126,.066,.072,'triangle');setTimeout(()=>tone(477,.073,.029),68)
- $('flash').animate([{opacity:.56},{opacity:0}],{duration:205})
+ if(!reduceMotion.matches)$('flash').animate([{opacity:0},{opacity:.46,offset:.24},{opacity:0}],{duration:178})
  if(!day){saveRoom();return}
  if(!id){errorsHere++;tries++;if(!guard)seconds=Math.max(0,seconds-3);notify(tr('框内没拍到变化。把物件放在中央再试。','No change in the frame. Centre the object.')+(guard?'':'  −3s'));return}
  if(photos.some(p=>p.id===id)){notify(tr('这张已经发给妈妈了。','Already sent to Mum.'));return}
@@ -320,7 +360,7 @@ function send(care){
   photo.collected=finds.get(photo.id)
    const n=finds.size,room=pick(photo.id).zone
   const title=({1:tr('第一针','First stitch'),14:tr('穿针引线','Threading'),28:tr('灯下针脚','Stitches by lamplight'),56:tr('缝起时光','Full album')})[n]
-  notify((title||tr('新收录','New entry'))+'　'+rooms()[room]+' '+count(room)+'/8　·　'+tr('图鉴 ','Collection ')+n+'/56'+(storageLost?tr('　仅本窗口','　Session only'):''),3)
+  notify((title||tr('新收录','New entry'))+'　'+rooms()[room]+' '+count(room)+'/8　·　'+tr('相册 ','Collection ')+n+'/56'+(storageLost?tr('　仅本窗口','　Session only'):''),3)
   if(title||count(room)===8)setTimeout(()=>tone(983,.35,.025),130)
  }
 }
@@ -398,7 +438,7 @@ function tray(){
  const daylabel=(n)=>tr('12 月 '+(7+n)+' 日　'+['周一','周二','周三','周四','周五','周六','周日','周一'][n],'Dec '+(7+n))
  const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
  const bubble=(me,text,when='')=>'<div class="bubble '+(me?'mine':'theirs')+'">'+escapeText(text)+(when?'<time>'+escapeText(when)+'</time>':'')+'</div>'
- const firstAlbum=()=>bubble(true,tr('妈，七间屋都拍好了。灰键一按，镜头就停。','All done, Mum. Press grey to stop the camera.'))+bubble(false,tr('我试过了。下次给我打电话，别光问我火关了没有。','I tried it. Next time ask me about something besides the stove.'))
+ const firstAlbum=()=>bubble(true,tr('妈，七间屋都拍好了。灰键一按，镜头就停。','All done, Mum. Press grey to stop the camera.'))+bubble(false,tr('会关了。你早饭吃了没？','Got it. Have you had breakfast?'))
  const greeting=d=>dialogue(d,d===day?said:record.find(r=>r.day===d)?.said??0).map((line,i)=>bubble(i===1,line)).join('')+(d===0&&day>0?firstAlbum():'')
  const past=record.filter(r=>r.day<day&&r.day>=0).map(r=>{
   let body=sister?(r.sister||[]).map(([me,t,when,id])=>(id>0?'<small>'+rooms()[pick(id).zone]+' · '+name(pick(id))+'</small>':'')+bubble(me,t,when)).join(''):boss?(r.thread||[]).map(([me,t,when])=>bubble(me,t,when)).join(''):greeting(r.day)+(r.dialog||[]).map(([me,t,when])=>bubble(me,t,when)).join('')
@@ -465,7 +505,7 @@ function refreshReplies(){
   const p=photos.find(c=>c.id===+el.dataset.wait)
   if(!p||p.due)continue
   const [,line,time]=conversation(p)[1],msg=document.createElement('div'),when=document.createElement('time')
-  msg.className='bubble theirs';msg.textContent=line;when.textContent=time;msg.append(when);el.replaceWith(msg)
+  msg.className='bubble theirs justIn';msg.textContent=line;when.textContent=time;msg.append(when);el.replaceWith(msg)
  }
  if(stick)thread.scrollTop=thread.scrollHeight
 }
@@ -559,21 +599,60 @@ function finishDay(){
 function recap(){
  const r=record.at(-1)
  const noted=photos.find(p=>pick(p.id).risk)||photos.at(-1)
- const reply=noted?'<p class="echo">'+(pick(noted.id).risk?tr('姐姐 · '+rooms()[pick(noted.id).zone]+'　“'+siblingAnswers[noted.id-1]+'”','Ning · I’ll check this at home.'):tr('妈妈　“','Mum　“')+mumReply(pick(noted.id),noted.care,tr)+'”')+'</p>':''
- const follow=reply+(r.thread.length?'<p class="after">'+tr('周经理','Zhou')+'　“'+r.thread.at(-1)[1]+'”</p>':'')
- panel(days[day][+en],'<p>'+days[day][2+Number(en)]+'</p>'+follow+(diskError?'<p>'+tr('浏览器空间不足或禁用了存储。进度只保存在当前窗口。','Progress is available in this window only.')+'</p>':'')+'<div class="summary">'+tr('留存照片 ','Photos ')+done()+'/'+total()+'　'+tr('工作一次办妥 ','On target ')+jobs+'/'+(day+1)+'　'+tr('安全 ','Safety ')+safe+'/6</div>'+(r.missed.length?'<p>'+tr('漏掉了 ','Missed ')+r.missed.map(id=>rooms()[pick(id).zone]+' · '+name(pick(id))).join(' / ')+'</p>':'')+(day===0?'<p>'+tr('下次相机巡看发现变化，手机会提醒我。Q 看底图，H 找线索。拍照后能先问姐姐，再给妈回话。','Starting tomorrow, use Q to compare with today. Frame each change, take a photo and send it to Mum.')+'</p>':''),btn('next',day===7?tr('回家　→','Go home →'):tr('进入第 '+(day+2)+' 天　→','Day '+(day+2)+' →'),'gold')+lang(),'DAY　'+pad(day+1)+'　/　08')
+ const line=noted?(pick(noted.id).risk?tr('姐说，“'+siblingAnswers[noted.id-1]+'”','Ning will check at home.'):tr('妈说，“','Mum says, “')+mumReply(pick(noted.id),noted.care,tr)+'”'):day?'':tr('“会关了。你早饭吃了没？”','“Got it. Have you had breakfast?”')
+ const workLine=r.thread.length?'<p class="after">'+tr('周经理','Zhou')+'　“'+r.thread.at(-1)[1]+'”</p>':''
+ const missed=r.missed.length?'<p>'+tr('没来得及看　','Missed　')+r.missed.map(id=>rooms()[pick(id).zone]+' · '+name(pick(id))).join(' / ')+'</p>':''
+ const next=day===7?tr('按下灰键，回家　→','Switch off and go home →'):tr('12 月 '+(8+day)+' 日　→','Dec '+(8+day)+' →')
+ panel(days[day][+en],'<p class="entry">'+days[day][2+Number(en)]+'</p>'+
+  (line?'<p class="echo">'+line+'</p>':'')+workLine+missed+
+  '<div class="summary">'+tr('照片 ','Photos ')+done()+'/'+total()+'　'+tr('派工无误 ','On target ')+jobs+'/'+(day+1)+'　'+tr('安全 ','Safety ')+safe+'/6</div>'+
+  (day?'':'<p class="tip">'+tr('明天按 Q 翻看今天的照片，按 H 找线索。','Tomorrow, press Q for these photos or H for a hint.')+'</p>')+
+  (diskError?'<p>'+tr('空间不足或存储已关闭，进度只保存在当前窗口。','Progress is available in this window only.')+'</p>':''),
+  btn('next',next,'gold')+lang(),tr('陈远　 /　12 月 '+(7+day)+' 日','YUAN　 /　DEC '+(7+day)),'diary')
 }
+const recall=()=>tr('回家的路上　','On the way home　')+pad(step+1)+' / 06　　　'+tr('机会 ','Chances ')+safe
 function memory(){
  step=Math.max(0,step);mode='memory';cursor();lab();answer=Math.floor(Math.random()*3);corridor(step,answer)
  const m=memories[step],opts=m[en?3:2].split('|')
- root.innerHTML='<section class="memory"><small>MEMORY　'+pad(step+1)+' / 06　　　'+tr('机会 ','Chances ')+safe+'</small><h2>'+m[+en]+'</h2><p>'+m[4+Number(en)]+'</p><footer>'+[0,1,2].map(i=>btn('pick'+i,(i+1)+'　'+opts[i===answer?2:i<answer?i:i-1])).join('')+'</footer><div id="toast" hidden></div></section>'
+ root.innerHTML='<section class="memory"><small>'+recall()+'</small><h2>'+m[+en]+'</h2><p>'+m[4+Number(en)]+'</p><footer>'+[0,1,2].map(i=>btn('pick'+i,(i+1)+'　'+opts[i===answer?2:i<answer?i:i-1])).join('')+'</footer><div id="toast" hidden></div></section>'
  lab()
 }
 function end(e){
  mode='end';ending=e;drawer='';lab();setDay(e==='C'?[10]:[]);reunion(e==='C');lighting(1,5,[false,true],[])
- const [title,body]=e==='A'?tr(['我听着呢','妈把电话里的事又讲了一遍。我刚想说“你说过了”，她先停下来：“是不是又耽误你上班了？”我把手机搁到鞋柜上，搬了把椅子坐到她旁边。“下班了，妈。后来呢？”'],['I’m listening','Mum stops halfway through a story she told me today. “Am I keeping you from work?” I leave my phone by the door and pull up a chair. “I’m off duty, Mum. What happened next?”']):e==='B'?tr(['换我来','我给姐打电话，说我一个人顾不过来。她沉默了一会儿：“我也是。”我请同事接了班，赶回家。姐递给我钥匙，低头系了两次鞋带，才问：“那我能出去走一会儿吗？”'],['My turn','I tell Ning I can’t do this alone. “Me neither,” she says. I get someone to cover and hurry home. She hands me the keys. “Can I take a walk?”']):tr(['到家了','我进门时，妈正在给我打电话。口袋里的铃声一响，她看看我，又看看手里的电话。“小远，放学啦？”我把包放到她给我留的椅子上。“嗯，妈。今天不用去接了，我自己回来的。”她拉住我的袖口，翻过来看了看。“坐好，扣子快掉了。”'],['Home','Mum is calling me as I walk in. My pocket rings. She looks from the phone to me. “School out, Yuan?” I put my bag down. “I made it home by myself today, Mum.” She turns back my cuff. “Sit still. That button’s coming loose.”'])
- panel(title,(e==='B'?'':printPhoto(7))+'<p>'+body+'</p><p>'+tr('工作一次办妥 ','Work on target ')+jobs+'/8　'+tr('耐心回应 ','Kind replies ')+trust+'</p>',btn('home',tr('回到标题','Home'),'gold')+lang(),'ENDING　/　'+e,'outcome')
+ const [title,body]=e==='A'?tr(['再说一遍','妈问我，早饭吃了没。我说，妈，这会儿该吃晚饭了。她把一碗面推给我。“我知道。我问你早上吃了没。”我拿筷子把面挑开，底下卧着两个鸡蛋。'],['One more time','“Did you have breakfast?” Mum asks. I tell her it’s dinnertime. “I know. Did you eat this morning?” She pushes a bowl across the table. Under the noodles I find two eggs.']):
+ e==='B'?tr(['钥匙给我吧','姐来开门，一只鞋已经穿好了。她把钥匙交给我，又回头去看厨房。我说，我去看。等我从厨房出来，楼道里响起她下楼的脚步声。好一会儿才听见楼下的门合上。'],['The keys','Ning opens the door with one shoe on. She hands me the keys and glances back at the kitchen. “I’ll check,” I say. When I come back I can hear her on the stairs. A long while later the door downstairs clicks shut.']):
+ tr(['坐过来一点','我把扣子搁在饭桌上。妈拍拍身边的凳子，叫我坐近点。姐举起手机，我习惯性地伸手去接。妈拉住我那截松开的袖口。“这回你坐着。阿宁，搁碗架上，定个十秒。你也过来。”'],['A little closer','I put the button on the table. Mum pats the stool. Ning lifts her phone and I reach to take it. Mum catches my cuff. “Stay put this time. Ning, put it on the shelf. Set it for ten seconds. You too, come here.”'])
+ panel(title,(e==='B'?'':printPhoto(7))+'<p class="entry">'+body+'</p>',(e==='C'?btn('selfTimer',tr('定好十秒，坐到妈身边','Set the timer and sit down'),'gold'):'')+btn('home',tr('回到标题','Home'),e==='C'?'':'gold')+lang(),tr('家里　 /　相机已关','HOME　 /　CAMERA OFF'),'outcome')
  mountPrint(7)
+}
+// The last shutter belongs to the family. No camera, microphone or file is opened.
+function selfTimer(){
+ if(ending!=='C'||!root.querySelector('.outcome'))return
+ root.innerHTML='<div class="lastShot"><b></b><p aria-live="polite"></p>'+btn('skip',tr('跳过倒计时','Skip countdown'))+'</div>'
+ const stage=root.querySelector('.lastShot'),count=stage.querySelector('b'),line=stage.querySelector('p')
+ let lastNumber=11
+ const start=performance.now()
+ function tick(t){
+  if(!stage.isConnected||stage.classList.contains('exposed'))return
+  const n=Math.ceil(10-(t-start)/1000)
+  if(n<=0){expose();return}
+  if(n!==lastNumber){
+   lastNumber=n
+   count.textContent=pad(n)
+   if(n===10)line.textContent=tr('姐把手机搁在碗架上，跑回桌边。','Ning sets the phone on the shelf and hurries back.')
+   if(n===7)line.textContent=tr('“阿宁，往我这边挪挪。”','“Ning, a bit closer to me.”')
+   if(n===4)line.textContent=tr('“小远，你别又站起来呀。”','“Yuan, stay where you are.”')
+   if(n<=3)tone(480,.065,.015)
+  }
+  requestAnimationFrame(tick)
+ }
+ function expose(){
+  stage.classList.add('exposed')
+  tone(126,.066,.06,'triangle')
+  stage.innerHTML='<p>'+tr('“妈，你没看镜头。”<br>“我看你俩呢。”','“Mum, you weren’t looking at the camera.”<br>“I was looking at you two.”')+'</p>'+btn('home',tr('回到标题','Home'))
+ }
+ stage.querySelector('button').onclick=expose
+ tick(start)
 }
 function pause(){
  if(sample){restoreSample();lab()}
@@ -603,8 +682,8 @@ function lab(){
 function action(k){
  if(!k)return
  if(mode==='story'){
-  if(said<0&&/^say[01]$/.test(k)){said=+k.at(-1);tone(516,.1,.02);introduce()}
-  else if(said>=0&&k==='listen'){last=performance.now();readFamily=true;mode='play';hud();capture()}
+  if(said<0&&/^say[01]$/.test(k)){said=+k.at(-1);tone(516,.1,.02);answerCall()}
+  else if(said>=0&&k==='listen')connect()
   return
  }
  if(mode==='play'&&day&&!seconds&&pending&&!['care','correct','discard','pause'].includes(k))return
@@ -640,6 +719,7 @@ function action(k){
  if(k==='assist'&&mode==='play'){pending=null;if(!day)refs=rooms().map((r,i)=>refs[i]||baseline(i));else photos=ids.map(id=>({id,care:true}));job=4;finishDay();return}
  }
  if(k==='lang'){en=!en;document.documentElement.lang=en?'en':'zh';if(mode==='home')home();else if(mode==='recap')recap();else if(mode==='pause')pause();else if(mode==='end')end(ending);return}
+ if(k==='selfTimer'&&mode==='end'){selfTimer();return}
  if(k==='home'){home();return}
  if(k==='guide'){guide();return}
  if(k==='archive'){archive(leaf);return}
@@ -652,7 +732,7 @@ function action(k){
  if(k==='next'&&mode==='recap'){if(++day===8){step=0;memory()}else{begin();if(!dev)introduce();capture()}return}
  if(mode==='memory'&&k.startsWith('pick')){
  if(+k.slice(4)===answer){tone(670,.48);if(++step===6)end(trust>=16?'C':'A');else memory()}
- else{if(!guard)safe--;if(!safe)end('B');else{root.querySelector('small').textContent='MEMORY　'+pad(step+1)+' / 06　　　'+tr('机会 ','Chances ')+safe;notify(tr('再想想，这件东西和家里人有什么关系？','Which object tells a family story?'));tone(176)}}
+ else{if(!guard)safe--;if(!safe)end('B');else{root.querySelector('small').textContent=recall();notify(tr(['那天我在相机后面。','妈嫌钥匙不显眼。','爸总用右胳膊抱我。','闹钟快了七分钟。','从灶边走到门口。','那只蓝边碗。'][step],['Who held the camera?','Mum wanted it easy to spot.','Dad carried me on his right arm.','Seven minutes fast.','From the stove to the door.','The blue bowl.'][step]));tone(176)}}
  return
  }
  if(k==='detail'){toggleDetail();pause();return}
@@ -664,7 +744,7 @@ function action(k){
   if(!['again','keepOld','useNew','close'].includes(k))return
   if(k==='useNew'&&proof){refs[proofRoom]=proof;cacheRoom(proofRoom,proof)}
   proof=null;proofRoom=-1;open('')
-  notify(k==='useNew'?tr('已替换底图','Reference replaced'):tr('已保留原照','Original kept'))
+  notify(k==='useNew'?tr('已换成新照片','Reference replaced'):tr('已保留原照','Original kept'))
   return
  }
  if(k==='call'&&job===2){arriveMail();return}
@@ -710,6 +790,10 @@ window.onkeydown=e=>{
  if(mode==='loading')return
  let k=e.key.toLowerCase();if(e.target.closest('select,input')&&!['escape','f2','tab'].includes(k))return
  if(['f2','tab',' ','enter'].includes(k))e.preventDefault();if(e.repeat)return;sound()
+ if(mode==='end'&&['enter',' '].includes(k)){
+  const button=root.querySelector('[data-k=selfTimer],[data-k=skip],[data-k=home]')
+  button?.click();return
+ }
  if(mode==='story'){action(said<0?'say'+(+k-1):['enter','p',' '].includes(k)?'listen':'');return}
  if(mode==='archive'||mode==='guide'){
   if(k==='escape')home()
@@ -722,7 +806,7 @@ window.onkeydown=e=>{
   else opts[(i+opts.length+(k==='arrowup'?-1:1))%opts.length].focus()
   return
  }
- if(k==='f2'&&mode!=='archive')return action('dev')
+ if(k==='f2'&&mode!=='archive'&&mode!=='end')return action('dev')
  if(mode!=='play'){
  if(mode==='memory'&&/^[123]$/.test(k))action('pick'+(+k-1))
  else if(k==='enter'||mode==='pause'&&k==='escape')action(({home:'start',pause:'resume',recap:'next',end:'home'})[mode])
@@ -760,6 +844,7 @@ function frame(ms){
  if(mode==='memory'){draw(true);if($('toast'))$('toast').hidden=now>toastEnd;return}
  if(mode==='home'||mode==='archive'||mode==='guide')return
  if(mode==='end'){
+ if(root.querySelector('.lastShot.exposed'))return
  setTime(18*3600+Math.floor(ms*.001))
  rig(now,0,0,0,'lens');animate(now,dt)
  {cam.position.set(7.097,1.837,2.856);cam.lookAt(9.91,.741,.12)}
@@ -823,7 +908,7 @@ async function primeUI(){
  // Rasterize that layout behind the loader too, without sending or collecting.
  photos=[{...pending,care:true,due:1,when:stamp(0,0)}]
  pending=null;drawer='mum';tray()
- notify('第一针　客厅 1/8　·　图鉴 1/56')
+ notify('第一针　客厅 1/8　·　相册 1/56')
  await root.querySelector('.photoMsg img').decode().catch(()=>{})
  await wait();await wait();await wait()
  photos=[];toastEnd=0

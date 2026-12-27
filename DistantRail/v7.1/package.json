@@ -1,1 +1,1 @@
-{"name":"distant-rail","private":true,"type":"module","scripts":{"build":"node build.mjs"},"dependencies":{"three":"0.187.0","vite":"7.2.2"},"devDependencies":{"playwright":"^1.66.1"}}
+{"name":"distant-rail","private":true,"type":"module","scripts":{"build":"node build.mjs","web":"node check.mjs && node verify.mjs && node build.mjs && python3 ../../BuildTools/publish-rail.py v7.1"},"dependencies":{"three":"0.187.0","vite":"7.2.2"},"devDependencies":{"playwright":"^1.66.1"}}

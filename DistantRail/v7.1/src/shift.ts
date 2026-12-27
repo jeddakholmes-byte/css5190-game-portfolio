@@ -22,6 +22,6 @@ const en=[
 export const brief=tasks.map(t=>t.slice(1,7)),assignment=tasks.map(t=>t[0]),reassign=assignment
 export const work=brief.map((r,d)=>r.flatMap((s,i)=>[s,en[d][i]]))
 export const review=tasks.map(t=>t[7]),confirmed=tasks.map(t=>t[8])
-export const insist=tasks.map(()=> '行，忙完叫我一声。')
-export const hurry=assignment.map(t=>'小陈，'+t+'的事，你现在方便回一下吗？')
-export const transfer=assignment.map(t=>'我先把'+t+'安排好了。你忙完跟我说一声。')
+export const insist=['行，我先问下门牌号。','好，我再跟客户确认一遍。','我让老许先把车开到库房门口。','成，师傅还没出发。','你忙。我先把钥匙揣着。','好，司机在装车。','你先接，我把单号发过来。','你接吧，我就在前台。']
+export const hurry=['东湖那户又来电话了，派谁？','客户还在线上，定几点？','小陈，老许等着签字呢。','师傅要出门了，到底几栋？','我得走了，钥匙给谁？','车到大门口了，先往哪边开？','小陈，今晚还差一通电话。','五点了，你手上那单给谁了？']
+export const transfer=['我叫小林去了。东湖那张单子别再派了。','约了四点。客户那边我回过了。','排水管我签了字，老许拿走了。','我让师傅直接去八栋了。','老许刚好过来，我把钥匙给他了。','司机找我问路了。我叫他先去城北。','十九号我回过了，别再打了。','小林接了你的单。下回走前跟我说一声。']

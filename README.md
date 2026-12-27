@@ -6,7 +6,7 @@ Qiu Chaowei’s photography games and five Unity assignments for CSS5190 at CUHK
 
 ## The Distant Rail · 遥望之轨
 
-[Play 7.1](https://jeddakholmes-byte.github.io/css5190-game-portfolio/games/distant-rail/) · [Source, guide and earlier editions](DistantRail/README.md)
+[Play 7.1.1](https://jeddakholmes-byte.github.io/css5190-game-portfolio/games/distant-rail/) · [Source, guide and earlier editions](DistantRail/README.md)
 
 Chen Yuan, 42, dispatches repair crews. His mother has Alzheimer’s. She wants to stay in her own home and has agreed to a camera on a ceiling rail. For eight days, balance work calls with alerts from home and decide when to ask your sister for help.
 
@@ -14,7 +14,7 @@ Chen Yuan, 42, dispatches repair crews. His mother has Alzheimer’s. She wants 
 
 第一天先给七个房间拍底图。以后相机发现变化才发提醒。按 Q 对照、H 看线索、P 回消息。拍照后可以先问姐姐再回妈妈。读家人消息时工作回复倒计时暂停。
 
-[7.1 更新与操作](DistantRail/v7.1/README.md) · [实测报告，含剧透](DistantRail/v7.1/QA.md) · [素材说明](DistantRail/v7.1/ASSETS.md)
+[7.1.1 更新与操作](DistantRail/v7.1/README.md) · [实测报告，含剧透](DistantRail/v7.1/QA.md) · [素材说明](DistantRail/v7.1/ASSETS.md)
 
 [![遥望之轨 · 春华裁缝铺](docs/media/distant-rail.jpg)](https://jeddakholmes-byte.github.io/css5190-game-portfolio/games/distant-rail/)
 

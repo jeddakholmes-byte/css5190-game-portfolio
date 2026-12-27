@@ -2,8 +2,8 @@
 export function signal(day,rooms,ids,tr,events){
  const risk=ids.find(id=>events[id-1].risk)
  const first=risk||ids[0],where=first?rooms[events[first-1].zone]:''
- const heading=day?tr('自动巡看 · '+ids.length+' 处变化','Auto scan · '+ids.length+' changes'):tr('首次连接 · 妈妈已同意','First connection · Mum agreed')
- const detail=day?tr((risk?'请先确认安全  /  ':'建议先看  /  ')+where,(risk?'Check first  /  ':'Start in  /  ')+where):tr('七间屋各拍一张，供相机比对','Save one view of each room')
+ const heading=day?tr('自动巡看 · '+ids.length+' 处变化','Auto scan · '+ids.length+' changes'):tr('天花板上的滑轨相机','Ceiling camera')
+ const detail=day?tr((risk?'请先确认安全  /  ':'建议先看  /  ')+where,(risk?'Check first  /  ':'Start in  /  ')+where):tr('每间屋拍一张，留着明天对照','Save one view of each room')
  return `<div class="railCard">
  <svg viewBox="0 0 500 168" fill="none" aria-hidden="true">
  <defs><linearGradient id="cone" x2="0" y2="1"><stop stop-color="#fbd198" stop-opacity=".68"/><stop offset="1" stop-color="#ffbe84" stop-opacity=".12"/></linearGradient><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" stroke="#fbdbaf" opacity=".09"/></pattern></defs>
@@ -16,6 +16,5 @@ export function signal(day,rooms,ids,tr,events){
  <path d="M36 38H463M36 43H463M67 25V38M166 25V38M335 25V38M435 25V38" stroke="#f3d699"/>
  </g>
  <g class="carriage"><path d="M-5 64L-74 149H74L5 64" fill="url(#cone)"/><rect x="-20" y="36" width="40" height="10" rx="3" fill="#bd9c66"/><path d="M0 45V54" stroke="#c5c4aa" stroke-width="6"/><rect x="-15" y="50" width="30" height="20" rx="4" fill="#eee0ba"/><circle cy="60" r="7" fill="#26362f"/><circle cy="60" r="3" fill="#a9cfc7"/><circle cx="11" cy="54" r="1.7" fill="#a4402c"/></g>
- <g transform="translate(251 82)" stroke="#f9916e"><circle r="9" class="pulse"/><circle r="4" fill="#f9916e"/></g>
  </svg><div><strong>${heading}</strong><span>${detail}</span></div></div>`
 }
