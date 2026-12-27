@@ -58,20 +58,25 @@ const moonGame = {
   path: 'games/moon-in-the-cup/',
   image: 'media/moon-in-the-cup.jpg',
 };
+// The public game, portfolio and credits must point at one edition.
+const rail = JSON.parse(await readFile(new URL('games/distant-rail/edition.json', root), 'utf8'));
+if (!/^v\d+\.\d+(?:\.\d+)?$/.test(rail.version)) throw Error('Unexpected Distant Rail edition');
+const railVersion = rail.version.slice(1);
+const railPath = 'DistantRail/' + rail.version;
 const home = page({
   title: `${siteName} | CSS5190 Portfolio`,
   description: 'The Distant Rail, Put the Moon in the Cup and five Unity games by Qiu Chaowei.',
   body: `<main id="main" class="wrap">
     <section class="hero" id="rail" style="padding-block:clamp(2.4rem,4.7vw,4.8rem)" aria-labelledby="title">
       <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow"><span lang="zh-CN">遥望之轨</span> · Version 7.1 · Qiu Chaowei</p>
+        <p class="eyebrow hero-eyebrow"><span lang="zh-CN">遥望之轨</span> · Version ${railVersion} · Qiu Chaowei</p>
         <h1 id="title" style="font-size:clamp(3.25rem,7vw,7rem)">The Distant<br><em>Rail.</em></h1>
         <p class="lede">At 4:30, Mum calls to say she’ll pick you up from school. You’re 42, halfway through a shift at a repair shop.</p>
-        <p>Mum has Alzheimer’s and wants to live at home. When her rail camera flags a change, check the room, talk to her and make a plan with your sister.</p>
-        <div class="actions" style="margin-block:1.35rem .85rem"><a class="button button-primary" href="games/distant-rail/">Play The Distant Rail <span aria-hidden="true">▶</span></a><a class="button button-quiet" href="${repo}/tree/main/DistantRail">Guide &amp; editions</a></div>
-        <p style="font-size:.88rem;color:var(--muted)">Desktop · WebGL 2 · 中文 / English</p>
+        <p>Mum has Alzheimer’s and wants to live at home. Compare photos from her rail camera, call your sister back and dispatch repairs from the same phone.</p>
+        <div class="actions" style="margin-block:1.35rem .85rem"><a class="button button-primary" href="games/distant-rail/">Play The Distant Rail <span aria-hidden="true">▶</span></a><a class="button button-quiet" href="${repo}/tree/main/${railPath}">How to play</a></div>
+        <p style="font-size:.88rem;color:var(--muted)">Desktop · WebGL 2 · 中文 / English · P opens the phone</p>
       </div>
-      <a href="games/distant-rail/" aria-label="Play The Distant Rail"><img src="media/distant-rail.jpg" alt="An old sewing machine in the afternoon light at Mum’s tailor shop" width="1366" height="768" style="width:100%;height:auto" fetchpriority="high"></a>
+      <a href="games/distant-rail/" aria-label="Play The Distant Rail"><img src="media/distant-rail.jpg?v=${rail.sha256.slice(0, 12)}" alt="Yuan’s sister calls while he checks Mum’s living room through the rail camera" width="1366" height="768" style="width:100%;height:auto" fetchpriority="high"></a>
     </section>
     <section class="hero" id="moon" style="border-top:1px solid var(--line)" aria-labelledby="moon-title">
       <div class="hero-copy">
@@ -92,14 +97,14 @@ const home = page({
     </section>
     <section class="credits" id="credits" aria-labelledby="credits-title">
       <div><h2 id="credits-title">Asset credits</h2><p>${creditText}</p></div>
-      <ul>${links([...projects.map((project) => [project.title, `${projectUrl(project)}#credits`]), ['The Distant Rail · materials and models', `${repo}/blob/main/DistantRail/v7.1/ASSETS.md`], ['TripoSR · cloud and tree', `${moonGame.path}TripoSR-LICENSE.txt`]])}</ul>
+      <ul>${links([...projects.map((project) => [project.title, `${projectUrl(project)}#credits`]), ['The Distant Rail · materials and models', `${repo}/blob/main/${railPath}/ASSETS.md`], ['TripoSR · cloud and tree', `${moonGame.path}TripoSR-LICENSE.txt`]])}</ul>
     </section>
   </main>`,
 });
 
 await writeFile(new URL('index.html', root), home);
 
-for (const [index, project] of projects.entries()) {
+if (!process.argv.includes('--home-only')) for (const [index, project] of projects.entries()) {
   const base = '../../';
   const video = `assignment-${project.number}${project.part ? '-part-1' : ''}.mp4`;
   const next = projects[index + 1] ?? projects[0];

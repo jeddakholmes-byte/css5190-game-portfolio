@@ -1,6 +1,6 @@
 """Refresh one or more web editions from their standalone HTML builds.
-Example after building inside DistantRail/v7.1
-    python BuildTools/publish-rail.py v7.1
+Example after building inside DistantRail/v8.0
+    python BuildTools/publish-rail.py v8.0
 """
 from pathlib import Path
 import base64,hashlib,sys,re,json,subprocess
@@ -17,14 +17,14 @@ if (root/'.git').exists():
   if row.startswith('S '):
    meta,filename=row.split('\t',1)
    skipped[Path(filename).stem]=meta.split()[2]
-for name in sys.argv[1:] or ['v7.1']:
- if name not in ['v6.0','v7.0','v7.1']:raise ValueError('Unknown published edition')
+for name in sys.argv[1:] or ['v8.0']:
+ if name!='v8.0':raise ValueError('Publish only the current edition')
  orig=root/'DistantRail'/name
- html=orig/('The-Distant-Rail-'+name.upper()+'.html') if name=='v7.1' else next(orig.glob('The-Distant-Rail*.html'))
- edition='v7.1.1' if name=='v7.1' else name
+ html=orig/('The-Distant-Rail-'+name.upper()+'.html')
+ edition=name
  reused={}
  raw=html.read_bytes()
- pack=site/('' if name=='v7.1' else name)
+ pack=site
  pack.mkdir(parents=True,exist_ok=True)
  def asset(m):
   data=m.group()
@@ -42,7 +42,7 @@ for name in sys.argv[1:] or ['v7.1']:
   return b'~RAIL['+key.encode()+b']~'
  markup=re.sub(rb'[A-Za-z0-9+/=]{4096,}',asset,raw)
  (pack/'game.bin').write_bytes(markup)
- (pack/'index.html').write_text((root/'BuildTools'/'rail-loader.html').read_text('utf8').replace('MEDIA_ROOT','./media/' if name=='v7.1' else '../media/').replace('edition=VERSION','edition='+hashlib.sha256(raw).hexdigest()[:16]).replace('VERSION',edition),encoding='utf8')
+ (pack/'index.html').write_text((root/'BuildTools'/'rail-loader.html').read_text('utf8').replace('MEDIA_ROOT','./media/').replace('edition=VERSION','edition='+hashlib.sha256(raw).hexdigest()[:16]).replace('VERSION',edition),encoding='utf8')
  meta={'version':edition,'name':html.name,'sha256':hashlib.sha256(raw).hexdigest()}
  (pack/'edition.json').write_text(json.dumps(meta,indent=2),encoding='utf8')
  verify=re.sub(rb'~RAIL\[([a-f0-9]{64})\]~',lambda m:reused.get(m.group(1).decode()) or base64.b64encode((media/(m.group(1).decode()+'.bin')).read_bytes()),markup)

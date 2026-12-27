@@ -1,0 +1,158 @@
+/* Chen Yuan's phone */
+.device.phone{--green:#13755a;--ink8:#202727;position:fixed;z-index:22;top:50%;right:clamp(14px,6.8vw,140px);translate:0 -50%;height:min(810px,95dvh);width:min(94vw,clamp(356px,50dvh,412px));border:7px solid #101212;border-radius:44px;outline:2px solid #949087;box-shadow:0 0 0 4px #292b29,8px 18px 80px #030806a6;display:flex;flex-direction:column;background:#f3f4f6;color:var(--ink8);font:15px/1.48 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;animation:lift8 .27s cubic-bezier(.2,.75,.2,1);text-shadow:none}
+@keyframes lift8{from{opacity:0;transform:translateY(32px) rotate(1deg)}}
+main:has(.device) #tray:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,#09181520,#040e0c80);backdrop-filter:blur(3px);z-index:20}
+main:has(.device) #toast{z-index:23;left:25vw;max-width:42vw;white-space:normal}
+main:has(.device) .strip,main:has(.device) #status{opacity:.45;pointer-events:none}
+main:has(.device) .strip button{pointer-events:none}
+.device button,.device summary,.device .appTop button{font:inherit;color:inherit;background:none;box-shadow:none;white-space:normal;border:0;border-radius:0;padding:0;cursor:pointer;letter-spacing:0}
+.device button:active{scale:.975}
+.device button:focus-visible,.device summary:focus-visible{outline:3px solid #258ed9;outline-offset:-3px}
+.sysbar{height:35px;display:flex;align-items:center;justify-content:space-between;position:relative;flex:none;font:650 14px/1 system-ui;padding:0 22px 0 28px;font-variant-numeric:tabular-nums}
+.sysbar i{position:absolute;left:50%;translate:-50% 0;width:78px;height:21px;background:#0a0b0c;border-radius:30px}
+.sysbar i:after{content:"";position:absolute;border-radius:50%;width:7px;height:7px;right:9px;top:7px;background:#14202e;box-shadow:0 0 0 2px #101419}
+.sysbar svg{width:54px;height:16px;margin:0}
+.device .appTop{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:43px;flex:none;padding:0 15px 0 7px}
+.appTop strong{font-weight:600;font-size:17px}
+.device .appTop button{display:flex;align-items:center;color:#366655;font-size:14px;min-height:38px}
+.device .appTop button:last-child{justify-self:end;padding:0 5px}
+.device .appTop svg{width:22px;height:22px;margin:0}
+.device .gesture{display:block;position:relative;flex:none;width:100%;height:27px;margin:0}
+.gesture span{font-size:0}
+.device .gesture:after{content:'';position:absolute;left:34%;right:34%;height:5px;bottom:8px;border-radius:6px;background:currentColor}
+.device .gesture:hover:after{background:#178362}
+.device.app-desk,.device.app-line{background:#1f3631;color:white}
+.wall8{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.device.app-desk:before,.device.app-line:before{content:"";position:absolute;inset:0;background:linear-gradient(#10201cd9,#16282750 40%,#0c151695 88%);z-index:-1}
+.app-desk .appTop{min-height:28px}
+.app-desk .appTop button:last-child{color:white;background:#0003;border-radius:24px;padding:4px 12px;min-height:28px}
+.spring{display:flex;flex-direction:column;min-height:0;flex:1;padding:0 14px 16px;gap:1.6vh}
+.wallClock{text-align:center;text-shadow:0 1px 8px #13212170;flex:none}
+.wallClock span{font-size:15px;font-weight:520;letter-spacing:.04em}
+.wallClock strong{display:block;font:500 clamp(46px,8.6vh,76px)/1.06 system-ui;letter-spacing:-.045em}
+.tiles{display:flex;justify-content:space-evenly;align-items:center;gap:4px;flex:none}
+.tiles.glass{border-radius:27px;background:#e4f1ee40;backdrop-filter:blur(24px);padding:12px 4px 9px}
+.device .tile{font-size:13px;text-align:center;color:white;text-shadow:0 1px 5px #061412;display:grid;justify-items:center;gap:5px;min-width:60px}
+.ico,.mini,.face{display:grid;place-items:center;position:relative;width:clamp(45px,7.4vh,62px);aspect-ratio:1;border-radius:24%;color:white;font-style:normal;text-shadow:none;box-shadow:inset 0 1px 1px #ffffff63,0 2px 5px #0002;transition:scale .18s}
+.tile:hover i{scale:1.06}
+.device .ico svg,.device .mini svg{width:80%;height:80%;margin:0}
+.ico b,.row8 em,.switch8 b:not(:empty){font:600 12px/19px system-ui;background:#e74336;color:white;padding:0 6px;min-width:19px;border-radius:15px;text-align:center}
+.ico b{position:absolute;right:-5px;top:-5px}
+.ico.inbox{background:linear-gradient(#75e76c,#05ad72)}
+.ico.recent{background:linear-gradient(#56df85,#0eae49)}
+.ico.ticket,.mini.ticket{background:linear-gradient(150deg,#66baff,#225ac8)}
+.ico.devices,.mini.devices{background:linear-gradient(145deg,#ffcb63,#e96b22)}
+.ico.library{background:#fff}
+.ico.calendar{display:flex;flex-direction:column;justify-content:center;gap:2px;background:white;color:#202528;font:500 25px/1 system-ui}
+.ico.calendar small{font:600 11px/1 system-ui;color:#dd443b}
+.ico.feed{background:linear-gradient(#555d63,#171c1f)}
+.alerts{flex:1;overflow:auto;display:flex;flex-direction:column;gap:7px;scrollbar-width:none;padding:3px 0}
+.device .row8{display:flex;align-items:center;padding:13px;gap:11px;width:100%;text-align:left;border-bottom:1px solid #1423310f;background:#fff;color:#202627;flex:none}
+.device .alerts .row8{background:#fffef0e0;backdrop-filter:blur(18px);border-radius:18px;padding:11px 13px}
+.device .row8:hover{background:#e4f2ed}
+.row8 span{flex:1;min-width:0}
+.row8 span strong,.row8 span small{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.row8 span small{color:#626965;margin-top:2px;font-size:13px}
+.row8>i:last-child{font:22px Georgia;color:#98a39f}
+.face,.mini{width:43px;flex:none;background:#467967;font-size:17px}
+.fzhou{background:#345987}.fcall{background:#309363}.fsis{background:#9b6246}
+.device :is(.fmum,.fsis),.opening article header:before{background-size:310% 310%;background-position:50% 0;color:transparent}
+.device .fsis{background-position:50% 50%}
+.device .appBody{padding:12px;min-height:0;overflow:auto;scrollbar-width:thin;flex:1;animation:arrive .21s;overscroll-behavior:contain}
+.appBody h3{font:600 16px/1.45 inherit;margin:.6em 0 .5em}
+.list8,.note8,.order8,.favor,.switches{background:white;border-radius:15px;overflow:hidden}
+.order8,.favor,.note8{padding:16px;margin-bottom:12px}
+.order8 h2{font-size:22px;margin:7px 0 12px}
+.order8 p,.note8 p,.favor p{color:#515a5f;margin:10px 0;line-height:1.66}
+.order8 small,.note8 small{color:#596878;font-variant-numeric:tabular-nums}
+.order8 hr{border:none;border-top:1px dashed #c7cecf;margin:16px 0}
+#ticketTime{font-size:13px;color:#a14024}
+.device .primary8,.device .link8{width:100%;padding:12px 8px;text-align:center;margin-top:8px;color:white;border-radius:10px;background:#11755c;font-size:15px}
+.device .link8{background:none;color:#11755c}
+.device .primary8:hover{background:#084937}
+.device .order8 .choice{border:1px solid #c4d3d1;margin:8px 0;background:#f8faf9}
+.device .order8 .choice.picked{border-color:#138970;color:#155549;background:#d8f4ed}
+.week8,.switches{display:flex;align-items:center;justify-content:space-between;padding:8px;margin-bottom:6px;gap:5px}
+.week8 i{padding:6px;font-style:normal}
+.week8 .today8{background:#ca4330;color:white;border-radius:20px}
+.device .switches button{background:#eef0f4;font-size:14px;border-radius:16px;padding:8px 12px}
+.device .switches button:first-child{background:none;margin-right:auto;font-weight:550}
+.device .switches button.lit{color:#835207;background:#ffedb7}
+.thumb8{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.thumb8 button{display:grid;text-align:left;gap:6px;font-size:13px}
+.thumb8 img,.full8{width:100%;border-radius:8px}
+.thumb8 img{aspect-ratio:1.6;object-fit:cover}
+.device .onCall{display:flex;align-items:center;flex-direction:column;overflow:auto;min-height:0;padding:2vh 22px}
+.onCall h2{margin:8px 0;font-size:25px}
+.onCall .face{width:66px;border-radius:50%;font-size:24px}
+.onCall p{font-size:17px;line-height:1.7;margin:2vh 0}
+.onCall .me8{color:#bff1cc}
+.device .onCall .choice{background:#ffffff24;color:white;margin:6px 0}
+.device .hangup{background:#cd3934;color:white;border-radius:28px;padding:12px 26px;margin:2.5vh 0 10px}
+.device.chat8{background:#f5f5f5}
+.device .switch8{display:flex;padding:0 14px 7px;flex:none;gap:5px}
+.device .switch8 button{flex:1;padding:6px 0;font-size:13px;color:#636969;display:flex;justify-content:center;align-items:center;gap:4px;border-radius:8px}
+.device .switch8 .active{background:#e1e8e3;color:#154735}
+.device .switch8 b:not(:empty){font-size:10px;line-height:16px;min-width:16px;padding:0 4px}
+.device #workFlag:not([hidden]){color:#fff;background:#32516a;text-align:left;padding:8px 16px}
+.device .thread{background:#eaeceb;gap:13px;padding:12px 14px}
+.device .thread .bubble,.opening article section .bubble{position:relative;background:#fff;color:#19221f;box-shadow:none;font-size:15px;line-height:1.55;border-radius:6px;padding:9px 12px;max-width:82%;overflow-wrap:anywhere;flex-shrink:0}
+.device .thread .mine,.opening article section .bubble.mine{background:#a5e688;align-self:flex-end}
+.device .thread .bubble:before,.opening article section .bubble:before{content:"";position:absolute;top:13px;left:-4px;width:9px;height:9px;transform:rotate(45deg);background:inherit}
+.device .thread .mine:before,.opening article section .bubble.mine:before{left:auto;right:-4px}
+.device .thread .bubble time{float:none;display:block;font-size:10px;color:#425e50;opacity:.82;text-align:right;margin:3px 0 0}
+.device .replies{padding:6px 10px 0;background:#f8f8f8;flex:none}
+.device .choice,.device .replies .choice{display:flex;width:100%;gap:8px;align-items:center;min-height:40px;padding:9px 10px;background:#fff;color:#253d34;font-size:14px;border-radius:9px;line-height:1.45;text-align:left;margin-top:5px;border:1px solid #dee4df}
+.device .choice:hover,.device .replies .choice:hover{background:#dff1e9;color:#143a28}
+.device .choice kbd{color:#175943;background:#e4f2ea;border:0;font:600 12px system-ui;padding:3px 6px;border-radius:5px}
+.device .return,.device .draftbar button,.device button[data-k=call]{color:#17644f;padding:6px}
+.device .replies .return{width:100%;font-size:15px;text-align:center}
+.device .photoMsg{flex:none}
+.device .photoMsg img{border-radius:6px}
+.device .photoMsg figcaption{font-size:12px;color:#525c56}
+.device #deadline{display:block;color:#8c4533;font-size:12px}
+#ring8:not([hidden]),#favor8:not([hidden]){position:absolute;pointer-events:auto;display:flex;align-items:center;gap:10px;right:24px;top:90px;padding:12px 16px;background:#182522f5;color:#fff;box-shadow:0 6px 26px #0003;border-radius:22px;animation:arrive .28s}
+#ring8 span{font-weight:550;min-width:84px}
+#ring8 small{display:block;font-size:11px;font-weight:400}
+#ring8 button,#favor8 button{border-radius:20px;background:#ffffff24;color:white;padding:9px 13px}
+#ring8 button:last-child{background:#208f53}
+#favor8:not([hidden]){top:auto;bottom:135px;right:2vw;padding:5px}
+.opening>article{border:6px solid #141517;border-radius:36px;background:#eff1ef;height:min(79vh,600px);padding:0 15px 16px}
+.opening article header{border:0;padding:10px 0}
+.opening article header:before{border-radius:9px;padding:0;width:36px;height:36px}
+.opening article footer button{background:white;margin-top:2px;border:1px solid #dce2e0;border-radius:9px;padding-inline:12px}
+.opening article footer button:hover{background:#d7f3e1;color:#18543f}
+.opening article footer .gold{background:#187659;color:white}
+@media(max-height:690px){
+ .device.phone{height:97dvh;border-width:5px;border-radius:32px}
+ .device .appTop{min-height:33px}
+ .device .appTop button,.device .sysbar{min-height:26px;height:26px}
+ .device .switch8{padding-bottom:4px}
+ .device .thread{gap:8px;padding:9px 11px}
+ .device .thread .bubble,.device .replies .choice{font-size:13px;padding:6px 9px;min-height:30px}
+ .device .gesture{height:20px}
+ .device .replies{padding-top:3px}
+ .device .alerts .row8{padding:7px 10px}
+ .device .onCall{padding:6px 18px}
+ .onCall p{font-size:15px}
+ .device .photoMsg.draft img{max-height:17vh}
+ .opening>article{height:93vh}
+}
+@media(max-width:760px){.device.phone{right:50%;translate:50% -50%}main:has(.device) #toast{display:none}}
+@media(prefers-reduced-motion:reduce){.device,.device *,#ring8,#favor8{animation:none!important;transition:none!important}}
+#tray.switching .device{animation:none}
+.device .thread :is(.mine,.theirs){max-width:76%}
+.device .thread .mine{margin-right:39px}
+.device .thread .theirs{margin-left:39px}
+.chat8 .thread .bubble:after{content:"";position:absolute;top:0;width:32px;height:32px;border-radius:7px;background-size:310% 310%;background-position:50% 0;left:-40px}
+.chat8 .thread .mine:after{left:auto;right:-40px;background-position:16% 100%}
+.chat8.sibling .thread .theirs:after{background-position:50% 50%}
+.chat8.business .thread .theirs:after{content:"周";color:white;background:#345987;display:grid;place-items:center;font-size:15px}
+:lang(en) .chat8.business .thread .theirs:after{content:"Z"}
+.device .thread .taskLink{align-self:flex-start;padding:8px 14px;margin-left:38px;background:#fff;color:#12614d;border-radius:8px;font-size:13px;flex:none}
+.coach8{position:fixed;left:10vw;top:50%;translate:0 -50%;z-index:22;color:#fff9e8;width:min(39vw,405px);font:18px/1.8 var(--song);text-shadow:0 2px 5px #040906}
+.coach8 h2{font:normal 38px var(--song);margin:13px 0 24px}
+.coach8 small{font:14px system-ui;color:#ffe3a8}
+main:has(.coach8) #tray:before{background:linear-gradient(90deg,#081611ef,#111e19ba 55%,#101a1040)}
+main:has(.coach8) #status{opacity:0}
+@media(max-width:840px){.coach8{display:none}}
