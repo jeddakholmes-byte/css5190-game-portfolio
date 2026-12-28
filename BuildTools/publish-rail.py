@@ -1,6 +1,6 @@
 """Refresh one or more web editions from their standalone HTML builds.
-Example after building inside DistantRail/v8.1
-    python BuildTools/publish-rail.py v8.1
+Example after building inside DistantRail/v8.2
+    python BuildTools/publish-rail.py v8.2
 """
 from pathlib import Path
 import base64,hashlib,sys,re,json,subprocess
@@ -17,8 +17,8 @@ if (root/'.git').exists():
   if row.startswith('S '):
    meta,filename=row.split('\t',1)
    skipped[Path(filename).stem]=meta.split()[2]
-for name in sys.argv[1:] or ['v8.1']:
- if name!='v8.1':raise ValueError('Publish only the current edition')
+for name in sys.argv[1:] or ['v8.2']:
+ if name!='v8.2':raise ValueError('Publish only the current edition')
  orig=root/'DistantRail'/name
  html=orig/('The-Distant-Rail-'+name.upper()+'.html')
  edition=name
