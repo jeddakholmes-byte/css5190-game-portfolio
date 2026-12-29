@@ -1,0 +1,81 @@
+/* Glass sits on top of the viewfinder. The page and messages stay opaque. */
+:root{--brass:#ffdc9e;--lens:rgba(16,26,26,.84);--edge:1px solid #fffcf028}
+.home nav{gap:clamp(4px,1vh,10px);margin-top:6vh}
+.home nav button{min-height:42px;padding:5px 19px;font-size:clamp(18px,2.5vh,27px);border-radius:40px;color:#fff7e8}
+.home nav small{color:#f4ddae;font:500 .68em system-ui}
+.home nav button:first-child{background:#fff6e4;color:#252217;text-shadow:none;box-shadow:0 6px 22px #100c0344;padding:11px 23px}
+.home nav button:first-child:after{content:'→';margin-left:24px;font-family:system-ui}
+.home nav button:is(:hover,:focus-visible){background:#473426;color:white;outline:2px solid var(--brass);outline-offset:2px;translate:0}
+.days83{display:flex;gap:6px;margin:1.6vh 0 2.1vh;width:min(72%,330px)}
+.days83>*{flex:1;height:3px;border-radius:4px;background:#fff4}
+.days83 i{background:#f9d498aa}
+.days83 b{background:var(--brass)}
+.opening>section>small{color:#ffe1ae;font:550 14px system-ui}
+.opening>section>p{line-height:1.78;margin:1.7vh 0 2.2vh;letter-spacing:.015em}
+.opening .today,.opening .railCard>div{border-top:1px solid #f4dbab54;letter-spacing:0;color:#ffdfae;font:500 .96rem/1.6 system-ui}
+.opening>article,.phone.device{box-shadow:0 0 0 2px #747676,0 0 0 3px #302e29,0 15px 25px #0003,0 32px 72px #04060366,inset 0 0 1px #090909}
+.opening article header,.device:not(.app-desk):not(.app-line) .appTop{background:var(--sheet)}
+.device.app-desk .appTop{background:transparent;padding:0}
+.device.app-desk .appTop button:last-child{background:#0a1629c9;border:1px solid #ffffff45;border-radius:24px;color:white;text-shadow:none;min-width:56px}
+.device.app-desk .appTop button:last-child:hover{background:#11263c}
+@media(max-height:710px){.device.app-desk .appTop{top:29px;right:5px}.device.app-desk .appTop button:last-child{padding:0 7px;min-width:46px}}
+.opening article section .bubble,.phone.device .thread .bubble{position:relative;border-radius:20px}
+.opening article section .bubble.mine,.phone.device .thread .bubble.mine{border-radius:20px}
+.opening article section .bubble:after,.device.phone .thread .bubble:after{
+ content:'';position:absolute;bottom:0;left:-4px;width:19px;height:16px;background:inherit;
+ clip-path:path("M7 0L19 15Q14 15 12 13Q7 16 0 16Q7 12 7 0")
+}
+.opening article section .mine.bubble:after,.device.phone .thread .bubble.mine:after{right:-4px;left:auto;transform:scaleX(-1)}
+.opening article footer button,.phone.device .replies button.choice{box-shadow:0 2px 4px #09152808;border-radius:18px}
+.opening article footer button:not(.gold):after,.device.chat8 .replies button.choice:after{
+ content:'↑';flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
+ color:white;background:var(--sent);font:600 16px/1 system-ui;margin-left:auto
+}
+.opening article footer button.gold{border-radius:28px}
+.opening .access83{display:flex;align-items:center;justify-content:center;gap:7px;font-size:.84rem;color:var(--secondary)}
+.access83:before{content:'';width:8px;height:8px;border-radius:50%;background:#168549}
+.device .switch8{border-radius:16px;margin-inline:10px}
+.device .switch8 button{border-radius:13px}
+.device .switch8 button.active{box-shadow:0 1px 5px #0002;color:var(--tint)}
+.device .tiles.glass{border:1px solid #ffffff57;border-radius:29px;box-shadow:inset 0 1px 0 #ffffff26,0 6px 16px #08132630}
+.device .alerts .row8{box-shadow:0 4px 15px #08142425}
+.device .ico{box-shadow:inset 0 1px 2px #fff9,inset 0 -2px 4px #08142422,0 4px 9px #02091a44}
+.device .onCall .face{outline:1px solid #fff6;outline-offset:4px}
+.strip{border:0;padding:0}
+.strip section,#nav,#status,#foot button[data-k=shoot],#controls{
+ background:var(--lens);border:var(--edge);backdrop-filter:blur(18px) saturate(130%);
+ box-shadow:0 4px 15px #0002,inset 0 1px 0 #fff1;text-shadow:none;color:#fffaf2;border-radius:30px
+}
+.strip section,.strip section:first-child{padding:3px;min-height:48px}
+.strip section:first-child{padding-inline:17px}
+.strip button,#nav button,#foot button{border:0;border-radius:26px;text-shadow:none;min-height:40px}
+.strip button:hover,#nav button:hover,#foot button[data-k=shoot]:hover{background:#fff2;color:white;box-shadow:none}
+#nav button.nextRoom:not(.on){color:var(--brass);box-shadow:inset 0 0 0 1px #ffdc9e70}
+.strip button.on,#nav button.on,#nav button.on kbd,#nav button.on.taken:after{background:#fff6e4;color:#1e2722;box-shadow:none}
+#nav{padding:3px;gap:2px;bottom:68px}
+#nav button{padding:4px 1.18vw}
+#nav button kbd{font:500 12px system-ui;color:#f8d698}
+#foot{bottom:12px;gap:10px}
+#controls{padding:7px 16px}
+#foot button[data-k=shoot]{display:flex;align-items:center;gap:8px;padding:4px 16px 4px 6px}
+#foot button[data-k=shoot] svg{background:#fff6e4;color:#1b2426;border-radius:50%;width:30px;height:30px;padding:6px;outline:1px solid #fff6e4;outline-offset:2px}
+#status{border-radius:18px;padding:12px 15px;top:80px}
+#status small{font:500 12px system-ui;color:var(--brass);letter-spacing:.02em}
+#status b{font:600 18px/1.35 system-ui;color:white}
+#status p{font:14px/1.5 system-ui;color:#f6f4ec}
+#status #date{float:left;margin-right:12px;font-size:13px}
+#progress{display:flex;align-items:center;gap:10px;font:550 13px/1.45 system-ui;color:white;font-variant-numeric:tabular-nums}
+#progress:before{content:'';flex:1;height:4px;border-radius:4px;background:linear-gradient(to right,var(--brass) var(--done),#ffffff45 var(--done))}
+#clock{clear:both}
+.strip button:focus-visible,#nav button:focus-visible,#foot button:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+@media(max-height:710px){
+ .opening>section>p{font-size:16px;margin:1.1vh 0}
+ .days83{margin:1.25vh 0}
+ #status{top:65px;padding:9px 13px}
+ #nav{bottom:57px}
+ #foot{bottom:7px}
+ .home nav{margin-top:4vh}
+}
+@media(max-width:1100px){#nav button{padding-inline:9px}.strip section:first-child{padding-inline:12px}}
+@media(prefers-reduced-transparency:reduce){:root{--lens:#101a1a}.strip section,#nav,#status,#controls,#foot button[data-k=shoot]{backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){.home nav *,.strip *,#nav *,#foot *{animation:none!important;transition:none!important}}

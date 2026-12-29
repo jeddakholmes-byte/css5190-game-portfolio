@@ -1,0 +1,44 @@
+// Each call has two possible responses. A chapter never assumes a random object appeared.
+export const chapters=[
+["第一次开相机", "The first photo", "我叫陈远，四十二岁，在家电维修站给师傅们排班。妈查出阿尔茨海默病以后，姐几乎天天往她那儿跑。上周，光是找一串钥匙，姐就请了两回假。", "I’m Chen Yuan. I’m 42 and I dispatch appliance repairs. Since Mum was diagnosed with Alzheimer’s, my sister Ning visits almost every day. Last week she left work twice to look for Mum’s keys.", "姐把早饭放在维修站前台，没上楼。我追到门口，她已经骑出巷子了。我给她发消息，问她下周一晚上有没有空。", "Ning left breakfast downstairs. By the time I reached the door she was cycling out of the alley. I texted her about next Monday evening."],
+["妈要去开店", "The shop key", "妈说她要去裁缝铺开门。可那间铺子三年前就退租了，现在卖水果。姐出门前还把家门钥匙挂在了门边。", "Mum wants to open her tailor shop. She gave up the lease three years ago. It’s a fruit shop now. Ning hung the house keys by the door this morning.", "姐在针线盒里找到了那把钥匙。妈拿它在手里比了比，说：“你看看，这么长，怎么会是开家门的？”红绳磨毛了，她坐下来，又编了一根。", "Ning found it in the sewing tin. “Look how long it is. How could that fit our front door?” Mum sat down to braid a new red cord."],
+["放学了没？", "School’s out", "下午四点半，维修站最忙的时候，妈问我放学了没有。以前她每天这个点关了缝纫机，骑车到校门口接我。", "At half past four, our busiest hour, Mum asks if school is out. She used to switch off the sewing machine and cycle to the school gate to collect me.", "姐把妈的闹钟拍给我看。闹铃还定在下午四点半，钟却快了七分钟。她说妈一直不许她调准，怕我在校门口等。", "Ning sent me a picture of Mum’s alarm. It was still set for half past four and seven minutes fast. Mum never let her change it. She worried I’d be waiting."],
+["妈把我认成了爸", "She called me Dad", "午饭时衬衫掉了颗扣子。我拍给妈看，想问她家里还有没有黑线。她回了条语音，喊我“老陈”。爸去世六年了。", "A button came off my cuff at lunch. I sent Mum a photo to ask if she still had black thread. She called me by Dad’s name. He died six years ago.", "小时候我一困就揪爸的袖子。他习惯拿右胳膊抱我，右边袖口补了好几回。妈说：“你那颗扣子可别弄丢了，衬衫上的这种不好配。”", "I always tugged Dad’s right cuff when he carried me. Mum patched it over and over. “Keep your button,” she said. “Those are hard to match.”"],
+["周一回来吃饭吗？", "Monday dinner", "妈说：“蓝边那只碗给你爸留着，他用惯了。”我脱口而出：“妈，爸都走了六年了。”她好一会儿没出声。我以为她挂了。", "“Save the blue bowl for your dad. It’s the one he likes.” I blurted out that Dad had been gone six years. She went quiet. I thought she’d hung up.", "我把下周一的晚班换了，跟姐说：“那天你去见朋友吧，妈这儿我来。”过了一会儿，她把我这条消息截了个图，发回来，说：“留个证据。”", "I swapped my Monday shift. “Go see your friends. I’ll stay with Mum.” Ning sent back a screenshot of my promise. “For the record.”"],
+["灶上的火关了吗？", "Did I turn it off?", "姐昨晚住在妈那儿。半夜听见拖鞋响，她以为妈要上厕所。等了一阵，厨房的灯又亮了。一个晚上，妈起来看了三回灶。", "Ning stayed over. She heard Mum’s slippers in the night and thought she was heading to the bathroom. Three times the kitchen light came on. Mum was checking the stove.", "姐把两张纸条贴好了，灶边一张，门口一张。她站在门口拍给我看，玻璃上照出她背着个大包。我问她去哪儿。“游泳啊。再不去，我课都过期了。”", "Ning put one reminder by the stove and another at the door. I saw her big bag in the reflection. “Where are you off to?” “Swimming. My lessons are about to expire.”"],
+["合影里少了我", "Who took the photo?", "周日，妈把相机关了一下午。她说在找东西，不许我帮忙。六点多，她发来了春华裁缝铺开张那天的合影。那年我刚学会用相机。", "Mum switched the camera off all afternoon. She was looking for something and insisted on doing it herself. At six she sent a photo of the day the shop opened. I’d just learned to use a camera.", "我放大一看，妈把我的一寸照剪了下来，贴在合影右下角。白衬衫，歪领子，是我第一份工作办工牌时照的。她问我：“这回人齐了吧？”", "In the corner Mum had pasted my little ID portrait. White shirt, crooked collar, my first job. “Is everyone in it now?”"],
+["今晚我陪妈", "My turn tonight", "周一，下午四点五十五。前台小林来接班了，手上还剩最后一张维修单。姐把家门钥匙送来，就搁在我的饭盒上。", "Monday, 4:55. Lin is here to take over. I have one job left to hand off. Ning left Mum’s door key on my lunch box.", "我把钥匙和那颗扣子装在一块儿。车到老小学那一站，我提前下了车。从这儿走回家，刚好经过妈以前等我的那棵榕树。", "I pocketed the key with my loose button and got off a stop early. The walk home took me past the tree where Mum used to wait for me."]
+]
+export const days=chapters.map(([title,en,,,end,after])=>[title,en,end,after])
+export const chapterText=chapters.map(r=>r.slice(2,4))
+export const sceneText=[
+["我跟你姐下楼吃早饭了。家里没人，你拍吧。", "妈，床头柜那边也拍吗？", "拍呀。下回我再找眼镜，你就先帮我看那儿。", "好，拍完了我跟你说一声。", "行。你吃了没？我让你姐给你捎点儿？", "Ning and I are out for breakfast. Go ahead.", "The bedside table too?", "Yes. Next time I lose my glasses, look there first.", "I’ll let you know when I’m done.", "Have you eaten? Shall I send something over?"],
+["小远，妈那把系红绳的钥匙，你见没见着？罗姨一会儿来取裤子。", "门边挂着一串，是那个吗？", "那是家里的。铺子那把长，拴了根红绳的。", "你先别急着出门，我问问姐。", "那你让她看看针线盒。昨天剪线，我好像顺手搁那儿了。", "Have you seen the key on the red cord? Aunt Luo is collecting her trousers.", "The keys by the door?", "Those are for the house. The shop key is longer.", "Wait a minute. I’ll ask Ning.", "Ask her to look in the sewing tin. I was cutting thread yesterday."],
+["放学了就在榕树底下等我啊。别跟上回似的，跑得影都没了。", "上回我去哪儿了？", "买冰棍去了呗。急得我跟你姐沿街挨家问。", "妈，今天我自己回去。你别跑一趟了。", "那过马路看着点车。书包两个肩膀背啊。", "Wait under the tree after school. Don’t disappear like last time.", "Where did I go last time?", "Off to buy an ice pop. Ning and I went door to door looking for you.", "I’ll get myself home today.", "Mind the traffic. Both straps on your schoolbag, please."],
+["老陈，工服给你补好了。你试试，袖口还磨手不？", "妈，是小远。爸的工服你还留着呢？", "是小远啊。我刚把它拿出来，手往兜里一摸，还有张车票。", "妈，你看看我刚发的照片，我掉的是颗扣子。", "哎哟，我没点开看。你把扣子收好，回来给你钉。", "Your work jacket is mended, love. Does the cuff still rub?", "Mum, it’s Yuan. You still have Dad’s jacket?", "Oh, Yuan. There’s a bus ticket in his pocket.", "Open my picture, Mum. I’ve lost a button.", "I hadn’t opened it. Bring it home. I’ll sew it back on."],
+["刚才电话里没听清。你说周一回来吃饭，是吧？", "嗯。妈，刚才我说话急了。", "我还以为你又得加班。那我多煮点饭。", "回来。我想吃你做的烧茄子。", "那你下班了告诉我一声啊。早做了，茄子就黑了。", "Did you say you’re coming home on Monday?", "Yes. Sorry I snapped.", "I thought you had to work late again. I’ll cook extra rice.", "Yes. Will you make your braised aubergines?", "Call me when you leave. They go dark if I start too soon."],
+["我都换好鞋了，又回去看了一趟。你说我这记性。", "妈，你是不是又惦记灶上的火了？", "是啊。你说我写个条贴门上，出门看一眼，行不行？", "咱在门口贴张纸，写上“记得关火”，行不行？", "行。灶边也贴一张。让你姐写，她那字大。", "I’d put my shoes on, then I went back to check again.", "Worried about the stove?", "Yes. Could we put a note by the door?", "Shall we put a reminder by the door?", "And by the stove. Ning writes nice big letters."],
+["你看看，能不能在照片里找着自己？", "妈，那天是我给你们照的，我哪儿能在里头。", "你再仔细找找，右下角。", "我记得我站在马路对面，往后退了好几步才拍全。", "是呀，差点撞了辆自行车。你把右下角放大看看。", "Can you find yourself in this photo?", "I took it. How could I be in it?", "Look in the bottom right.", "I stood across the road to fit you all in.", "You nearly backed into a bike. Zoom in on the corner."],
+["小远，出门了没有？我好下锅了。", "还差一张单。妈，等我上了车再炒吧。", "行，那我先把蒜剥了。", "五点就走。你别忙了，等我回来一起弄。", "那你回来淘米。上回你说我水放少了，今天你来。", "Have you set off? Shall I put the pan on?", "One job left. Wait till I’m on the bus.", "I’ll peel the garlic.", "Five o’clock. Let’s cook together.", "You do the rice. Last time you said I didn’t use enough water."]
+]
+export const familyLine=sceneText.map(r=>r[0]),familyEN=sceneText.map(r=>r[5]),sonLine=sceneText.map(r=>r[1])
+export const ning=[
+["妈买了早饭让我给你带过去。你在站里吧？", "在。你到了喊我，我出来拿。", "不用出来，我放前台就走。你记得去拿。", "在。你又绕路过来啊？", "顺路，正好去你们楼下的银行办事。"],
+["妈刚给我打电话，说要去铺子开门。她也找你了？", "嗯，找那串红绳钥匙。家里大门你有备用钥匙吧？", "有，在我包里呢。我一会儿过去陪她找。", "找了。罗姨这两天来过吗？", "前天在楼下碰见的，俩人聊了半天怎么改裤脚。"],
+["妈是不是又说要去接你放学？", "嗯，还让我在榕树底下等呢。", "有回你跑去买冰棍，我跟妈找了你两条街。记得吧？", "是啊，她那只闹钟还用着呢？", "用着呢。我买的新的，她又给我装回袋子里了。"],
+["妈早上翻出爸的铝饭盒，问我怎么没给他装饭。我一下不知道说什么了。", "她刚才给我发语音，也把我当成爸了。", "上回你打电话过来，刚说了声“喂”，我都恍惚了一下。", "那个饭盒我记得妈拿来装线了？", "是啊。一打开全是线轴，她自己也笑了。"],
+["你跟妈说什么了？她刚问我你是不是生气了。", "没生气。她说给爸留碗，我又没忍住，提醒她爸不在了。", "我也说过。等会儿你再陪她聊聊晚饭吃什么吧。", "我话说急了。周一我回去陪她吃饭，你也歇一晚。", "那我可约朋友了啊。你别又临时加班。"],
+["我想把剩下那几节游泳课上完。下周二晚上你能陪妈吗？", "能，周四我也能去。两节都约上吧。", "你可记着啊。上回泳衣都换好了，你才说要加班。", "你几点上课？我算算从维修站过去要多久。", "七点半。你七点前到，我就来得及。"],
+["妈今天翻了一下午抽屉，非让我去买胶水。那张合影你看见了吧？", "看见了。她怎么还有我那张一寸照啊？", "装扣子的铁盒里翻出来的。底下还压着我的学生证呢。", "我怎么没找着你？", "我在妈旁边。还是你叫我往里挤挤，别挡着招牌。"],
+["汤炖上了。妈说等你快到了再炒菜。你几点能走？", "五点。吃完我收拾，你放心去跟朋友吃饭。", "好。这回碗别又泡一晚上啊。", "交完班就走。还缺什么？我路上买。", "什么都不缺。水果都洗好了，别又拎一大袋回来。"]
+]
+export const memories=[
+['铺子里的老照片','The shop photo','爸妈年轻时的合影|我和妈最近拍的照片|我的一寸照','Mum and Dad|A recent photo of us|My tiny portrait','铺子开张那天的合影，妈在右下角贴了什么？','What did Mum paste into the corner of the shop photo?'],
+['钥匙','The key','蓝色|白色|红色','Blue|White|Red','妈找的那串钥匙，系了根什么颜色的绳子？','What colour was the string on the shop key?'],
+['爸的工服','Dad’s jacket','左边的袖口|两边都没磨破|右边的袖口','Left cuff|Neither cuff|Right cuff','爸老用一只胳膊抱我。哪儿磨得最快？','Dad carried me on one arm. Where did his jacket wear thin?'],
+['四点半','Half past four','去阳台收衣服|去菜市场买菜|提醒自己去接我放学','Bring in laundry|Buy groceries|School pickup alarm','妈以前为什么把闹钟定在下午四点半？','What was the alarm for?'],
+['出门前','Before going out','把菜写在购物单上|把取衣单夹在门上|写两张关火的纸条','Shopping list|Receipt|Handwritten stove reminders','妈想了个什么办法，省得自己来回跑？','What did Mum write to save herself the walk?'],
+['留个位置','A place at the table','给姐姐|给我|给爸爸','My sister|Me|Dad','妈总把蓝边碗留给谁？','Whose place did Mum want to keep?']
+]
+export {prompts,siblingAnswers} from './calls.ts'
+export {work,brief,review,confirmed,reassign,hurry,transfer,insist,assignment} from './shift.ts'
